@@ -2,7 +2,7 @@
 
 ###################################################################
 # Script Author: Djordje Jocic                                    #
-# Script Year: 2018                                               #
+# Script Year: 2026                                               #
 # Script License: MIT License (MIT)                               #
 # =============================================================== #
 # Personal Website: http://www.djordjejocic.com/                  #
@@ -29,16 +29,18 @@
 # OTHER DEALINGS IN THE SOFTWARE.                                 #
 ###################################################################
 
-##################
-# Core Variables #
-##################
-
-source_dir="$(cd -- "$(dirname -- "$0")" && pwd -P)";
-
 #########
 # Logic #
 #########
 
-cd "$source_dir/../";
+printf "[+] System Details\n\n"
 
-mkdir -p "./build/logs";
+uname -a
+
+printf "\n[*] PHP Version\n\n"
+
+php -v
+
+printf "\n[*] PHP Modules\n\n"
+
+php -m

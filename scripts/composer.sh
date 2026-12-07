@@ -35,7 +35,7 @@
 
 source_dir="$(cd -- "$(dirname -- "$0")" && pwd -P)"
 
-composer_version="2.11.3"
+composer_version="2.11.2"
 composer_location="$source_dir/../other/composer/$composer_version/composer.phar"
 
 ###################
@@ -57,4 +57,3 @@ elif [ -z "$probe_composer" ]; then
 fi
 
 php "$composer_location" "$@" && exit $?
-
