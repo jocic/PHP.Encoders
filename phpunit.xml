@@ -1,17 +1,12 @@
 <phpunit bootstrap="./source/Autoload.php">
     <testsuites>
         <testsuite name="essentials">
-            <file>tests/essentials/test-autoloader.php</file>
+            <file>tests/0-essentials/autoloader.php</file>
         </testsuite>
-        <testsuite name="base">
-            <file>tests/base/test-base-16.php</file>
-            <file>tests/base/test-base-32.php</file>
-            <file>tests/base/test-base-64.php</file>
+        <testsuite name="library">
+            <file>tests/1-library/base16.php</file>
+            <file>tests/1-library/base32.php</file>
+            <file>tests/1-library/base64.php</file>
         </testsuite>
     </testsuites>
-    <filter>
-        <whitelist processUncoveredFilesFromWhitelist="false">
-            <directory suffix=".php">./source</directory>
-        </whitelist>
-    </filter>
 </phpunit>
