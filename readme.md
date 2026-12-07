@@ -2,15 +2,13 @@
 
 [![Coverage Status](https://coveralls.io/repos/github/jocic/PHP.Encoders/badge.svg?branch=master)](https://coveralls.io/github/jocic/PHP.Encoders?branch=master) [![Latest Stable Version](https://poser.pugx.org/jocic/encoders/v/stable)](https://packagist.org/packages/jocic/encoders) [![License](https://poser.pugx.org/jocic/encoders/license)](https://packagist.org/packages/jocic/encoders)
 
-Encoders is a creatively named PHP library containing various binary-to-text encoding implementations.
-
-I basically wrote a Base 32 implementation for my other project, Google Authenticator which you can find on GitHub, and thought to myself, hey...why not create an entire library featuring binary-to-text encoders, that's kind of fun? So here it is. A filler project, for fun.
+PHP library containing common data encoding implementations.
 
 ![Project Image](images/project-image-small.png)
 
 Following specifications are referenced:
 
-*   [RFC 4648](other/specifications/rfc4648.txt) - Base 16, Base 32 & Base 64 Data Encodings
+*   [RFC 4648](other/specifications/rfc4648.txt) - Base16, Base32 & Base64 Data Encodings
 
 ## Versioning Scheme
 
@@ -24,11 +22,11 @@ Complete documentation can be found by following the link above.
 
 ## Examples
 
-Using encoders from the library is extremely simple but, just in case you are getting started with PHP programming language, I've prepared several examples to help you on your journey. You simply need to instantiate an object of your desired encoder and use the "encode" or "decode" methods respectively.
+Using encoders from the library is extremely simple.
 
 ### Base Encoding & Decoding
 
-Only Base 16 and Base 32 are currently supported.
+Only Base16, Base32 and Base64 are currently supported.
 
 #### Base 16
 
@@ -65,15 +63,15 @@ There's two ways you can add **Encoders** library to your project:
 *   Via Composer, by executing the command below
 
 ```bash
-./scripts/composer.sh require jocic/encoders
+composer require jocic/encoders
 ```
 
 ## Tests
 
 Following unit tests are available:
 
-*   **Essentials** - Tests for library's essentials ex. Autoloader, etc.
-*   **Base** - Tests for Base encoders - Base 16, Base 32 & Base 64.
+*   [Essentials](tests/0-essentials) - Tests for library's essentials ex. Autoloader, etc.
+*   [Library](tests/1-library) - Tests for Base encoders - Base16, Base32 & Base64.
 
 Reference the examples below if you ever need to run them.
 
