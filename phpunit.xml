@@ -1,4 +1,5 @@
-<phpunit bootstrap="./source/Autoload.php">
+<?xml version="1.0"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bootstrap="./source/Autoload.php" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.1/phpunit.xsd" cacheDirectory=".phpunit.cache">
     <testsuites>
         <testsuite name="essentials">
             <file>tests/0-essentials/autoloader.php</file>
@@ -9,4 +10,9 @@
             <file>tests/1-library/base64.php</file>
         </testsuite>
     </testsuites>
+    <source>
+        <include>
+            <directory suffix=".php">./source</directory>
+        </include>
+    </source>
 </phpunit>
