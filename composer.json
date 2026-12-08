@@ -1,6 +1,6 @@
 {
     "name" : "jocic/encoders",
-    "description" : "PHP library containing various binary-to-text encoding implementations.",
+    "description" : "PHP library containing common data encoding implementations.",
     "type" : "library",
     "license" : "MIT",
     "authors" : [{
@@ -8,9 +8,9 @@
         "email" : "office@djordjejocic.com"
     }],
     "keywords" : [
-        "base-16",
-        "base-32",
-        "base-64",
+        "base16",
+        "base32",
+        "base64",
         "encoders",
         "security"
     ],
