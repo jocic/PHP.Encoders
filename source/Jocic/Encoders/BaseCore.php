@@ -140,6 +140,16 @@ class BaseCore implements BaseInterface
      */
     public function setTable(array $table) : self
     {
+        foreach ($table as &$ch)
+        {
+            $ch = substr(trim($ch), 0, 1);
+            
+            if ($ch === "")
+            {
+                throw new \Exception("Missing character");
+            }
+        }
+        
         $this->table  = $table;
         $this->lookup = array_flip($table);
         
@@ -161,7 +171,7 @@ class BaseCore implements BaseInterface
      */
     public function setPadding(string $padding) : self
     {
-        $this->padding = $padding;
+        $this->padding = substr(trim($padding), 0, 1);
         
         return $this;
     }
