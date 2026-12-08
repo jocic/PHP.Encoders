@@ -2,7 +2,7 @@
 
 /*******************************************************************\
 |* Author: Djordje Jocic                                           *|
-|* Year: 2019                                                      *|
+|* Year: 2026                                                      *|
 |* License: MIT License (MIT)                                      *|
 |* =============================================================== *|
 |* Personal Website: http://www.djordjejocic.com/                  *|
@@ -34,65 +34,210 @@ use PHPUnit\Framework\TestCase;
 use Jocic\Encoders\Base16;
 
 /**
- * <i>TestBase16</i> class is used for testing method implementation of the
- * class <i>Base16</i>.
+ * <i>TestBase16</i> class is used for testing method implementation
+ * of the class <i>Base16</i>.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
- * @copyright 2019 All Rights Reserved
+ * @copyright 2026 All Rights Reserved
  * @version   1.0.0
  */
-
 class TestBase16 extends TestCase
 {
-    /*********************\
-    |* GET & SET METHODS *|
-    \*********************/
+    /*****************\
+    |* DEFAULT STATE *|
+    \*****************/
     
     /**
-     * Tests <i>getBaseTableMethod</i> method for the <i>Base 16</i>
-     * implementation.
+     * Tests the default state of a freshly instantiated object.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
+     * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
      * @return void
      */
-    
-    public function testGetBaseTableMethod()
+    public function testDefaults() : void
     {
-        // Core Variables
+        $table = [
+            "0", "1", "2", "3", "4", "5", "6", "7",
+            "8", "9", "A", "B", "C", "D", "E", "F"
+        ];
+        
+        /////////////////////////////////
         
         $encoder = new Base16();
         
-        // Logic
+        $this->assertSame($table,
+            $encoder->getTable());
+    }
+    
+    /****************\
+    |* CORE METHODS *|
+    \****************/
+    
+    /**
+     * Tests encoding of the <i>Base16</i> implementation.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    public function testEncoding() : void
+    {
+        $encoder = new Base16();
+       
+        $testValues = [ [
+            "input"  => "",
+            "output" => ""
+        ], [
+            "input"  => "f",
+            "output" => "66"
+        ], [
+            "input"  => "fo",
+            "output" => "666F"
+        ], [
+            "input"  => "foo",
+            "output" => "666F6F"
+        ], [
+            "input"  => "foob",
+            "output" => "666F6F62"
+        ], [
+            "input"  => "fooba",
+            "output" => "666F6F6261"
+        ], [
+            "input"  => "foobar",
+            "output" => "666F6F626172"
+        ], [
+            "input"  => "foobar1",
+            "output" => "666F6F62617231"
+        ], [
+            "input"  => "foobar12",
+            "output" => "666F6F6261723132"
+        ], [
+            "input"  => "foobar123",
+            "output" => "666F6F626172313233"
+        ], [
+            "input"  => "Hello World!",
+            "output" => "48656C6C6F20576F726C6421"
+        ], [
+            "input"  => "The quick brown fox jumps over the lazy dog.",
+            "output" => "54686520717569636B2062726F776E20666F78206A756D7073206F76657220746865206C617A7920646F672E"
+        ] ];
         
-        $this->assertSame([
-            "0", "1", "2", "3", "4", "5", "6", "7",
-            "8", "9", "A", "B", "C", "D", "E", "F"
-        ], $encoder->getTable());
+        foreach ($testValues as $testValue)
+        {
+            extract($testValue);
+            
+            $this->assertSame($output,
+                $encoder->encode($input));
+        }
     }
     
     /**
-     * Tests <i>getBasePadding</i> method for the <i>Base 16</i>
-     * implementation.
+     * Tests decoding of the <i>Base16</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
+     * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
      * @return void
      */
-    
-    public function testGetBasePaddingMethod()
+    public function testDecoding() : void
     {
-        // Core Variables
-        
         $encoder = new Base16();
+       
+        $testValues = [ [
+            "input"  => "",
+            "output" => "",
+            "valid"  => true
+        ], [
+            "input"  => "66",
+            "output" => "f",
+            "valid"  => true
+        ], [
+            "input"  => "666F",
+            "output" => "fo",
+            "valid"  => true
+        ], [
+            "input"  => "666F6F",
+            "output" => "foo",
+            "valid"  => true
+        ], [
+            "input"  => "666F6F62",
+            "output" => "foob",
+            "valid"  => true
+        ], [
+            "input"  => "666F6F6261",
+            "output" => "fooba",
+            "valid"  => true
+        ], [
+            "input"  => "666F6F626172",
+            "output" => "foobar",
+            "valid"  => true
+        ], [
+            "input"  => "666F6F62617231",
+            "output" => "foobar1",
+            "valid"  => true
+        ], [
+            "input"  => "666F6F6261723132",
+            "output" => "foobar12",
+            "valid"  => true
+        ], [
+            "input"  => "666F6F626172313233",
+            "output" => "foobar123",
+            "valid"  => true
+        ], [
+            "input"  => "48656C6C6F20576F726C6421",
+            "output" => "Hello World!",
+            "valid"  => true
+        ], [
+            "input"  => "54686520717569636B2062726F776E20666F78206A756D7073206F76657220746865206C617A7920646F672E",
+            "output" => "The quick brown fox jumps over the lazy dog.",
+            "valid"  => true
+        ], [
+            "input"  => "48656c6c6f20576f726c6421",
+            "output" => "Hello World!",
+            "valid"  => true
+        ], [
+            "input"  => "GGGG",
+            "output" => NULL,
+            "valid"  => false
+        ], [
+            "input"  => "GHGH",
+            "output" => NULL,
+            "valid"  => false
+        ], [
+            "input"  => "HIKHIK454",
+            "output" => NULL,
+            "valid"  => false
+        ] ];
         
-        // Logic
-        
-        $this->assertSame("", $encoder->getPadding());
+        foreach ($testValues as $testValue)
+        {
+            extract($testValue);
+            
+            if ($valid)
+            {
+                $this->assertSame($output,
+                    $encoder->decode($input));
+            }
+            else
+            {
+                try
+                {
+                    $encoder->decode($input);
+                    
+                    $this->fail("Exception should've been thrown!");
+                }
+                catch (\Exception $e)
+                {
+                    $this->assertSame($e->getMessage(),
+                        "Invalid input");
+                }
+            }
+        }
     }
     
     /*****************\
@@ -100,103 +245,74 @@ class TestBase16 extends TestCase
     \*****************/
     
     /**
-     * Tests encoding validation for the <i>Base 16</i> implementation.
+     * Tests encoding validation for the <i>Base16</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
+     * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
      * @return void
      */
-    
-    public function testValidation()
+    public function testValidation() : void
     {
-        // Core Variables
-        
         $encoder = new Base16();
+       
+        $testValues = [ [
+            "input" => "",
+            "valid" => true
+        ], [
+            "input" => "66",
+            "valid" => true
+        ], [
+            "input" => "666F",
+            "valid" => true
+        ], [
+            "input" => "666F6F",
+            "valid" => true
+        ], [
+            "input" => "666F6F62",
+            "valid" => true
+        ], [
+            "input" => "666F6F6261",
+            "valid" => true
+        ], [
+            "input" => "666F6F626172",
+            "valid" => true
+        ], [
+            "input" => "666F6F62617231",
+            "valid" => true
+        ], [
+            "input" => "666F6F6261723132",
+            "valid" => true
+        ], [
+            "input" => "666F6F626172313233",
+            "valid" => true
+        ], [
+            "input" => "48656C6C6F20576F726C6421",
+            "valid" => true
+        ], [
+            "input" => "54686520717569636B2062726F776E20666F78206A756D7073206F76657220746865206C617A7920646F672E",
+            "valid" => true
+        ], [
+            "input" => "48656c6c6f20576f726c6421",
+            "valid" => true
+        ], [
+            "input" => "GGGG",
+            "valid" => false
+        ], [
+            "input" => "GHGH",
+            "valid" => false
+        ], [
+            "input" => "HIKHIK454",
+            "valid" => false
+        ] ];
         
-        // Other Variables
-        
-        $testValues = [
-            ""       => true,
-            "66"     => true,
-            "666F6F" => true,
-            "&43"    => false,
-            "=TeR=#" => false,
-            "Uf934d" => false
-        ];
-        
-        // Step 1 - Test Valid Values
-        
-        foreach ($testValues as $testValue => $testResult)
+        foreach ($testValues as $testValue)
         {
+            extract($testValue);
             
-            $this->assertSame($testResult,
-                $encoder->isValid($testValue), $testValue);
+            $this->assertSame($valid,
+                $encoder->isValid($input));
         }
-    }
-    
-    /*********************\
-    |* SECONDARY METHODS *|
-    \*********************/
-    
-    /**
-     * Tests encoding of the <i>Base 16</i> implementation.
-     * 
-     * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
-     * @version   1.0.0
-     * 
-     * @return void
-     */
-    
-    public function testEncoding()
-    {
-        // Core Variables
-        
-        $encoder = new Base16();
-        
-        // Logic.
-        
-        $this->assertSame("", $encoder->encode(""));
-        $this->assertSame("66", $encoder->encode("f"));
-        $this->assertSame("666F", $encoder->encode("fo"));
-        $this->assertSame("666F6F", $encoder->encode("foo"));
-        $this->assertSame("666F6F62", $encoder->encode("foob"));
-        $this->assertSame("666F6F6261", $encoder->encode("fooba"));
-        $this->assertSame("666F6F626172", $encoder->encode("foobar"));
-        $this->assertSame("666F6F62617231", $encoder->encode("foobar1"));
-        $this->assertSame("666F6F6261723132", $encoder->encode("foobar12"));
-        $this->assertSame("666F6F626172313233", $encoder->encode("foobar123"));
-    }
-    
-    /**
-     * Tests decoding of the <i>Base 16</i> implementation.
-     * 
-     * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
-     * @version   1.0.0
-     * 
-     * @return void
-     */
-    
-    public function testDecoding()
-    {
-        // Core Variables
-        
-        $encoder = new Base16();
-        
-        // Logic
-        
-        $this->assertSame("", $encoder->decode(""));
-        $this->assertSame("f", $encoder->decode("66"));
-        $this->assertSame("fo", $encoder->decode("666F"));
-        $this->assertSame("foo", $encoder->decode("666F6F"));
-        $this->assertSame("foob", $encoder->decode("666F6F62"));
-        $this->assertSame("fooba", $encoder->decode("666F6F6261"));
-        $this->assertSame("foobar", $encoder->decode("666F6F626172"));
-        $this->assertSame("foobar1", $encoder->decode("666F6F62617231"));
-        $this->assertSame("foobar12", $encoder->decode("666F6F6261723132"));
-        $this->assertSame("foobar123", $encoder->decode("666F6F626172313233"));
     }
 }

@@ -53,7 +53,7 @@ class Autoloader extends TestCase
      * 
      * @return void
      */
-    public function testRegisteration()
+    public function testRegisteration() : void
     {
         spl_autoload_unregister("load_encoders_class");
         
@@ -75,7 +75,7 @@ class Autoloader extends TestCase
      * 
      * @return void
      */
-    public function testLoader()
+    public function testLoader() : void
     {
         $testValues = [ [
             "class"  => "\Jocic\Encoders\Base16",

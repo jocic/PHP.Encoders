@@ -2,7 +2,7 @@
 
 /*******************************************************************\
 |* Author: Djordje Jocic                                           *|
-|* Year: 2019                                                      *|
+|* Year: 2026                                                      *|
 |* License: MIT License (MIT)                                      *|
 |* =============================================================== *|
 |* Personal Website: http://www.djordjejocic.com/                  *|
@@ -33,7 +33,15 @@ use PHPUnit\Framework\TestCase;
 
 use Jocic\Encoders\BaseCore;
 
-class Base extends TestCase
+/**
+ * <i>TestBase</i> class is used for testing method implementation
+ * of the class <i>BaseCore</i>.
+ * 
+ * @author    Djordje Jocic <office@djordjejocic.com>
+ * @copyright 2026 All Rights Reserved
+ * @version   1.0.0
+ */
+class TestBase extends TestCase
 {
     /*****************\
     |* DEFAULT STATE *|

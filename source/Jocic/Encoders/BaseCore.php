@@ -229,7 +229,7 @@ class BaseCore implements BaseInterface
      * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
-     * @param string $encoding
+     * @param string $input
      *   Encoding that needs to be checked.
      * @return bool
      *   Value <i>TRUE</i> if encoding is valid, and vice versa.

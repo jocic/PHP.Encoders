@@ -108,10 +108,16 @@ class Base16 extends BaseCore
      */
     public function decode(string $input) : string
     {
+        // Step 1 - Normalize & Validate Input
+        
+        $input = $this->normalize($input);
+        
         if (!$this->isValid($input))
         {
-            throw new \Exception("Invalid encoding");
+            throw new \Exception("Invalid input");
         }
+        
+        // Step 2 - Decode Input
         
         $output = "";
         
@@ -128,5 +134,49 @@ class Base16 extends BaseCore
         }
         
         return $output;
+    }
+    
+    /*****************\
+    |* CHECK METHODS *|
+    \*****************/
+    
+    /**
+     * Checks if a provided <i>Base16</i> encoding is valid or not.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $input
+     *   Encoding that needs to be checked.
+     * @return bool
+     *   Value <i>TRUE</i> if encoding is valid, and vice versa.
+     */
+    public function isValid(string $input) : bool
+    {
+        $input = $this->normalize($input);
+        
+        return parent::isValid($input);
+    }
+    
+    /*****************\
+    |* OTHER METHODS *|
+    \*****************/
+    
+    /**
+     * Normalizes the <i>Base16</i> decoding provided as input.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $value
+     *   User-provided <i>Base16</i> value.
+     * @return string
+     *   Normalized <i>Base16</i> value.
+     */
+    private function normalize(string $input) : string
+    {
+        return strtoupper(trim($input));
     }
 }
