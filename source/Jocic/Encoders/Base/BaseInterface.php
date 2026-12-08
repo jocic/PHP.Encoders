@@ -2,7 +2,7 @@
     
     /*******************************************************************\
     |* Author: Djordje Jocic                                           *|
-    |* Year: 2019                                                      *|
+    |* Year: 2026                                                      *|
     |* License: MIT License (MIT)                                      *|
     |* =============================================================== *|
     |* Personal Website: http://www.djordjejocic.com/                  *|
@@ -36,10 +36,9 @@
      * core base encoder's methods.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
+     * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      */
-    
     interface BaseInterface
     {
         /***************\
@@ -50,10 +49,9 @@
          * Returns an array containing characters of the encoding table.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          */
-        
         public function getBaseTable();
         
         /**
@@ -61,33 +59,8 @@
          * padding-purposes.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          */
-        
         public function getBasePadding();
-        
-        /***************\
-        |* SET METHODS *|
-        \***************/
-        
-        // SET METHODS GO HERE
-        
-        /****************\
-        |* CORE METHODS *|
-        \****************/
-        
-        // CORE METHODS GO HERE
-        
-        /*****************\
-        |* CHECK METHODS *|
-        \*****************/
-        
-        // CHECK METHODS GO HERE
-        
-        /*****************\
-        |* OTHER METHODS *|
-        \*****************/
-        
-        // OTHER METHODS GO HERE
     }

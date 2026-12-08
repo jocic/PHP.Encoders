@@ -2,7 +2,7 @@
     
     /*******************************************************************\
     |* Author: Djordje Jocic                                           *|
-    |* Year: 2019                                                      *|
+    |* Year: 2026                                                      *|
     |* License: MIT License (MIT)                                      *|
     |* =============================================================== *|
     |* Personal Website: http://www.djordjejocic.com/                  *|
@@ -37,18 +37,11 @@
      * <i>Base16</i> class is used for encoding data in <i>Base 16</i> format.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
+     * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      */
-    
     class Base16 extends BaseCore implements DefaultInterface, BaseInterface
     {
-        /******************\
-        |* CORE CONSTANTS *|
-        \******************/
-        
-        // CORE CONSTANTS GO HERE
-        
         /******************\
         |* CORE VARIABLES *|
         \******************/
@@ -62,17 +55,10 @@
          * @var    array
          * @access private
          */
-        
         private $baseTable = [
             "0", "1", "2", "3", "4", "5", "6", "7",
             "8", "9", "A", "B", "C", "D", "E", "F"
         ];
-        
-        /*******************\
-        |* MAGIC FUNCTIONS *|
-        \*******************/
-        
-        // MAGIC FUNCTIONS GO HERE
         
         /***************\
         |* GET METHODS *|
@@ -83,17 +69,14 @@
          * <i>Base 16</i> encoding per <i>RFC 4648</i> specifications.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @return array
          *   Array containing characters of the encoding table.
          */
-        
         public function getBaseTable()
         {
-            // Logic
-            
             return $this->baseTable;
         }
         
@@ -101,25 +84,16 @@
          * Returns an empty string as <i>Base 16</i> encoding isn't padded.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @return string
          *   String containing a single character used for padding-purposes.
          */
-        
         public function getBasePadding()
         {
-            // Logic
-            
             return "";
         }
-        
-        /***************\
-        |* SET METHODS *|
-        \***************/
-        
-        // SET METHODS GO HERE
         
         /****************\
         |* CORE METHODS *|
@@ -129,7 +103,7 @@
          * Encodes a provided string to <i>Base 16</i> encoding.
          *  
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $input
@@ -173,7 +147,7 @@
          * Decodes a provided string from <i>Base 16</i> encoding.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $input
@@ -208,12 +182,6 @@
             return $input;
         }
         
-        /*****************\
-        |* CHECK METHODS *|
-        \*****************/
-        
-        // CHECK METHODS GO HERE
-        
         /********************\
         |* ENCODING METHODS *|
         \********************/
@@ -222,7 +190,7 @@
          * Converts provided string into chunks - 4-bit values.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $input
@@ -230,7 +198,6 @@
          * @return array
          *   Array containing chunks (4-bit values).
          */
-        
         public function convertInputToChunks($input)
         {
             // Core Variables
@@ -269,7 +236,7 @@
          * Merges encoding chunks into a single string.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param array $chunks
@@ -277,7 +244,6 @@
          * @return string
          *   Merged encoding chunks - actual decoding.
          */
-        
         public function mergeEncodingChunks($chunks)
         {
             // Core Variables
@@ -296,10 +262,4 @@
             
             return $decoding;
         }
-        
-        /*****************\
-        |* OTHER METHODS *|
-        \*****************/
-        
-        // OTHER METHODS GO HERE
     }

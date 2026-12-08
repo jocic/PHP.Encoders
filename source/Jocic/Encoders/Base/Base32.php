@@ -2,7 +2,7 @@
     
     /*******************************************************************\
     |* Author: Djordje Jocic                                           *|
-    |* Year: 2019                                                      *|
+    |* Year: 2026                                                      *|
     |* License: MIT License (MIT)                                      *|
     |* =============================================================== *|
     |* Personal Website: http://www.djordjejocic.com/                  *|
@@ -37,18 +37,11 @@
      * <i>Base32</i> class is used for encoding data in <i>Base 32</i> format.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
+     * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      */
-    
     class Base32 extends BaseCore implements DefaultInterface, BaseInterface
     {
-        /******************\
-        |* CORE CONSTANTS *|
-        \******************/
-        
-        // CORE CONSTANTS GO HERE
-        
         /******************\
         |* CORE VARIABLES *|
         \******************/
@@ -62,7 +55,6 @@
          * @var    array
          * @access private
          */
-        
         private $baseTable = [
             "A", "B", "C", "D", "E", "F", "G", "H", "I",
             "J", "K", "L", "M", "N", "O", "P", "Q", "R",
@@ -79,14 +71,7 @@
          * @var    string
          * @access private
          */
-        
         private $basePadding = "=";
-        
-        /*******************\
-        |* MAGIC FUNCTIONS *|
-        \*******************/
-        
-        // MAGIC FUNCTIONS GO HERE
         
         /***************\
         |* GET METHODS *|
@@ -97,17 +82,14 @@
          * <i>Base 32</i> encoding per <i>RFC 4648</i> specifications.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @return array
          *   Array containing characters of the encoding table.
          */
-        
         public function getBaseTable()
         {
-            // Logic
-            
             return $this->baseTable;
         }
         
@@ -116,25 +98,16 @@
          * padding-purposes per <i>RFC 4648</i> specifications.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @return string
          *   String containing a single character used for padding-purposes.
          */
-        
         public function getBasePadding()
         {
-            // Logic
-            
             return $this->basePadding;
         }
-        
-        /***************\
-        |* SET METHODS *|
-        \***************/
-        
-        // SET METHODS GO HERE
         
         /****************\
         |* CORE METHODS *|
@@ -144,7 +117,7 @@
          * Encodes a provided string to <i>Base 32</i> encoding.
          *  
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $input
@@ -152,7 +125,6 @@
          * @return string
          *   Encoded input per used specifications.
          */
-        
         public function encode($input)
         {
             // Core Variables
@@ -188,7 +160,7 @@
          * Decodes a provided string from <i>Base 32</i> encoding.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $input
@@ -196,7 +168,6 @@
          * @return string
          *   Decoded input per used specifications.
          */
-        
         public function decode($input)
         {
             // Core Variables
@@ -227,12 +198,6 @@
             return $input;
         }
         
-        /*****************\
-        |* CHECK METHODS *|
-        \*****************/
-        
-        // CHECK METHODS GO HERE
-        
         /********************\
         |* ENCODING METHODS *|
         \********************/
@@ -241,7 +206,7 @@
          * Adds padding to the provided encoding.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $encoding
@@ -249,7 +214,6 @@
          * @return string
          *   Encoding that was padded appropriately.
          */
-        
         public function applyPadding($encoding)
         {
             // Core Variables
@@ -282,7 +246,7 @@
          * Converts provided string into chunks - 5-bit values.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $input
@@ -290,7 +254,6 @@
          * @return array
          *   Array containing chunks (5-bit values).
          */
-        
         public function convertInputToChunks($input)
         {
             // Core Variables
@@ -370,7 +333,7 @@
          * Removes padding from the provided encoding.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $encoding
@@ -378,7 +341,6 @@
          * @return string
          *   Encoding that was stripped from it's padding appropriately.
          */
-        
         public function stripPadding($encoding)
         {
             // Core Variables
@@ -401,7 +363,7 @@
          * Merges encoding chunks into a single string.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param array $chunks
@@ -409,7 +371,6 @@
          * @return string
          *   Merged encoding chunks - actual decoding.
          */
-        
         public function mergeEncodingChunks($chunks)
         {
             // Core Variables
@@ -464,10 +425,4 @@
             
             return $decoding;
         }
-        
-        /*****************\
-        |* OTHER METHODS *|
-        \*****************/
-        
-        // OTHER METHODS GO HERE
     }

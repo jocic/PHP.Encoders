@@ -2,7 +2,7 @@
     
     /*******************************************************************\
     |* Author: Djordje Jocic                                           *|
-    |* Year: 2019                                                      *|
+    |* Year: 2026                                                      *|
     |* License: MIT License (MIT)                                      *|
     |* =============================================================== *|
     |* Personal Website: http://www.djordjejocic.com/                  *|
@@ -36,24 +36,11 @@
      * core default encoder's methods.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
+     * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      */
-    
     interface DefaultInterface
     {
-        /***************\
-        |* GET METHODS *|
-        \***************/
-        
-        // GET METHODS GO HERE
-        
-        /***************\
-        |* SET METHODS *|
-        \***************/
-        
-        // SET METHODS GO HERE
-        
         /****************\
         |* CORE METHODS *|
         \****************/
@@ -62,26 +49,24 @@
          * Encodes a provided string to a desired <i>Base</i> encoding.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $input
          *   Input string that needs to be encoded.
          */
-        
         public function encode($input);
         
         /**
          * Encodes a provided string to a desired <i>Base</i> decoding.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $input
          *   Input string that needs to be decoding.
          */
-        
         public function decode($input);
         
         /*****************\
@@ -92,18 +77,11 @@
          * Checks if a provided encoding is valid or not.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $encoding
          *   Encoding that needs to be checked.
          */
-        
         public function isEncodingValid($encoding);
-        
-        /*****************\
-        |* OTHER METHODS *|
-        \*****************/
-        
-        // OTHER METHODS GO HERE
     }

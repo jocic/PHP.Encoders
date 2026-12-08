@@ -2,7 +2,7 @@
     
     /*******************************************************************\
     |* Author: Djordje Jocic                                           *|
-    |* Year: 2019                                                      *|
+    |* Year: 2026                                                      *|
     |* License: MIT License (MIT)                                      *|
     |* =============================================================== *|
     |* Personal Website: http://www.djordjejocic.com/                  *|
@@ -38,18 +38,11 @@
      * all base implementations.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
+     * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      */
-    
     class BaseCore
     {
-        /******************\
-        |* CORE CONSTANTS *|
-        \******************/
-        
-        // CORE CONSTANTS GO HERE
-        
         /******************\
         |* CORE VARIABLES *|
         \******************/
@@ -60,14 +53,7 @@
          * @var    string
          * @access protected
          */
-        
         protected $regex = "";
-        
-        /*******************\
-        |* MAGIC FUNCTIONS *|
-        \*******************/
-        
-        // MAGIC FUNCTIONS GO HERE
         
         /***************\
         |* GET METHODS *|
@@ -77,13 +63,12 @@
          * Retruns regex that can be used for validating encoding.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @return string
          *   Compiled regex that can be used for validation.
          */
-        
         public function getValidationRegex()
         {
             // Core Variables
@@ -109,18 +94,6 @@
             return $this->regex;
         }
         
-        /***************\
-        |* SET METHODS *|
-        \***************/
-        
-        // SET METHODS GO HERE
-        
-        /****************\
-        |* CORE METHODS *|
-        \****************/
-        
-        // CORE METHODS GO HERE
-        
         /*****************\
         |* CHECK METHODS *|
         \*****************/
@@ -132,7 +105,7 @@
          * in the <i>RFC 4648</i> specifications.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $encoding
@@ -140,7 +113,6 @@
          * @return bool
          *   Value <i>True</i> if encoding is valid, and vice versa.
          */
-        
         public function isEncodingValid($encoding)
         {
             // Core Variables
@@ -160,12 +132,6 @@
         }
         
         /********************\
-        |* ENCODING METHODS *|
-        \********************/
-        
-        // ENCODING METHODS GO HERE
-        
-        /********************\
         |* DECODING METHODS *|
         \********************/
         
@@ -173,7 +139,7 @@
          * Converts provided encoding into chunks based on the base table.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $encoding
@@ -181,7 +147,6 @@
          * @return array
          *   Array containing chunks.
          */
-        
         public function convertEncodingToChunks($encoding)
         {
             // Core Variables
@@ -214,10 +179,4 @@
             
             return $chunks;
         }
-        
-        /*****************\
-        |* OTHER METHODS *|
-        \*****************/
-        
-        // OTHER METHODS GO HERE
     }
