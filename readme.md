@@ -77,7 +77,7 @@ Reference the examples below if you ever need to run them.
 
 ```bash
 bash ./scripts/phpunit.sh --testsuite essentials
-bash ./scripts/phpunit.sh --testsuite base
+bash ./scripts/phpunit.sh --testsuite library
 ```
 
 #### Installing Dependencies
