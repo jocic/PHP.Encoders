@@ -61,6 +61,10 @@ class Base16 extends BaseCore
         "8", "9", "A", "B", "C", "D", "E", "F"
     ];
     
+    /****************\
+    |* CORE METHODS *|
+    \****************/
+    
     /**
      * Encodes a provided string to <i>Base16</i> encoding.
      *  
@@ -85,7 +89,7 @@ class Base16 extends BaseCore
             $val = ord($ch);
             
             $c0 = ($val & 0x0F);
-            $c1 = ($val & 0xF0) >> 4;
+            $c1 = ($val & 0xF0) >> 0x04;
             
             $output .= $this->table[$c1];
             $output .= $this->table[$c0];
@@ -164,18 +168,18 @@ class Base16 extends BaseCore
     \*****************/
     
     /**
-     * Normalizes the <i>Base16</i> decoding provided as input.
+     * Normalizes the <i>Base16</i> encoding provided as input.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
      * @param string $value
-     *   User-provided <i>Base16</i> value.
+     *   User-provided <i>Base16</i> encoding.
      * @return string
-     *   Normalized <i>Base16</i> value.
+     *   Normalized <i>Base16</i> encoding.
      */
-    private function normalize(string $input) : string
+    protected function normalize(string $input) : string
     {
         return strtoupper(trim($input));
     }
