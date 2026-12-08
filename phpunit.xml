@@ -5,7 +5,7 @@
             <file>tests/0-essentials/autoloader.php</file>
             <file>tests/0-essentials/base.php</file>
         </testsuite>
-        <testsuite name="library">
+        <testsuite name="encoders">
             <file>tests/1-library/base16.php</file>
         </testsuite>
     </testsuites>

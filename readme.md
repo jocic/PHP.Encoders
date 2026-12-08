@@ -31,7 +31,7 @@ Only Base16, Base32 and Base64 are currently supported.
 #### Base 16
 
 ```php
-$encoder = new Jocic\Encoders\Base\Base16();
+$encoder = new Jocic\Encoders\Base16();
 
 echo $encoder->encode("foo");
 echo $encoder->decode("666F6F");
@@ -40,7 +40,7 @@ echo $encoder->decode("666F6F");
 #### Base 32
 
 ```php
-$encoder = new Jocic\Encoders\Base\Base32();
+$encoder = new Jocic\Encoders\Base32();
 
 echo $encoder->encode("foo");
 echo $encoder->decode("MZXW6===");
@@ -49,7 +49,7 @@ echo $encoder->decode("MZXW6===");
 #### Base 64
 
 ```php
-$encoder = new Jocic\Encoders\Base\Base64();
+$encoder = new Jocic\Encoders\Base64();
 
 echo $encoder->encode("foo");
 echo $encoder->decode("Zm9v");
@@ -71,13 +71,13 @@ composer require jocic/encoders
 Following unit tests are available:
 
 *   [Essentials](tests/0-essentials) - Tests for library's essentials ex. Autoloader, etc.
-*   [Library](tests/1-library) - Tests for Base encoders - Base16, Base32 & Base64.
+*   [Encoders](tests/1-encoders) - Tests for Base encoders - Base16, Base32 & Base64.
 
 Reference the examples below if you ever need to run them.
 
 ```bash
 bash ./scripts/phpunit.sh --testsuite essentials
-bash ./scripts/phpunit.sh --testsuite library
+bash ./scripts/phpunit.sh --testsuite encoders
 ```
 
 #### Installing Dependencies
