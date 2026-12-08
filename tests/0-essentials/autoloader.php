@@ -2,7 +2,7 @@
     
     /*******************************************************************\
     |* Author: Djordje Jocic                                           *|
-    |* Year: 2019                                                      *|
+    |* Year: 2026                                                      *|
     |* License: MIT License (MIT)                                      *|
     |* =============================================================== *|
     |* Personal Website: http://www.djordjejocic.com/                  *|
@@ -32,65 +32,95 @@
     use PHPUnit\Framework\TestCase;
     
     /**
-     * <i>TestAutoloader</i> class is used for testing project's autoloader as
-     * it isn't tested automatically by Travis CI.
+     * <i>TestAutoloader</i> class is used for testing project's autoloader.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2019 All Rights Reserved
+     * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      */
-    
-    class TestAutoloader extends TestCase
+    class Autoloader extends TestCase
     {
         /*********************\
-        |* GET & SET METHODS *|
+        |* PRIMARY FUNCTIONS *|
         \*********************/
         
-        // GET & SET METHODS GO HERE
-        
-        /*****************\
-        |* CHECK METHODS *|
-        \*****************/
-        
-        // CHECK METHODS GO HERE
-        
-        /*******************\
-        |* PRIMARY METHODS *|
-        \*******************/
+        /**
+         * Tests the project's autoloader registration.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testRegisteration()
+        {
+            spl_autoload_unregister("load_encoders_class");
+            
+            $this->assertFalse(in_array("load_encoders_class",
+                spl_autoload_functions()));
+            
+            include __DIR__ . "/../../source/Autoload.php";
+            
+            $this->assertTrue(in_array("load_encoders_class",
+                spl_autoload_functions()));
+        }
         
         /**
          * Tests the project's autoloading function.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2019 All Rights Reserved
+         * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @return void
          */
-        
-        public function testFunction()
+        public function testLoader()
         {
-            // Core Variables
+            $testValues = [ [
+                "class"  => "\Jocic\Encoders\Base\Base16",
+                "exists" => true
+            ], [
+                "class"  => "\Jocic\Encoders\Base\Base32",
+                "exists" => true
+            ], [
+                "class"  => "\Jocic\Encoders\Base\Base64",
+                "exists" => true
+            ], [
+                "class"  => "\Jocic\Encoders\Base\Base64",
+                "exists" => true
+            ], [
+                "class"  => "\Jocic\Encoders\Base\Base64",
+                "exists" => true
+            ], [
+                "class"  => "\Jocic\Encoders\Base\Base161",
+                "exists" => false
+            ], [
+                "class"  => "\Jocic\Encoders\Base\BaSe16",
+                "exists" => true
+            ], [
+                "class"  => "\Jocic\Encoders\Base\BASE16",
+                "exists" => true
+            ], [
+                "class"  => "\Jocic\Encoders\Ba se\Base16",
+                "exists" => false
+            ], [
+                "class"  => "\Jocic\Encoders\Base\ Base16",
+                "exists" => false
+            ], [
+                "class"  => "\Jocic\Encoders\Base\Base16 ",
+                "exists" => false
+            ], [
+                "class"  => "\Jocic\Encoders\Base\ Base16 ",
+                "exists" => false
+            ] ];
             
-            $testValues = [
-                "\Jocic\Encoders\Base\Base32" => true,
-                "\Jocic\Encoders\BAse\Potato" => false,
-            ];
-            
-            // Logic
-            
-            foreach ($testValues as $testValue => $testResult)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($testResult,
-                    load_encoders_class($testValue), $testValue);
+                extract($testValue);
+                
+                $this->assertSame($exists,
+                    load_encoders_class($class), $class);
             }
         }
-        
-        /*********************\
-        |* SECONDARY METHODS *|
-        \*********************/
-        
-        // SECONDARY METHODS GO HERE
     }
-    
-?>

@@ -29,42 +29,49 @@
     |* OTHER DEALINGS IN THE SOFTWARE.                                 *|
     \*******************************************************************/
     
-    // Step 1 - Define Autoload Function.
+    // Define Autoload Function
     
-    /**
-     * Loads a desired class from the project's source directory.
-     * 
-     * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2026 All Rights Reserved
-     * @version   1.0.0
-     * 
-     * @param string $class_name
-     *   Name of the class, ex. <i>Jocic\Encoders\Base\Base32</i>.
-     * @return bool
-     *   Value <i>TRUE</i> if class was included, and vice versa.
-     */
-    function load_encoders_class($class_name)
+    if (!function_exists("load_encoders_class"))
     {
-        // Core Variables
-        
-        $class_name = str_replace("\\", DIRECTORY_SEPARATOR, $class_name) . ".php";
-        $class_file = join(DIRECTORY_SEPARATOR, [
-            __DIR__,
-            $class_name
-        ]);
-        
-        // Logic
-        
-        if (is_file($class_file))
+        /**
+         * Loads a desired class from the project's source directory.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @param string $class_name
+         *   Name of the class, ex. <i>Jocic\Encoders\Base16</i>.
+         * @return bool
+         *   Value <i>TRUE</i> if the class was included, and vice versa.
+         */
+        function load_encoders_class($class_name)
         {
-            include $class_file;
+            // Step 1 - Check If Class Was Defined
             
-            return true;
+            if (class_exists($class_name, false))
+            {
+                return true;
+            }
+            
+            // Step 2 - Include Class If It Exists
+            
+            $class_location = join(DIRECTORY_SEPARATOR, [
+                __DIR__,
+                str_replace("\\", DIRECTORY_SEPARATOR, $class_name)
+            ]) . ".php";
+            
+            if (is_file($class_location))
+            {
+                include $class_location;
+                
+                return true;
+            }
+            
+            return false;
         }
-        
-        return false;
     }
     
-    // Step 2 - Register Autoload Function
+    // Register Autoload Function
     
     spl_autoload_register("load_encoders_class");
