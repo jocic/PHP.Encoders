@@ -463,5 +463,3 @@
         
         // OTHER METHODS GO HERE
     }
-    
-?>

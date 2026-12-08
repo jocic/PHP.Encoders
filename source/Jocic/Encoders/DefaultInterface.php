@@ -107,5 +107,3 @@
         
         // OTHER METHODS GO HERE
     }
-    
-?>

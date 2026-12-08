@@ -471,5 +471,3 @@
         
         // OTHER METHODS GO HERE
     }
-    
-?>

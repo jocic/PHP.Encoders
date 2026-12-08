@@ -303,5 +303,3 @@
         
         // OTHER METHODS GO HERE
     }
-    
-?>

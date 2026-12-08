@@ -69,5 +69,3 @@
     // Step 2 - Register Autoload Function
     
     spl_autoload_register("load_encoders_class");
-    
-?>
