@@ -29,7 +29,7 @@
 |* OTHER DEALINGS IN THE SOFTWARE.                                 *|
 \*******************************************************************/
 
-namespace Jocic\Encoders\Base;
+namespace Jocic\Encoders\Interfaces;
 
 /**
  * <i>BaseInterface</i> is used to enforce implementation
@@ -66,5 +66,5 @@ interface BaseInterface
     |* CHECK METHODS *|
     \*****************/
     
-    public function isValid($input) : bool;
+    public function isValid(string $input) : bool;
 }
