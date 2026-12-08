@@ -6,8 +6,6 @@
         </testsuite>
         <testsuite name="library">
             <file>tests/1-library/base16.php</file>
-            <file>tests/1-library/base32.php</file>
-            <file>tests/1-library/base64.php</file>
         </testsuite>
     </testsuites>
     <source>

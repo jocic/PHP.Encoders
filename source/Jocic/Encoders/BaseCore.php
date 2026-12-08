@@ -1,0 +1,259 @@
+<?php
+
+/*******************************************************************\
+|* Author: Djordje Jocic                                           *|
+|* Year: 2026                                                      *|
+|* License: MIT License (MIT)                                      *|
+|* =============================================================== *|
+|* Personal Website: http://www.djordjejocic.com/                  *|
+|* =============================================================== *|
+|* Permission is hereby granted, free of charge, to any person     *|
+|* obtaining a copy of this software and associated documentation  *|
+|* files (the "Software"), to deal in the Software without         *|
+|* restriction, including without limitation the rights to use,    *|
+|* copy, modify, merge, publish, distribute, sublicense, and/or    *|
+|* sell copies of the Software, and to permit persons to whom the  *|
+|* Software is furnished to do so, subject to the following        *|
+|* conditions.                                                     *|
+|* --------------------------------------------------------------- *|
+|* The above copyright notice and this permission notice shall be  *|
+|* included in all copies or substantial portions of the Software. *|
+|* --------------------------------------------------------------- *|
+|* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, *|
+|* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES *|
+|* OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND        *|
+|* NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT     *|
+|* HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,    *|
+|* WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, RISING     *|
+|* FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR   *|
+|* OTHER DEALINGS IN THE SOFTWARE.                                 *|
+\*******************************************************************/
+
+namespace Jocic\Encoders;
+
+use Jocic\Encoders\Interfaces\BaseInterface;
+
+/**
+ * <i>BaseCore</i> class implements common methods shared across
+ * all Base encoding implementations.
+ * 
+ * @author    Djordje Jocic <office@djordjejocic.com>
+ * @copyright 2026 All Rights Reserved
+ * @version   1.0.0
+ */
+class BaseCore implements BaseInterface
+{
+    /******************\
+    |* CORE VARIABLES *|
+    \******************/
+    
+    /**
+     * Array containing characters of the encoding table.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected array $table = [];
+    
+    /**
+     * Array containing values of the lookup table used for decoding.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected array $lookup = [];
+    
+    /**
+     * Single character used for padding-purposes in an encoding scheme.
+     * 
+     * @var    string
+     * @access protected
+     */
+    protected string $padding = "";
+    
+    /*******************\
+    |* MAGIC FUNCTIONS *|
+    \*******************/
+    
+    /**
+     * Generic PHP constructor for the class <i>BaseCore</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     */
+    public function __construct()
+    {
+        $this->lookup = array_flip($this->table);
+    }
+    
+    /***************\
+    |* GET METHODS *|
+    \***************/
+    
+    /**
+     * Returns an array containing characters of the encoding table.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return array
+     *   Array containing characters of the encoding table.
+     */
+    public function getTable() : array
+    {
+        return $this->table;
+    }
+    
+    /**
+     * Returns a string containing a single character used for
+     * padding-purposes in an encoding scheme.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return string
+     *   Padding character, e.g. <i>=</i>.
+     */
+    public function getPadding() : string
+    {
+        return $this->padding;
+    }
+    
+    /***************\
+    |* GET METHODS *|
+    \***************/
+    
+    /**
+     * Sets an array containing characters of the encoding table.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param array $table
+     *   Array containing characters of the encoding table.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
+    public function setTable(array $table) : self
+    {
+        $this->table  = $table;
+        $this->lookup = array_flip($table);
+        
+        return $this;
+    }
+    
+    /**
+     * Sets a string containing a single character used for
+     * padding-purposes in an encoding scheme.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $padding
+     *   Padding character, e.g. <i>=</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
+    public function setPadding(string $padding) : self
+    {
+        $this->padding = $padding;
+        
+        return $this;
+    }
+    
+    /****************\
+    |* CORE METHODS *|
+    \****************/
+    
+    /**
+     * Encodes a provided string to a desired <i>Base</i> encoding.
+     * 
+     * <strong>Note:</strong> Placeholder method.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $input
+     *   Input string that needs to be encoded.
+     * @return
+     *   Base-encoded input string.
+     */
+    public function encode(string $input) : string
+    {
+        return "";
+    }
+    
+    /**
+     * Decodes a provided string from a <i>Base</i> encoding.
+     * 
+     * <strong>Note:</strong> Placeholder method.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $input
+     *   Input string that needs to be decoded.
+     * @return
+     *   Base-decoded input string.
+     */
+    public function decode(string $input) : string
+    {
+        return "";
+    }
+    
+    /*****************\
+    |* CHECK METHODS *|
+    \*****************/
+    
+    /**
+     * Checks if a provided encoding is valid or not.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $encoding
+     *   Encoding that needs to be checked.
+     * @return bool
+     *   Value <i>TRUE</i> if encoding is valid, and vice versa.
+     */
+    public function isValid(string $input) : bool
+    {
+        // Step 1 - Check Padding
+        
+        $n = strlen($input);
+        
+        for ($i = $n - 1; $i >= 0; $i--)
+        {
+            $ch = $input[$i];
+            
+            if ($ch === $this->padding)
+            {
+                $n--; continue;
+            }
+            
+            break;
+        }
+        
+        // Step 2 - Check Encoding
+        
+        for ($i = 0; $i < $n; $i++)
+        {
+            $ch = $input[$i];
+            
+            if (isset($this->lookup[$ch]) === false)
+            {
+                return false;
+            }
+        }
+        
+        return true;
+    }
+}

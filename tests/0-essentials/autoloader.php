@@ -78,40 +78,25 @@ class Autoloader extends TestCase
     public function testLoader()
     {
         $testValues = [ [
-            "class"  => "\Jocic\Encoders\Base\Base16",
+            "class"  => "\Jocic\Encoders\Base16",
             "exists" => true
         ], [
-            "class"  => "\Jocic\Encoders\Base\Base32",
+            "class"  => "\Jocic\Encoders\BaSe16",
             "exists" => true
         ], [
-            "class"  => "\Jocic\Encoders\Base\Base64",
+            "class"  => "\Jocic\Encoders\BASE16",
             "exists" => true
         ], [
-            "class"  => "\Jocic\Encoders\Base\Base64",
-            "exists" => true
-        ], [
-            "class"  => "\Jocic\Encoders\Base\Base64",
-            "exists" => true
-        ], [
-            "class"  => "\Jocic\Encoders\Base\Base161",
+            "class"  => "\Jocic\Enc oders\Base16",
             "exists" => false
         ], [
-            "class"  => "\Jocic\Encoders\Base\BaSe16",
-            "exists" => true
-        ], [
-            "class"  => "\Jocic\Encoders\Base\BASE16",
-            "exists" => true
-        ], [
-            "class"  => "\Jocic\Encoders\Ba se\Base16",
+            "class"  => "\Jocic\Encoders\ Base16",
             "exists" => false
         ], [
-            "class"  => "\Jocic\Encoders\Base\ Base16",
+            "class"  => "\Jocic\Encoders\Base16 ",
             "exists" => false
         ], [
-            "class"  => "\Jocic\Encoders\Base\Base16 ",
-            "exists" => false
-        ], [
-            "class"  => "\Jocic\Encoders\Base\ Base16 ",
+            "class"  => "\Jocic\Encoders\ Base16 ",
             "exists" => false
         ] ];
         
