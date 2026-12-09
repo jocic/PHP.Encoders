@@ -8,6 +8,7 @@
         <testsuite name="encoders">
             <file>tests/1-encoders/base16.php</file>
             <file>tests/1-encoders/base32.php</file>
+            <file>tests/1-encoders/base32hex.php</file>
         </testsuite>
     </testsuites>
     <source>
