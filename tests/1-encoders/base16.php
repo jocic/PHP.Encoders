@@ -315,4 +315,57 @@ class TestBase16 extends TestCase
                 $encoder->isValid($input));
         }
     }
+    
+    /**
+     * Tests normalization function of the <i>Base16</i> implementation.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    public function testNormalization() : void
+    {
+        $encoder = new class extends Base16
+        {
+            public function __normalize($input)
+            {
+                return $this->normalize($input);
+            }
+        };
+        
+        /////////////////////////////////
+       
+        $testValues = [ [
+            "input"  => "666F6F62",
+            "output" => "666F6F62"
+        ], [
+            "input"  => " 666F6F62",
+            "output" => "666F6F62"
+        ], [
+            "input"  => "666F6F62 ",
+            "output" => "666F6F62"
+        ], [
+            "input"  => " 666F6F62 ",
+            "output" => "666F6F62"
+        ], [
+            "input"  => "666f6f62",
+            "output" => "666F6F62"
+        ], [
+            "input"  => "666f6F62",
+            "output" => "666F6F62"
+        ], [
+            "input"  => "666F6f62",
+            "output" => "666F6F62"
+        ] ];
+        
+        foreach ($testValues as $testValue)
+        {
+            extract($testValue);
+            
+            $this->assertSame($output,
+                $encoder->__normalize($input));
+        }
+    }
 }
