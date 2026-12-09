@@ -184,7 +184,7 @@ class Base32 extends BaseCore
         
         if (!$this->isValid($input))
         {
-            throw new \Exception("Invalid input");
+            throw new \InvalidArgumentException("Invalid input");
         }
         
         // Step 2 - Decode Input
@@ -219,14 +219,26 @@ class Base32 extends BaseCore
             $out3 = chr((($val4 & 0x1) << 7) | ($val5 << 2) | ($val6 >> 3));
             $out4 = chr((($val6 & 0x7) << 5) |                ($val7     ));
             
-            $output .= ($out0 == chr(0)) ? "" : $out0;
-            $output .= ($out1 == chr(0)) ? "" : $out1;
-            $output .= ($out2 == chr(0)) ? "" : $out2;
-            $output .= ($out3 == chr(0)) ? "" : $out3;
-            $output .= ($out4 == chr(0)) ? "" : $out4;
+            $output .= $out0;
+            $output .= $out1;
+            $output .= $out2;
+            $output .= $out3;
+            $output .= $out4;
         }
         
-        return $output;
+        // Step 3 - Trim Output
+        
+        $m  = strlen($output);
+        $pc = 0;
+        
+        for ($i = $n - 1; $i >= 0 && $input[$i] == $this->padding; $i--)
+        {
+            $pc += ($input[$i] == $this->padding);
+        }
+        
+        $m -= intdiv($pc * 5 + 7, 8);
+        
+        return substr($output, 0, $m);
     }
     
     /*****************\
