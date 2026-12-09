@@ -152,49 +152,169 @@ class TestBase32 extends TestCase
        
         $testValues = [ [
             "input"  => "",
-            "output" => ""
+            "output" => "",
+            "valid"  => true
         ], [
             "input"  => "MY======",
-            "output" => "f"
+            "output" => "f",
+            "valid"  => true
         ], [
             "input"  => "MZXQ====",
-            "output" => "fo"
+            "output" => "fo",
+            "valid"  => true
         ], [
             "input"  => "MZXW6===",
-            "output" => "foo"
+            "output" => "foo",
+            "valid"  => true
         ], [
             "input"  => "MZXW6YQ=",
-            "output" => "foob"
+            "output" => "foob",
+            "valid"  => true
         ], [
             "input"  => "MZXW6YTB",
-            "output" => "fooba"
+            "output" => "fooba",
+            "valid"  => true
         ], [
             "input"  => "MZXW6YTBOI======",
-            "output" => "foobar"
+            "output" => "foobar",
+            "valid"  => true
         ], [
             "input"  => "MZXW6YTBOIYQ====",
-            "output" => "foobar1"
+            "output" => "foobar1",
+            "valid"  => true
         ], [
             "input"  => "MZXW6YTBOIYTE===",
-            "output" => "foobar12"
+            "output" => "foobar12",
+            "valid"  => true
         ], [
             "input"  => "MZXW6YTBOIYTEMY=",
-            "output" => "foobar123"
+            "output" => "foobar123",
+            "valid"  => true
         ], [
             "input"  => "JBSWY3DPEBLW64TMMQQQ====",
-            "output" => "Hello World!"
+            "output" => "Hello World!",
+            "valid"  => true
         ], [
             "input"  => "KRUGKIDROVUWG2ZAMJZG653OEBTG66BANJ2W24DTEBXXMZLSEB2GQZJANRQXU6JAMRXWOLQ=",
-            "output" => "The quick brown fox jumps over the lazy dog."
+            "output" => "The quick brown fox jumps over the lazy dog.",
+            "valid"  => true
+        ], [
+            "input"  => "MY=====",
+            "output" => NULL,
+            "valid"  => false
+        ], [
+            "input"  => "MZXW6YQ",
+            "output" => NULL,
+            "valid"  => false
+        ], [
+            "input"  => "JBSWY3DPEBLW64TMMQQQ===",
+            "output" => NULL,
+            "valid"  => false
+        ], [
+            "input"  => "JBSWY3DPEBL84TMMQQQ====",
+            "output" => NULL,
+            "valid"  => false
         ] ];
         
         foreach ($testValues as $testValue)
         {
             extract($testValue);
             
-            $this->assertSame($output,
-                $encoder->decode($input));
+            if ($valid)
+            {
+                $this->assertSame($output,
+                    $encoder->decode($input));
+            }
+            else
+            {
+                try
+                {
+                    $encoder->decode($input);
+                    
+                    $this->fail("Exception should've been thrown!");
+                }
+                catch (\Exception $e)
+                {
+                    $this->assertSame($e->getMessage(),
+                        "Invalid input");
+                }
+            }
         }
+    }
     
+    /*****************\
+    |* CHECK METHODS *|
+    \*****************/
+    
+    /**
+     * Tests encoding validation for the <i>Base32</i> implementation.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    public function testValidation() : void
+    {
+        $encoder = new Base32();
+       
+        $testValues = [ [
+            "input" => "",
+            "valid" => true
+        ], [
+            "input" => "MY======",
+            "valid" => true
+        ], [
+            "input" => "MZXQ====",
+            "valid" => true
+        ], [
+            "input" => "MZXW6===",
+            "valid" => true
+        ], [
+            "input" => "MZXW6YQ=",
+            "valid" => true
+        ], [
+            "input" => "MZXW6YTB",
+            "valid" => true
+        ], [
+            "input" => "MZXW6YTBOI======",
+            "valid" => true
+        ], [
+            "input" => "MZXW6YTBOIYQ====",
+            "valid" => true
+        ], [
+            "input" => "MZXW6YTBOIYTE===",
+            "valid" => true
+        ], [
+            "input" => "MZXW6YTBOIYTEMY=",
+            "valid" => true
+        ], [
+            "input" => "JBSWY3DPEBLW64TMMQQQ====",
+            "valid" => true
+        ], [
+            "input" => "KRUGKIDROVUWG2ZAMJZG653OEBTG66BANJ2W24DTEBXXMZLSEB2GQZJANRQXU6JAMRXWOLQ=",
+            "valid" => true
+        ], [
+            "input" => "MY=====",
+            "valid" => false
+        ], [
+            "input" => "MZXW6YQ",
+            "valid" => false
+        ], [
+            "input" => "JBSWY3DPEBLW64TMMQQQ===",
+            "valid" => false
+        ], [
+            "input" => "JBSWY3DPEBL84TMMQQQ====",
+            "valid" => false
+        ] ];
+        
+        foreach ($testValues as $testValue)
+        {
+            extract($testValue);
+            
+            $this->assertSame($valid,
+                $encoder->isValid($input));
+        }
     }
 }

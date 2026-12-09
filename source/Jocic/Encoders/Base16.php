@@ -85,14 +85,17 @@ class Base16 extends BaseCore
         
         for ($i = 0; $i < $n; $i++)
         {
-            $ch  = $input[$i];
-            $val = ord($ch);
+            $chr = $input[$i];
+            $val = ord($chr);
             
-            $c0 = ($val & 0x0F);
-            $c1 = ($val & 0xF0) >> 0x04;
+            $idx0 = ($val & 0x0F);
+            $idx1 = ($val & 0xF0) >> 0x04;
             
-            $output .= $this->table[$c1];
-            $output .= $this->table[$c0];
+            $out0 = $this->table[$idx0];
+            $out1 = $this->table[$idx1];
+            
+            $output .= $out1;
+            $output .= $out0;
         }
         
         return $output;
@@ -129,12 +132,15 @@ class Base16 extends BaseCore
         
         for ($i = 1; $i < $n; $i+=2)
         {
-            $ch0 = $input[$i - 1];
-            $ch1 = $input[$i    ];
+            $chr0 = $input[$i - 1];
+            $chr1 = $input[$i    ];
             
-            $val = ($this->lookup[$ch0] << 4) | $this->lookup[$ch1];
+            $val0 = $this->lookup[$chr0];
+            $val1 = $this->lookup[$chr1];
             
-            $output .= chr($val);
+            $out0 = chr(($val0 << 4) | $val1);
+            
+            $output .= $out0;
         }
         
         return $output;

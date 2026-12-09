@@ -193,9 +193,6 @@ class Base32 extends BaseCore
         
         $n = strlen($input);
         
-        $b = 0;
-        $i = 0;
-        
         for ($i = 7; $i < $n; $i+=8)
         {
             $chr0 = $input[$i - 7];
@@ -216,17 +213,17 @@ class Base32 extends BaseCore
             $val6 = isset($this->lookup[$chr6]) ? $this->lookup[$chr6] : 0;
             $val7 = isset($this->lookup[$chr7]) ? $this->lookup[$chr7] : 0;
             
-            $d0 = chr((($val0      ) << 3) |                ($val1 >> 2));
-            $d1 = chr((($val1 & 0x3) << 6) | ($val2 << 1) | ($val3 >> 4));
-            $d2 = chr((($val3 & 0xF) << 4) |                ($val4 >> 1));
-            $d3 = chr((($val4 & 0x1) << 7) | ($val5 << 2) | ($val6 >> 3));
-            $d4 = chr((($val6 & 0x7) << 5) |                ($val7     ));
+            $out0 = chr((($val0      ) << 3) |                ($val1 >> 2));
+            $out1 = chr((($val1 & 0x3) << 6) | ($val2 << 1) | ($val3 >> 4));
+            $out2 = chr((($val3 & 0xF) << 4) |                ($val4 >> 1));
+            $out3 = chr((($val4 & 0x1) << 7) | ($val5 << 2) | ($val6 >> 3));
+            $out4 = chr((($val6 & 0x7) << 5) |                ($val7     ));
             
-            $output .= ($d0 == chr(0)) ? "" : $d0;
-            $output .= ($d1 == chr(0)) ? "" : $d1;
-            $output .= ($d2 == chr(0)) ? "" : $d2;
-            $output .= ($d3 == chr(0)) ? "" : $d3;
-            $output .= ($d4 == chr(0)) ? "" : $d4;
+            $output .= ($out0 == chr(0)) ? "" : $out0;
+            $output .= ($out1 == chr(0)) ? "" : $out1;
+            $output .= ($out2 == chr(0)) ? "" : $out2;
+            $output .= ($out3 == chr(0)) ? "" : $out3;
+            $output .= ($out4 == chr(0)) ? "" : $out4;
         }
         
         return $output;
