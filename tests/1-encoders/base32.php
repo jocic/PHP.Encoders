@@ -138,7 +138,7 @@ class TestBase32 extends TestCase
     }
     
     /**
-     * Tests encoding validation for the <i>Base32</i> implementation.
+     * Tests decoding of the <i>Base32</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -315,6 +315,69 @@ class TestBase32 extends TestCase
             
             $this->assertSame($valid,
                 $encoder->isValid($input));
+        }
+    }
+    
+    /*****************\
+    |* OTHER METHODS *|
+    \*****************/
+    
+    /**
+     * Tests normalization function of the <i>Base32</i> implementation.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    public function testNormalization() : void
+    {
+        $encoder = new class extends Base32
+        {
+            public function __normalize($input)
+            {
+                return $this->normalize($input);
+            }
+        };
+        
+        /////////////////////////////////
+       
+        $testValues = [ [
+            "input"  => "MY======",
+            "output" => "MY======"
+        ], [
+            "input"  => " MY======",
+            "output" => "MY======"
+        ], [
+            "input"  => "MY====== ",
+            "output" => "MY======"
+        ], [
+            "input"  => " MY====== ",
+            "output" => "MY======"
+        ], [
+            "input"  => "my======",
+            "output" => "MY======"
+        ], [
+            "input"  => "My======",
+            "output" => "MY======"
+        ], [
+            "input"  => "mY======",
+            "output" => "MY======"
+        ], [
+            "input"  => "MZXW6YTBOIYQ====",
+            "output" => "MZXW6YTBOIYQ===="
+        ], [
+            "input"  => "mzXW6yTBoiYQ====",
+            "output" => "MZXW6YTBOIYQ===="
+        ] ];
+        
+        foreach ($testValues as $testValue)
+        {
+            extract($testValue);
+            
+            $this->assertSame($output,
+                $encoder->__normalize($input));
         }
     }
 }
