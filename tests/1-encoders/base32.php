@@ -140,13 +140,15 @@ class TestBase32 extends TestCase
     /**
      * Tests decoding of the <i>Base32</i> implementation.
      * 
+     * <strong>Test Case:</strong> Text-Based Encodings
+     * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
      * @return void
      */
-    public function testDecoding() : void
+    public function testDecoding_TEXT() : void
     {
         $encoder = new Base32();
        
@@ -224,6 +226,101 @@ class TestBase32 extends TestCase
             {
                 $this->assertSame($output,
                     $encoder->decode($input));
+            }
+            else
+            {
+                try
+                {
+                    $encoder->decode($input);
+                    
+                    $this->fail("Exception should've been thrown!");
+                }
+                catch (\Exception $e)
+                {
+                    $this->assertSame($e->getMessage(),
+                        "Invalid input");
+                }
+            }
+        }
+    }
+    
+    /**
+     * Tests decoding of the <i>Base32</i> implementation.
+     * 
+     * <strong>Test Case:</strong> Binary Encodings
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    public function testDecoding_BINARY() : void
+    {
+        $encoder = new Base32();
+       
+        $testValues = [ [
+            "input"  => "",
+            "output" => "",
+            "valid"  => true
+        ], [
+            "input"  => "74======",
+            "output" => "\xFF",
+            "valid"  => true
+        ], [
+            "input"  => "77======",
+            "output" => "\xFF",
+            "valid"  => true
+        ], [
+            "input"  => "VI======",
+            "output" => "\xAA",
+            "valid"  => true
+        ], [
+            "input"  => "VK5Q====",
+            "output" => "\xAA\xBB",
+            "valid"  => true
+        ], [
+            "input"  => "VK54Y===",
+            "output" => "\xAA\xBB\xCC",
+            "valid"  => true
+        ], [
+            "input"  => "VK54ZXI=",
+            "output" => "\xAA\xBB\xCC\xDD",
+            "valid"  => true
+        ], [
+            "input"  => "VK54ZXPO",
+            "output" => "\xAA\xBB\xCC\xDD\xEE",
+            "valid"  => true
+        ], [
+            "input"  => "VIAA====",
+            "output" => "\xAA\x00",
+            "valid"  => true
+        ], [
+            "input"  => "VIALWAA=",
+            "output" => "\xAA\x00\xBB\x00",
+            "valid"  => true
+        ], [
+            "input"  => "VIALWAA=",
+            "output" => "\xAA\x00\xBB\x00",
+            "valid"  => true
+        ], [
+            "input"  => "VIALWAGM",
+            "output" => "\xAA\x00\xBB\x00\xCC",
+            "valid"  => true
+        ], [
+            "input"  => "VIAAAAAA",
+            "output" => "\xAA\x00\x00\x00\x00",
+            "valid"  => true
+        ] ];
+        
+        foreach ($testValues as $testValue)
+        {
+            extract($testValue);
+            
+            if ($valid)
+            {
+                $this->assertSame($output,
+                    $encoder->decode($input), $input);
             }
             else
             {
