@@ -94,74 +94,129 @@ class Base32 extends BaseCore
     {
         // Step 1 - Encode Input
         
-        $output = "";
-        
         $n = strlen($input);
         
-        $val = 0;
-        $rem = 0;
+        $output = "";
+        $buffer = 0;
+        $queued = 0;
         
-        $val_shift = 0;
-        $rem_shift = 0;
-        
-        for ($i = 0, $j = 0; $i < $n; $i++, $j = ($j + 1) % 5)
+        for ($i = 0; $i < $n; $i++)
         {
-            $chr = $input[$i];
-            $val = ord($chr);
+            $byte = ord($input[$i]);
             
-            $val_shift = 3 + $val_shift;
-            $rem_shift = 8 - $val_shift;
+            $buffer <<= 8;
+            $buffer  |= $byte;
             
-            $idx = (($rem << $rem_shift) | ($val >> $val_shift)) & 0x1F;
-            $rem = ($val & (0xFF >> $rem_shift));
-            
-            $output .= $this->table[$idx];
-            
-            if ($j == 1)
+            if (++$queued == 5)
             {
-                $idx = ($rem >> 1) & 0x1F;
-                $rem = ($rem & 0x1);
+                $idx0 = ($buffer >> 35) & 0x1F;
+                $idx1 = ($buffer >> 30) & 0x1F;
+                $idx2 = ($buffer >> 25) & 0x1F;
+                $idx3 = ($buffer >> 20) & 0x1F;
+                $idx4 = ($buffer >> 15) & 0x1F;
+                $idx5 = ($buffer >> 10) & 0x1F;
+                $idx6 = ($buffer >>  5) & 0x1F;
+                $idx7 = ($buffer      ) & 0x1F;
                 
-                $val_shift = 1;
+                $out0 = $this->table[$idx0];
+                $out1 = $this->table[$idx1];
+                $out2 = $this->table[$idx2];
+                $out3 = $this->table[$idx3];
+                $out4 = $this->table[$idx4];
+                $out5 = $this->table[$idx5];
+                $out6 = $this->table[$idx6];
+                $out7 = $this->table[$idx7];
                 
-                $output .= $this->table[$idx];
+                $output .= ($out0 . $out1 . $out2 . $out3 .
+                    $out4 . $out5 . $out6 . $out7);
+                
+                $buffer = $queued = 0;
             }
-            else if ($j == 3)
-            {
-                $idx = ($rem >> 2) & 0x1F;
-                $rem = ($rem & 0x3);
-                
-                $val_shift = 2;
-                
-                $output .= $this->table[$idx];
-            }
-            else if ($j == 4)
-            {
-                $idx = $rem & 0x1F;
-                $rem = 0x0;
-                
-                $val_shift = 0;
-                
-                $output .= $this->table[$idx];
-            }
+        }
+        
+        if ($queued == 0)
+        {
+            return $output;
         }
         
         // Step 2 - Handle Remainder
         
-        if ($rem > 0)
+        $m = strlen($output);
+        
+        if ($queued == 1)
         {
-            $idx = ($rem << (5 - $val_shift));
+            $m += 8;
             
-            $output .= $this->table[$idx];
+            $idx0 = ($buffer >> 3)  & 0x1F;
+            $idx1 = ($buffer << 2)  & 0x1F;
+            
+            $out0 = $this->table[$idx0];
+            $out1 = $this->table[$idx1];
+            
+            $output .= ($out0 . $out1);
+        }
+        else if ($queued == 2)
+        {
+            $m += 8;
+            
+            $idx0 = ($buffer >> 11)  & 0x1F;
+            $idx1 = ($buffer >>  6)  & 0x1F;
+            $idx2 = ($buffer >>  1)  & 0x1F;
+            $idx3 = ($buffer <<  4)  & 0x1F;
+            
+            $out0 = $this->table[$idx0];
+            $out1 = $this->table[$idx1];
+            $out2 = $this->table[$idx2];
+            $out3 = $this->table[$idx3];
+            
+            $output .= ($out0 . $out1 . $out2 . $out3);
+        }
+        else if ($queued == 3)
+        {
+            $m += 8;
+            
+            $idx0 = ($buffer >> 19)  & 0x1F;
+            $idx1 = ($buffer >> 14)  & 0x1F;
+            $idx2 = ($buffer >>  9)  & 0x1F;
+            $idx3 = ($buffer >>  4)  & 0x1F;
+            $idx4 = ($buffer <<  1)  & 0x1F;
+            
+            $out0 = $this->table[$idx0];
+            $out1 = $this->table[$idx1];
+            $out2 = $this->table[$idx2];
+            $out3 = $this->table[$idx3];
+            $out4 = $this->table[$idx4];
+            
+            $output .= ($out0 . $out1 . $out2 . $out3 . $out4);
+        }
+        else if ($queued == 4)
+        {
+            $m += 8;
+            
+            $idx0 = ($buffer >> 27)  & 0x1F;
+            $idx1 = ($buffer >> 22)  & 0x1F;
+            $idx2 = ($buffer >> 17)  & 0x1F;
+            $idx3 = ($buffer >> 12)  & 0x1F;
+            $idx4 = ($buffer >>  7)  & 0x1F;
+            $idx5 = ($buffer >>  2)  & 0x1F;
+            $idx6 = ($buffer <<  3)  & 0x1F;
+            
+            $out0 = $this->table[$idx0];
+            $out1 = $this->table[$idx1];
+            $out2 = $this->table[$idx2];
+            $out3 = $this->table[$idx3];
+            $out4 = $this->table[$idx4];
+            $out5 = $this->table[$idx5];
+            $out6 = $this->table[$idx6];
+            
+            $output .= ($out0 . $out1 . $out2 . $out3 . $out4 . $out5 . $out6);
+        }
+        else
+        {
+            throw new \Exception("Fatal error");
         }
         
-        // Step 3 - Handle Padding
-        
-        $plen = strlen($output) + (8 - strlen($output) % 8) % 8;
-        
-        $output = str_pad($output, $plen, $this->padding);
-        
-        return $output;
+        return str_pad($output, $m, $this->padding);
     }
     
     /**
@@ -189,56 +244,103 @@ class Base32 extends BaseCore
         
         // Step 2 - Decode Input
         
-        $output = "";
-        
         $n = strlen($input);
         
-        for ($i = 7; $i < $n; $i+=8)
+        while ($n > 0 && $input[$n - 1] == $this->padding)
         {
-            $chr0 = $input[$i - 7];
-            $chr1 = $input[$i - 6];
-            $chr2 = $input[$i - 5];
-            $chr3 = $input[$i - 4];
-            $chr4 = $input[$i - 3];
-            $chr5 = $input[$i - 2];
-            $chr6 = $input[$i - 1];
-            $chr7 = $input[$i    ];
+            $n--;
+        }
+        
+        $output = "";
+        $buffer = 0;
+        $queued = 0;
+        
+        for ($i = 0; $i < $n; $i++)
+        {
+            $char = $input[$i];
+            $byte = $this->lookup[$char];
             
-            $val0 = isset($this->lookup[$chr0]) ? $this->lookup[$chr0] : 0;
-            $val1 = isset($this->lookup[$chr1]) ? $this->lookup[$chr1] : 0;
-            $val2 = isset($this->lookup[$chr2]) ? $this->lookup[$chr2] : 0;
-            $val3 = isset($this->lookup[$chr3]) ? $this->lookup[$chr3] : 0;
-            $val4 = isset($this->lookup[$chr4]) ? $this->lookup[$chr4] : 0;
-            $val5 = isset($this->lookup[$chr5]) ? $this->lookup[$chr5] : 0;
-            $val6 = isset($this->lookup[$chr6]) ? $this->lookup[$chr6] : 0;
-            $val7 = isset($this->lookup[$chr7]) ? $this->lookup[$chr7] : 0;
+            $buffer <<= 5;
+            $buffer  |= $byte;
             
-            $out0 = chr((($val0      ) << 3) |                ($val1 >> 2));
-            $out1 = chr((($val1 & 0x3) << 6) | ($val2 << 1) | ($val3 >> 4));
-            $out2 = chr((($val3 & 0xF) << 4) |                ($val4 >> 1));
-            $out3 = chr((($val4 & 0x1) << 7) | ($val5 << 2) | ($val6 >> 3));
-            $out4 = chr((($val6 & 0x7) << 5) |                ($val7     ));
+            if (++$queued == 8)
+            {
+                $out0 = chr(($buffer >> 32) & 0xFF);
+                $out1 = chr(($buffer >> 24) & 0xFF);
+                $out2 = chr(($buffer >> 16) & 0xFF);
+                $out3 = chr(($buffer >>  8) & 0xFF);
+                $out4 = chr(($buffer      ) & 0xFF);
+                
+                $output .= ($out0 . $out1 . $out2 . $out3 . $out4);
+                
+                $buffer = $queued = 0;
+            }
+        }
+        
+        if ($queued == 0)
+        {
+            return $output;
+        }
+        
+        // Step 3 - Handle Remainder
+        
+        if ($queued == 1)
+        {
+            $out0 = chr(($buffer << 3) & 0xFF);
             
             $output .= $out0;
-            $output .= $out1;
-            $output .= $out2;
-            $output .= $out3;
-            $output .= $out4;
         }
-        
-        // Step 3 - Trim Output
-        
-        $m  = strlen($output);
-        $pc = 0;
-        
-        for ($i = $n - 1; $i >= 0 && $input[$i] == $this->padding; $i--)
+        else if ($queued == 2)
         {
-            $pc += ($input[$i] == $this->padding);
+            $out0 = chr(($buffer >> 2) & 0xFF);
+            
+            $output .= $out0;
+        }
+        else if ($queued == 3)
+        {
+            $out0 = chr(($buffer >> 7) & 0xFF);
+            $out1 = chr(($buffer << 1) & 0xFF);
+            
+            $output .= ($out0 . $out1);
+        }
+        else if ($queued == 4)
+        {
+            $out0 = chr(($buffer >> 12) & 0xFF);
+            $out1 = chr(($buffer >>  4) & 0xFF);
+            
+            $output .= ($out0 . $out1);
+        }
+        else if ($queued == 5)
+        {
+            $out0 = chr(($buffer >> 17) & 0xFF);
+            $out1 = chr(($buffer >>  9) & 0xFF);
+            $out2 = chr(($buffer >>  1) & 0xFF);
+            
+            $output .= ($out0 . $out1 . $out2);
+        }
+        else if ($queued == 6)
+        {
+            $out0 = chr(($buffer >> 22) & 0xFF);
+            $out1 = chr(($buffer >> 14) & 0xFF);
+            $out2 = chr(($buffer >>  6) & 0xFF);
+            
+            $output .= ($out0 . $out1 . $out2);
+        }
+        else if ($queued == 7)
+        {
+            $out0 = chr(($buffer >> 27) & 0xFF);
+            $out1 = chr(($buffer >> 19) & 0xFF);
+            $out2 = chr(($buffer >> 11) & 0xFF);
+            $out3 = chr(($buffer >>  3) & 0xFF);
+            
+            $output .= ($out0 . $out1 . $out2 . $out3);
+        }
+        else
+        {
+            throw new \Exception("Fatal error");
         }
         
-        $m -= intdiv($pc * 5 + 7, 8);
-        
-        return substr($output, 0, $m);
+        return $output;
     }
     
     /*****************\
