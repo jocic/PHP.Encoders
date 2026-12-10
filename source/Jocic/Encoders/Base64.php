@@ -129,6 +129,11 @@ class Base64 extends BaseCore
             }
         }
         
+        if ($queued == 0)
+        {
+            return $output;
+        }
+        
         // Step 2 - Handle Remainder
         
         $m = strlen($output);
@@ -158,6 +163,10 @@ class Base64 extends BaseCore
             $out2 = $this->table[$idx2];
             
             $output .= ($out0 . $out1 . $out2);
+        }
+        else
+        {
+            throw new \Exception("Fatal error");
         }
         
         return str_pad($output, $m, $this->padding);
@@ -219,13 +228,14 @@ class Base64 extends BaseCore
             }
         }
         
+        if ($queued == 0)
+        {
+            return $output;
+        }
+        
         // Step 3 - Handle Remainder
         
-        if ($queued == 1)
-        {
-            throw new \Exception("Fatal error");
-        }
-        else if ($queued == 2)
+        if ($queued == 2)
         {
             $out0 = chr(($buffer >> 4) & 0xFF);
             
@@ -237,6 +247,10 @@ class Base64 extends BaseCore
             $out1 = chr(($buffer >>  2) & 0xFF);
             
             $output .= ($out0 . $out1);
+        }
+        else
+        {
+            throw new \Exception("Fatal error");
         }
         
         return $output;
