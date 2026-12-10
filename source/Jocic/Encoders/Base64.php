@@ -111,7 +111,7 @@ class Base64 extends BaseCore
             $buffer <<= 8;
             $buffer  |= $byte;
             
-            if ((++$queued % 3) == 0)
+            if (++$queued == 3)
             {
                 $idx0 = ($buffer >> 18) & 0x3F;
                 $idx1 = ($buffer >> 12) & 0x3F;
@@ -131,9 +131,11 @@ class Base64 extends BaseCore
         
         // Step 2 - Handle Remainder
         
+        $m = strlen($output);
+        
         if ($queued == 1)
         {
-            $m = strlen($output) + 4;
+            $m += 4;
             
             $idx0 = ($buffer >> 2) & 0x3F;
             $idx1 = ($buffer << 4) & 0x3F;
@@ -145,7 +147,7 @@ class Base64 extends BaseCore
         }
         else if ($queued == 2)
         {
-            $m = strlen($output) + 4;
+            $m += 4;
             
             $idx0 = ($buffer >> 10)  & 0x3F;
             $idx1 = ($buffer >>  4)  & 0x3F;
@@ -184,11 +186,11 @@ class Base64 extends BaseCore
             throw new \InvalidArgumentException("Invalid input");
         }
         
-        // Step 3 - Decode Input
+        // Step 2 - Decode Input
         
         $n = strlen($input);
         
-        while ($input[$n - 1] == $this->padding)
+        while ($n > 0 && $input[$n - 1] == $this->padding)
         {
             $n--;
         }
@@ -205,7 +207,7 @@ class Base64 extends BaseCore
             $buffer <<= 6;
             $buffer  |= $byte;
             
-            if ((++$queued % 4) == 0)
+            if (++$queued == 4)
             {
                 $out0 = chr(($buffer >> 16) & 0xFF);
                 $out1 = chr(($buffer >>  8) & 0xFF);
@@ -217,7 +219,7 @@ class Base64 extends BaseCore
             }
         }
         
-        // Step 2 - Handle Remainder
+        // Step 3 - Handle Remainder
         
         if ($queued == 1)
         {
