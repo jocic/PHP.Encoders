@@ -44,6 +44,57 @@ use Jocic\Encoders\BaseCore;
 class Base32 extends BaseCore
 {
     /******************\
+    |* CORE CONSTANTS *|
+    \******************/
+    
+    /**
+     * Encoding map used to simplify implementation of the encoding scheme.
+     * 
+     * Keys represent number of bytes that should be processed within
+     * a single cycle, e.g. 5 for 5 bytes and 8 indices.
+     * 
+     * First field represents the number of steps, second the magnitude of
+     * the binary shift operation, and third the direction of the shift.
+     * 
+     * Positive direction represents right shift and vice versa.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected const array ENCODING_MAP = [
+        1 => [ 2, [  3,  2                       ], [ 1, 0                   ] ],
+        2 => [ 4, [ 11,  6,  1,  4               ], [ 1, 1, 1, 0             ] ],
+        3 => [ 5, [ 19, 14,  9,  4,  1           ], [ 1, 1, 1, 1, 0          ] ],
+        4 => [ 7, [ 27, 22, 17, 12,  7,  2, 3    ], [ 1, 1, 1, 1, 1, 1, 0    ] ],
+        5 => [ 8, [ 35, 30, 25, 20, 15, 10, 5, 0 ], [ 1, 1, 1, 1, 1, 1, 1, 1 ] ]
+    ];
+    
+    /**
+     * Decoding map used to simplify implementation of the decoding scheme.
+     * 
+     * Keys represent number of octets that should be processed within
+     * a single cycle, e.g. 8 for 8 indices and 5 bytes.
+     * 
+     * First field represents the number of steps, second the magnitude of
+     * the binary shift operation, and third the direction of the shift.
+     * 
+     * Positive direction represents right shift and vice versa.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected const array DECODING_MAP = [
+        1 => [ 1, [  3               ], [ 0             ] ],
+        2 => [ 1, [  2               ], [ 1             ] ],
+        3 => [ 2, [  7,  1           ], [ 1, 0          ] ],
+        4 => [ 2, [ 12,  4           ], [ 1, 1          ] ],
+        5 => [ 3, [ 17,  9,  1       ], [ 1, 1, 1       ] ],
+        6 => [ 3, [ 22, 14,  6       ], [ 1, 1, 1       ] ],
+        7 => [ 4, [ 27, 19, 11, 3    ], [ 1, 1, 1, 1    ] ],
+        8 => [ 5, [ 32, 24, 16, 8, 0 ], [ 1, 1, 1, 1, 1 ] ]
+    ];
+    
+    /******************\
     |* CORE VARIABLES *|
     \******************/
     
@@ -70,7 +121,7 @@ class Base32 extends BaseCore
      * Note: Review page 8 of the mentioned document for more information.
      * 
      * @var    string
-     * @access private
+     * @access protected
      */
     protected string $padding = "=";
     
@@ -109,26 +160,21 @@ class Base32 extends BaseCore
             
             if (++$queued == 5)
             {
-                $idx0 = ($buffer >> 35) & 0x1F;
-                $idx1 = ($buffer >> 30) & 0x1F;
-                $idx2 = ($buffer >> 25) & 0x1F;
-                $idx3 = ($buffer >> 20) & 0x1F;
-                $idx4 = ($buffer >> 15) & 0x1F;
-                $idx5 = ($buffer >> 10) & 0x1F;
-                $idx6 = ($buffer >>  5) & 0x1F;
-                $idx7 = ($buffer      ) & 0x1F;
+                [ $steps, $shifts, $directions ] = self::ENCODING_MAP[5];
                 
-                $out0 = $this->table[$idx0];
-                $out1 = $this->table[$idx1];
-                $out2 = $this->table[$idx2];
-                $out3 = $this->table[$idx3];
-                $out4 = $this->table[$idx4];
-                $out5 = $this->table[$idx5];
-                $out6 = $this->table[$idx6];
-                $out7 = $this->table[$idx7];
-                
-                $output .= ($out0 . $out1 . $out2 . $out3 .
-                    $out4 . $out5 . $out6 . $out7);
+                for ($j = 0; $j < $steps; $j++)
+                {
+                    if ($directions[$j])
+                    {
+                        $idx = ($buffer >> $shifts[$j]) & 0x1F;
+                    }
+                    else
+                    {
+                        $idx = ($buffer << $shifts[$j]) & 0x1F;
+                    }
+                    
+                    $output .= $this->table[$idx];
+                }
                 
                 $buffer = $queued = 0;
             }
@@ -141,82 +187,30 @@ class Base32 extends BaseCore
         
         // Step 2 - Handle Remainder
         
-        $m = strlen($output);
-        
-        if ($queued == 1)
-        {
-            $m += 8;
-            
-            $idx0 = ($buffer >> 3)  & 0x1F;
-            $idx1 = ($buffer << 2)  & 0x1F;
-            
-            $out0 = $this->table[$idx0];
-            $out1 = $this->table[$idx1];
-            
-            $output .= ($out0 . $out1);
-        }
-        else if ($queued == 2)
-        {
-            $m += 8;
-            
-            $idx0 = ($buffer >> 11)  & 0x1F;
-            $idx1 = ($buffer >>  6)  & 0x1F;
-            $idx2 = ($buffer >>  1)  & 0x1F;
-            $idx3 = ($buffer <<  4)  & 0x1F;
-            
-            $out0 = $this->table[$idx0];
-            $out1 = $this->table[$idx1];
-            $out2 = $this->table[$idx2];
-            $out3 = $this->table[$idx3];
-            
-            $output .= ($out0 . $out1 . $out2 . $out3);
-        }
-        else if ($queued == 3)
-        {
-            $m += 8;
-            
-            $idx0 = ($buffer >> 19)  & 0x1F;
-            $idx1 = ($buffer >> 14)  & 0x1F;
-            $idx2 = ($buffer >>  9)  & 0x1F;
-            $idx3 = ($buffer >>  4)  & 0x1F;
-            $idx4 = ($buffer <<  1)  & 0x1F;
-            
-            $out0 = $this->table[$idx0];
-            $out1 = $this->table[$idx1];
-            $out2 = $this->table[$idx2];
-            $out3 = $this->table[$idx3];
-            $out4 = $this->table[$idx4];
-            
-            $output .= ($out0 . $out1 . $out2 . $out3 . $out4);
-        }
-        else if ($queued == 4)
-        {
-            $m += 8;
-            
-            $idx0 = ($buffer >> 27)  & 0x1F;
-            $idx1 = ($buffer >> 22)  & 0x1F;
-            $idx2 = ($buffer >> 17)  & 0x1F;
-            $idx3 = ($buffer >> 12)  & 0x1F;
-            $idx4 = ($buffer >>  7)  & 0x1F;
-            $idx5 = ($buffer >>  2)  & 0x1F;
-            $idx6 = ($buffer <<  3)  & 0x1F;
-            
-            $out0 = $this->table[$idx0];
-            $out1 = $this->table[$idx1];
-            $out2 = $this->table[$idx2];
-            $out3 = $this->table[$idx3];
-            $out4 = $this->table[$idx4];
-            $out5 = $this->table[$idx5];
-            $out6 = $this->table[$idx6];
-            
-            $output .= ($out0 . $out1 . $out2 . $out3 . $out4 . $out5 . $out6);
-        }
-        else
+        if (!isset(self::ENCODING_MAP[$queued]))
         {
             throw new \Exception("Fatal error");
         }
         
-        return str_pad($output, $m, $this->padding);
+        $m = strlen($output);
+        
+        [ $steps, $shifts, $directions ] = self::ENCODING_MAP[$queued];
+        
+        for ($i = 0; $i < $steps; $i++)
+        {
+            if ($directions[$i])
+            {
+                $idx = ($buffer >> $shifts[$i]) & 0x1F;
+            }
+            else
+            {
+                $idx = ($buffer << $shifts[$i]) & 0x1F;
+            }
+            
+            $output .= $this->table[$idx];
+        }
+        
+        return str_pad($output, $m + 8, $this->padding);
     }
     
     /**
@@ -265,13 +259,19 @@ class Base32 extends BaseCore
             
             if (++$queued == 8)
             {
-                $out0 = chr(($buffer >> 32) & 0xFF);
-                $out1 = chr(($buffer >> 24) & 0xFF);
-                $out2 = chr(($buffer >> 16) & 0xFF);
-                $out3 = chr(($buffer >>  8) & 0xFF);
-                $out4 = chr(($buffer      ) & 0xFF);
+                [ $steps, $shifts, $directions ] = self::DECODING_MAP[8];
                 
-                $output .= ($out0 . $out1 . $out2 . $out3 . $out4);
+                for ($j = 0; $j < $steps; $j++)
+                {
+                    if ($directions[$j])
+                    {
+                        $output .= chr(($buffer >> $shifts[$j]) & 0xFF);
+                    }
+                    else
+                    {
+                        $output .= chr(($buffer << $shifts[$j]) & 0xFF);
+                    }
+                }
                 
                 $buffer = $queued = 0;
             }
@@ -284,60 +284,23 @@ class Base32 extends BaseCore
         
         // Step 3 - Handle Remainder
         
-        if ($queued == 1)
-        {
-            $out0 = chr(($buffer << 3) & 0xFF);
-            
-            $output .= $out0;
-        }
-        else if ($queued == 2)
-        {
-            $out0 = chr(($buffer >> 2) & 0xFF);
-            
-            $output .= $out0;
-        }
-        else if ($queued == 3)
-        {
-            $out0 = chr(($buffer >> 7) & 0xFF);
-            $out1 = chr(($buffer << 1) & 0xFF);
-            
-            $output .= ($out0 . $out1);
-        }
-        else if ($queued == 4)
-        {
-            $out0 = chr(($buffer >> 12) & 0xFF);
-            $out1 = chr(($buffer >>  4) & 0xFF);
-            
-            $output .= ($out0 . $out1);
-        }
-        else if ($queued == 5)
-        {
-            $out0 = chr(($buffer >> 17) & 0xFF);
-            $out1 = chr(($buffer >>  9) & 0xFF);
-            $out2 = chr(($buffer >>  1) & 0xFF);
-            
-            $output .= ($out0 . $out1 . $out2);
-        }
-        else if ($queued == 6)
-        {
-            $out0 = chr(($buffer >> 22) & 0xFF);
-            $out1 = chr(($buffer >> 14) & 0xFF);
-            $out2 = chr(($buffer >>  6) & 0xFF);
-            
-            $output .= ($out0 . $out1 . $out2);
-        }
-        else if ($queued == 7)
-        {
-            $out0 = chr(($buffer >> 27) & 0xFF);
-            $out1 = chr(($buffer >> 19) & 0xFF);
-            $out2 = chr(($buffer >> 11) & 0xFF);
-            $out3 = chr(($buffer >>  3) & 0xFF);
-            
-            $output .= ($out0 . $out1 . $out2 . $out3);
-        }
-        else
+        if (!isset(self::DECODING_MAP[$queued]))
         {
             throw new \Exception("Fatal error");
+        }
+        
+        [ $steps, $shifts, $directions ] = self::DECODING_MAP[$queued];
+        
+        for ($i = 0; $i < $steps; $i++)
+        {
+            if ($directions[$i])
+            {
+                $output .= chr(($buffer >> $shifts[$i]) & 0xFF);
+            }
+            else
+            {
+                $output .= chr(($buffer << $shifts[$i]) & 0xFF);
+            }
         }
         
         return $output;
