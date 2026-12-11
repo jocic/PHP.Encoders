@@ -72,7 +72,7 @@ class Base32 extends BaseCore
     /**
      * Decoding map used to simplify implementation of the decoding scheme.
      * 
-     * Keys represent number of octets that should be processed within
+     * Keys represent number of indices that should be processed within
      * a single cycle, e.g. 8 for 8 indices and 5 bytes.
      * 
      * First field represents the number of steps, second the magnitude of
@@ -164,14 +164,7 @@ class Base32 extends BaseCore
                 
                 for ($j = 0; $j < $steps; $j++)
                 {
-                    if ($directions[$j])
-                    {
-                        $idx = ($buffer >> $shifts[$j]) & 0x1F;
-                    }
-                    else
-                    {
-                        $idx = ($buffer << $shifts[$j]) & 0x1F;
-                    }
+                    $idx = ($buffer >> $shifts[$j]) & 0x1F;
                     
                     $output .= $this->table[$idx];
                 }
@@ -263,14 +256,7 @@ class Base32 extends BaseCore
                 
                 for ($j = 0; $j < $steps; $j++)
                 {
-                    if ($directions[$j])
-                    {
-                        $output .= chr(($buffer >> $shifts[$j]) & 0xFF);
-                    }
-                    else
-                    {
-                        $output .= chr(($buffer << $shifts[$j]) & 0xFF);
-                    }
+                    $output .= chr(($buffer >> $shifts[$j]) & 0xFF);
                 }
                 
                 $buffer = $queued = 0;
