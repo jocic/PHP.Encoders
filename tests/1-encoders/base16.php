@@ -294,10 +294,6 @@ class TestBase16 extends TestCase
             "output" => "\xAA\x00\xBB\x00",
             "valid"  => true
         ], [
-            "input"  => "AA00BB00",
-            "output" => "\xAA\x00\xBB\x00",
-            "valid"  => true
-        ], [
             "input"  => "AA00BB00CC",
             "output" => "\xAA\x00\xBB\x00\xCC",
             "valid"  => true

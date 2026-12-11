@@ -140,13 +140,15 @@ class TestBase32Hex extends TestCase
     /**
      * Tests decoding of the <i>Base32-Hex</i> implementation.
      * 
+     * <strong>Test Case:</strong> Text-Based Encodings
+     * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
      * @return void
      */
-    public function testDecoding() : void
+    public function testDecoding_TEXT() : void
     {
         $encoder = new Base32Hex();
        
@@ -224,6 +226,97 @@ class TestBase32Hex extends TestCase
             {
                 $this->assertSame($output,
                     $encoder->decode($input));
+            }
+            else
+            {
+                try
+                {
+                    $encoder->decode($input);
+                    
+                    $this->fail("Exception should've been thrown!");
+                }
+                catch (\Exception $e)
+                {
+                    $this->assertSame($e->getMessage(),
+                        "Invalid input");
+                }
+            }
+        }
+    }
+    
+    /**
+     * Tests decoding of the <i>Base32-Hex</i> implementation.
+     * 
+     * <strong>Test Case:</strong> Binary Encodings
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    public function testDecoding_BINARY() : void
+    {
+        $encoder = new Base32Hex();
+       
+        $testValues = [ [
+            "input"  => "",
+            "output" => "",
+            "valid"  => true
+        ], [
+            "input"  => "VS======",
+            "output" => "\xFF",
+            "valid"  => true
+        ], [
+            "input"  => "VV======",
+            "output" => "\xFF",
+            "valid"  => true
+        ], [
+            "input"  => "L8======",
+            "output" => "\xAA",
+            "valid"  => true
+        ], [
+            "input"  => "LATG====",
+            "output" => "\xAA\xBB",
+            "valid"  => true
+        ], [
+            "input"  => "LATSO===",
+            "output" => "\xAA\xBB\xCC",
+            "valid"  => true
+        ], [
+            "input"  => "LATSPN8=",
+            "output" => "\xAA\xBB\xCC\xDD",
+            "valid"  => true
+        ], [
+            "input"  => "LATSPNFE",
+            "output" => "\xAA\xBB\xCC\xDD\xEE",
+            "valid"  => true
+        ], [
+            "input"  => "L800====",
+            "output" => "\xAA\x00",
+            "valid"  => true
+        ], [
+            "input"  => "L80BM00=",
+            "output" => "\xAA\x00\xBB\x00",
+            "valid"  => true
+        ], [
+            "input"  => "L80BM06C",
+            "output" => "\xAA\x00\xBB\x00\xCC",
+            "valid"  => true
+        ], [
+            "input"  => "L8000000",
+            "output" => "\xAA\x00\x00\x00\x00",
+            "valid"  => true
+        ] ];
+        
+        foreach ($testValues as $testValue)
+        {
+            extract($testValue);
+            
+            if ($valid)
+            {
+                $this->assertSame($output,
+                    $encoder->decode($input), $input);
             }
             else
             {

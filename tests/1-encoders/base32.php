@@ -300,10 +300,6 @@ class TestBase32 extends TestCase
             "output" => "\xAA\x00\xBB\x00",
             "valid"  => true
         ], [
-            "input"  => "VIALWAA=",
-            "output" => "\xAA\x00\xBB\x00",
-            "valid"  => true
-        ], [
             "input"  => "VIALWAGM",
             "output" => "\xAA\x00\xBB\x00\xCC",
             "valid"  => true
