@@ -71,13 +71,13 @@ composer require jocic/encoders
 Following unit tests are available:
 
 *   [Essentials](tests/0-essentials) - Tests for library's essentials ex. Autoloader, etc.
-*   [Encoders](tests/1-encoders) - Tests for Base encoders - Base16, Base32 & Base64.
+*   [Base Encoders](tests/1-base) - Tests for Base encoders - Base16, Base32 & Base64.
 
 Reference the examples below if you ever need to run them.
 
 ```bash
 bash ./scripts/phpunit.sh --testsuite essentials
-bash ./scripts/phpunit.sh --testsuite encoders
+bash ./scripts/phpunit.sh --testsuite base
 ```
 
 #### Installing Dependencies
