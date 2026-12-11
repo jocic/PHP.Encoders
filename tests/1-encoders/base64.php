@@ -261,77 +261,48 @@ class TestBase64 extends TestCase
        
         $testValues = [ [
             "input"  => "",
-            "output" => "",
-            "valid"  => true
+            "output" => ""
         ], [
             "input"  => "/w==",
-            "output" => "\xFF",
-            "valid"  => true
+            "output" => "\xFF"
         ], [
             "input"  => "qg==",
-            "output" => "\xAA",
-            "valid"  => true
+            "output" => "\xAA"
         ], [
             "input"  => "qrs=",
-            "output" => "\xAA\xBB",
-            "valid"  => true
+            "output" => "\xAA\xBB"
         ], [
             "input"  => "qrvM",
-            "output" => "\xAA\xBB\xCC",
-            "valid"  => true
+            "output" => "\xAA\xBB\xCC"
         ], [
             "input"  => "qrvM3Q==",
-            "output" => "\xAA\xBB\xCC\xDD",
-            "valid"  => true
+            "output" => "\xAA\xBB\xCC\xDD"
         ], [
             "input"  => "qrvM3e4=",
-            "output" => "\xAA\xBB\xCC\xDD\xEE",
-            "valid"  => true
+            "output" => "\xAA\xBB\xCC\xDD\xEE"
         ], [
             "input"  => "qrvM3e7/",
-            "output" => "\xAA\xBB\xCC\xDD\xEE\xFF",
-            "valid"  => true
+            "output" => "\xAA\xBB\xCC\xDD\xEE\xFF"
         ], [
             "input"  => "qgA=",
-            "output" => "\xAA\x00",
-            "valid"  => true
+            "output" => "\xAA\x00"
         ], [
             "input"  => "qgC7AA==",
-            "output" => "\xAA\x00\xBB\x00",
-            "valid"  => true
+            "output" => "\xAA\x00\xBB\x00"
         ], [
             "input"  => "qgC7AMwA",
-            "output" => "\xAA\x00\xBB\x00\xCC\x00",
-            "valid"  => true
+            "output" => "\xAA\x00\xBB\x00\xCC\x00"
         ], [
             "input"  => "qgAAAAAA",
-            "output" => "\xAA\x00\x00\x00\x00\x00",
-            "valid"  => true
+            "output" => "\xAA\x00\x00\x00\x00\x00"
         ] ];
         
         foreach ($testValues as $testValue)
         {
             extract($testValue);
             
-            if ($valid)
-            {
-                $this->assertSame($output,
-                    $encoder->decode($input), $input);
-            }
-            else
-            {
-                try
-                {
-                    $encoder->decode($input);
-                    
-                    $this->fail("Exception should've been thrown!");
-                }
-                catch (\Exception $e)
-                {
-                    $this->assertSame($e->getMessage(),
-                        "Invalid input");
-                }
-            }
+            $this->assertSame($output,
+                $encoder->decode($input), $input);
         }
     }
     
