@@ -31,7 +31,7 @@ Only Base16, Base32 and Base64 are currently supported.
 #### Base 16
 
 ```php
-$encoder = new Jocic\Encoders\Base16();
+$encoder = new Jocic\Encoders\Base\Base16();
 
 echo $encoder->encode("foo");
 echo $encoder->decode("666F6F");
@@ -40,7 +40,7 @@ echo $encoder->decode("666F6F");
 #### Base 32
 
 ```php
-$encoder = new Jocic\Encoders\Base32();
+$encoder = new Jocic\Encoders\Base\Base32();
 
 echo $encoder->encode("foo");
 echo $encoder->decode("MZXW6===");
@@ -49,7 +49,7 @@ echo $encoder->decode("MZXW6===");
 #### Base 64
 
 ```php
-$encoder = new Jocic\Encoders\Base64();
+$encoder = new Jocic\Encoders\Base\Base64();
 
 echo $encoder->encode("foo");
 echo $encoder->decode("Zm9v");
