@@ -144,13 +144,15 @@ class TestBase64 extends TestCase
     /**
      * Tests decoding of the <i>Base64</i> implementation.
      * 
+     * <strong>Test Case:</strong> Text-Based Encodings
+     * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
      * @return void
      */
-    public function testDecoding() : void
+    public function testDecoding_TEXT() : void
     {
         $encoder = new Base64();
        
@@ -224,6 +226,97 @@ class TestBase64 extends TestCase
             {
                 $this->assertSame($output,
                     $encoder->decode($input));
+            }
+            else
+            {
+                try
+                {
+                    $encoder->decode($input);
+                    
+                    $this->fail("Exception should've been thrown!");
+                }
+                catch (\Exception $e)
+                {
+                    $this->assertSame($e->getMessage(),
+                        "Invalid input");
+                }
+            }
+        }
+    }
+    
+    /**
+     * Tests decoding of the <i>Base64</i> implementation.
+     * 
+     * <strong>Test Case:</strong> Binary Encodings
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    public function testDecoding_BINARY() : void
+    {
+        $encoder = new Base64();
+       
+        $testValues = [ [
+            "input"  => "",
+            "output" => "",
+            "valid"  => true
+        ], [
+            "input"  => "/w==",
+            "output" => "\xFF",
+            "valid"  => true
+        ], [
+            "input"  => "qg==",
+            "output" => "\xAA",
+            "valid"  => true
+        ], [
+            "input"  => "qrs=",
+            "output" => "\xAA\xBB",
+            "valid"  => true
+        ], [
+            "input"  => "qrvM",
+            "output" => "\xAA\xBB\xCC",
+            "valid"  => true
+        ], [
+            "input"  => "qrvM3Q==",
+            "output" => "\xAA\xBB\xCC\xDD",
+            "valid"  => true
+        ], [
+            "input"  => "qrvM3e4=",
+            "output" => "\xAA\xBB\xCC\xDD\xEE",
+            "valid"  => true
+        ], [
+            "input"  => "qrvM3e7/",
+            "output" => "\xAA\xBB\xCC\xDD\xEE\xFF",
+            "valid"  => true
+        ], [
+            "input"  => "qgA=",
+            "output" => "\xAA\x00",
+            "valid"  => true
+        ], [
+            "input"  => "qgC7AA==",
+            "output" => "\xAA\x00\xBB\x00",
+            "valid"  => true
+        ], [
+            "input"  => "qgC7AMwA",
+            "output" => "\xAA\x00\xBB\x00\xCC\x00",
+            "valid"  => true
+        ], [
+            "input"  => "qgAAAAAA",
+            "output" => "\xAA\x00\x00\x00\x00\x00",
+            "valid"  => true
+        ] ];
+        
+        foreach ($testValues as $testValue)
+        {
+            extract($testValue);
+            
+            if ($valid)
+            {
+                $this->assertSame($output,
+                    $encoder->decode($input), $input);
             }
             else
             {
