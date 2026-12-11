@@ -29,78 +29,27 @@
 |* OTHER DEALINGS IN THE SOFTWARE.                                 *|
 \*******************************************************************/
 
-namespace Jocic\Encoders;
+namespace Jocic\Encoders\Base;
 
-use Jocic\Encoders\BaseCore;
+use Jocic\Encoders\Base;
 
 /**
- * <i>Base32</i> class is used for encoding data using <i>Base32</i>
+ * <i>Base64</i> class is used for encoding data using <i>Base64</i>
  * encoding scheme per <i>RFC 4648</i> specification.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved
  * @version   1.0.0
  */
-class Base32 extends BaseCore
+class Base64 extends Base
 {
-    /******************\
-    |* CORE CONSTANTS *|
-    \******************/
-    
-    /**
-     * Encoding map used to simplify implementation of the encoding scheme.
-     * 
-     * Keys represent number of bytes that should be processed within
-     * a single cycle, e.g. 5 for 5 bytes and 8 indices.
-     * 
-     * First field represents the number of steps, second the magnitude of
-     * the binary shift operation, and third the direction of the shift.
-     * 
-     * Positive direction represents right shift and vice versa.
-     * 
-     * @var    array
-     * @access protected
-     */
-    protected const array ENCODING_MAP = [
-        1 => [ 2, [  3,  2                       ], [ 1, 0                   ] ],
-        2 => [ 4, [ 11,  6,  1,  4               ], [ 1, 1, 1, 0             ] ],
-        3 => [ 5, [ 19, 14,  9,  4,  1           ], [ 1, 1, 1, 1, 0          ] ],
-        4 => [ 7, [ 27, 22, 17, 12,  7,  2, 3    ], [ 1, 1, 1, 1, 1, 1, 0    ] ],
-        5 => [ 8, [ 35, 30, 25, 20, 15, 10, 5, 0 ], [ 1, 1, 1, 1, 1, 1, 1, 1 ] ]
-    ];
-    
-    /**
-     * Decoding map used to simplify implementation of the decoding scheme.
-     * 
-     * Keys represent number of indices that should be processed within
-     * a single cycle, e.g. 8 for 8 indices and 5 bytes.
-     * 
-     * First field represents the number of steps, second the magnitude of
-     * the binary shift operation, and third the direction of the shift.
-     * 
-     * Positive direction represents right shift and vice versa.
-     * 
-     * @var    array
-     * @access protected
-     */
-    protected const array DECODING_MAP = [
-        1 => [ 1, [  3               ], [ 0             ] ],
-        2 => [ 1, [  2               ], [ 1             ] ],
-        3 => [ 2, [  7,  1           ], [ 1, 0          ] ],
-        4 => [ 2, [ 12,  4           ], [ 1, 1          ] ],
-        5 => [ 3, [ 17,  9,  1       ], [ 1, 1, 1       ] ],
-        6 => [ 3, [ 22, 14,  6       ], [ 1, 1, 1       ] ],
-        7 => [ 4, [ 27, 19, 11, 3    ], [ 1, 1, 1, 1    ] ],
-        8 => [ 5, [ 32, 24, 16, 8, 0 ], [ 1, 1, 1, 1, 1 ] ]
-    ];
-    
     /******************\
     |* CORE VARIABLES *|
     \******************/
     
     /**
      * Array containing characters of the encoding table for
-     * <i>Base32</i> per <i>RFC 4648</i> specifications.
+     * <i>Base64</i> per <i>RFC 4648</i> specifications.
      * 
      * <strong>Note:</strong> Review page 8 of the RFC specification.
      * 
@@ -110,8 +59,12 @@ class Base32 extends BaseCore
     protected array $table = [
         "A", "B", "C", "D", "E", "F", "G", "H", "I",
         "J", "K", "L", "M", "N", "O", "P", "Q", "R",
-        "S", "T", "U", "V", "W", "X", "Y", "Z", "2",
-        "3", "4", "5", "6", "7"
+        "S", "T", "U", "V", "W", "X", "Y", "Z", "a",
+        "b", "c", "d", "e", "f", "g", "h", "i", "j",
+        "k", "l", "m", "n", "o", "p", "q", "r", "s",
+        "t", "u", "v", "w", "x", "y", "z", "0", "1",
+        "2", "3", "4", "5", "6", "7", "8", "9", "+",
+        "/"
     ];
     
     /**
@@ -121,7 +74,7 @@ class Base32 extends BaseCore
      * Note: Review page 8 of the mentioned document for more information.
      * 
      * @var    string
-     * @access protected
+     * @access private
      */
     protected string $padding = "=";
     
@@ -130,7 +83,7 @@ class Base32 extends BaseCore
     \****************/
     
     /**
-     * Encodes a provided string to <i>Base32</i> encoding.
+     * Encodes a provided string to <i>Base64</i> encoding.
      *  
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -158,16 +111,19 @@ class Base32 extends BaseCore
             $buffer <<= 8;
             $buffer  |= $byte;
             
-            if (++$queued == 5)
+            if (++$queued == 3)
             {
-                [ $steps, $shifts, $directions ] = self::ENCODING_MAP[5];
+                $idx0 = ($buffer >> 18) & 0x3F;
+                $idx1 = ($buffer >> 12) & 0x3F;
+                $idx2 = ($buffer >>  6) & 0x3F;
+                $idx3 = ($buffer      ) & 0x3F;
                 
-                for ($j = 0; $j < $steps; $j++)
-                {
-                    $idx = ($buffer >> $shifts[$j]) & 0x1F;
-                    
-                    $output .= $this->table[$idx];
-                }
+                $out0 = $this->table[$idx0];
+                $out1 = $this->table[$idx1];
+                $out2 = $this->table[$idx2];
+                $out3 = $this->table[$idx3];
+                
+                $output .= ($out0 . $out1 . $out2 . $out3);
                 
                 $buffer = $queued = 0;
             }
@@ -180,34 +136,44 @@ class Base32 extends BaseCore
         
         // Step 2 - Handle Remainder
         
-        if (!isset(self::ENCODING_MAP[$queued]))
+        $m = strlen($output);
+        
+        if ($queued == 1)
+        {
+            $m += 4;
+            
+            $idx0 = ($buffer >> 2) & 0x3F;
+            $idx1 = ($buffer << 4) & 0x3F;
+            
+            $out0 = $this->table[$idx0];
+            $out1 = $this->table[$idx1];
+            
+            $output .= ($out0 . $out1);
+        }
+        else if ($queued == 2)
+        {
+            $m += 4;
+            
+            $idx0 = ($buffer >> 10)  & 0x3F;
+            $idx1 = ($buffer >>  4)  & 0x3F;
+            $idx2 = ($buffer <<  2)  & 0x3F;
+            
+            $out0 = $this->table[$idx0];
+            $out1 = $this->table[$idx1];
+            $out2 = $this->table[$idx2];
+            
+            $output .= ($out0 . $out1 . $out2);
+        }
+        else
         {
             throw new \Exception("Fatal error");
         }
         
-        $m = strlen($output);
-        
-        [ $steps, $shifts, $directions ] = self::ENCODING_MAP[$queued];
-        
-        for ($i = 0; $i < $steps; $i++)
-        {
-            if ($directions[$i])
-            {
-                $idx = ($buffer >> $shifts[$i]) & 0x1F;
-            }
-            else
-            {
-                $idx = ($buffer << $shifts[$i]) & 0x1F;
-            }
-            
-            $output .= $this->table[$idx];
-        }
-        
-        return str_pad($output, $m + 8, $this->padding);
+        return str_pad($output, $m, $this->padding);
     }
     
     /**
-     * Decodes a provided string from <i>Base32</i> encoding.
+     * Decodes a provided string from <i>Base64</i> encoding.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -247,17 +213,16 @@ class Base32 extends BaseCore
             $char = $input[$i];
             $byte = $this->lookup[$char];
             
-            $buffer <<= 5;
+            $buffer <<= 6;
             $buffer  |= $byte;
             
-            if (++$queued == 8)
+            if (++$queued == 4)
             {
-                [ $steps, $shifts, $directions ] = self::DECODING_MAP[8];
+                $out0 = chr(($buffer >> 16) & 0xFF);
+                $out1 = chr(($buffer >>  8) & 0xFF);
+                $out2 = chr(($buffer      ) & 0xFF);
                 
-                for ($j = 0; $j < $steps; $j++)
-                {
-                    $output .= chr(($buffer >> $shifts[$j]) & 0xFF);
-                }
+                $output .= ($out0 . $out1 . $out2);
                 
                 $buffer = $queued = 0;
             }
@@ -270,23 +235,22 @@ class Base32 extends BaseCore
         
         // Step 3 - Handle Remainder
         
-        if (!isset(self::DECODING_MAP[$queued]))
+        if ($queued == 2)
+        {
+            $out0 = chr(($buffer >> 4) & 0xFF);
+            
+            $output .= $out0;
+        }
+        else if ($queued == 3)
+        {
+            $out0 = chr(($buffer >> 10) & 0xFF);
+            $out1 = chr(($buffer >>  2) & 0xFF);
+            
+            $output .= ($out0 . $out1);
+        }
+        else
         {
             throw new \Exception("Fatal error");
-        }
-        
-        [ $steps, $shifts, $directions ] = self::DECODING_MAP[$queued];
-        
-        for ($i = 0; $i < $steps; $i++)
-        {
-            if ($directions[$i])
-            {
-                $output .= chr(($buffer >> $shifts[$i]) & 0xFF);
-            }
-            else
-            {
-                $output .= chr(($buffer << $shifts[$i]) & 0xFF);
-            }
         }
         
         return $output;
@@ -297,7 +261,7 @@ class Base32 extends BaseCore
     \*****************/
     
     /**
-     * Checks if a provided <i>Base32</i> encoding is valid or not.
+     * Checks if a provided <i>Base64</i> encoding is valid or not.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -312,7 +276,7 @@ class Base32 extends BaseCore
     {
         $input = $this->normalize($input);
         
-        return (strlen($input) % 8) == 0 && parent::isValid($input);
+        return (strlen($input) % 4) == 0 && parent::isValid($input);
     }
     
     /*****************\
@@ -320,19 +284,19 @@ class Base32 extends BaseCore
     \*****************/
     
     /**
-     * Normalizes the <i>Base32</i> encoding provided as input.
+     * Normalizes the <i>Base64</i> encoding provided as input.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
      * @param string $value
-     *   User-provided <i>Base32</i> value.
+     *   User-provided <i>Base64</i> value.
      * @return string
-     *   Normalized <i>Base32</i> value.
+     *   Normalized <i>Base64</i> value.
      */
     protected function normalize(string $input) : string
     {
-        return strtoupper(trim($input));
+        return trim($input);
     }
 }

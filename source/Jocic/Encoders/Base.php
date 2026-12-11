@@ -34,14 +34,14 @@ namespace Jocic\Encoders;
 use Jocic\Encoders\Interfaces\BaseInterface;
 
 /**
- * <i>BaseCore</i> class implements common methods shared across
- * all Base encoding implementations.
+ * <i>Base</i> class implements common methods shared across
+ * all <i>Base Encoding</i> implementations.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved
  * @version   1.0.0
  */
-class BaseCore implements BaseInterface
+class Base implements BaseInterface
 {
     /******************\
     |* CORE VARIABLES *|

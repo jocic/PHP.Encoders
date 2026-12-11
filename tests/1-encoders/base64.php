@@ -31,7 +31,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-use Jocic\Encoders\Base64;
+use Jocic\Encoders\Base\Base64;
 
 /**
  * <i>TestBase64</i> class is used for testing method implementation

@@ -31,11 +31,11 @@
 
 use PHPUnit\Framework\TestCase;
 
-use Jocic\Encoders\BaseCore;
+use Jocic\Encoders\Base;
 
 /**
  * <i>TestBase</i> class is used for testing method implementation
- * of the class <i>BaseCore</i>.
+ * of the class <i>Base</i>.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved
@@ -58,7 +58,7 @@ class TestBase extends TestCase
      */
     public function testDefaults() : void
     {
-        $base = new class extends BaseCore
+        $base = new class extends Base
         {
             public function getLookup() : array
             {
@@ -93,7 +93,7 @@ class TestBase extends TestCase
      */
     public function testTableMethods() : void
     {
-        $base = new class extends BaseCore
+        $base = new class extends Base
         {
             public function getLookup() : array
             {
@@ -178,7 +178,7 @@ class TestBase extends TestCase
      */
     public function testPaddingMethods() : void
     {
-        $base = new BaseCore();
+        $base = new Base();
         
         $testValues = [ [
             "input"  => "",
@@ -230,7 +230,7 @@ class TestBase extends TestCase
      */
     public function testCodingMethods() : void
     {
-        $base = new BaseCore();
+        $base = new Base();
         
         $testValues = [ [
             "input"  => "",
@@ -276,7 +276,7 @@ class TestBase extends TestCase
      */
     public function testValid() : void
     {
-        $base = new BaseCore();
+        $base = new Base();
         
         $testValues = [ [
             "table"   => [ "A" ],

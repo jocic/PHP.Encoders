@@ -29,9 +29,7 @@
 |* OTHER DEALINGS IN THE SOFTWARE.                                 *|
 \*******************************************************************/
 
-namespace Jocic\Encoders;
-
-use Jocic\Encoders\BaseCore;
+namespace Jocic\Encoders\Base;
 
 /**
  * <i>Base32Hex</i> class is used for encoding data using <i>Base32Hex</i>

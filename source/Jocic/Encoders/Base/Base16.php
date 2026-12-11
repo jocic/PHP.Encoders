@@ -29,19 +29,19 @@
 |* OTHER DEALINGS IN THE SOFTWARE.                                 *|
 \*******************************************************************/
 
-namespace Jocic\Encoders;
+namespace Jocic\Encoders\Base;
 
-use Jocic\Encoders\BaseCore;
+use Jocic\Encoders\Base;
 
 /**
- * <i>Base64</i> class is used for encoding data using <i>Base64</i>
+ * <i>Base16</i> class is used for encoding data using <i>Base16</i>
  * encoding scheme per <i>RFC 4648</i> specification.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved
  * @version   1.0.0
  */
-class Base64 extends BaseCore
+class Base16 extends Base
 {
     /******************\
     |* CORE VARIABLES *|
@@ -49,41 +49,24 @@ class Base64 extends BaseCore
     
     /**
      * Array containing characters of the encoding table for
-     * <i>Base64</i> per <i>RFC 4648</i> specifications.
+     * <i>Base16</i> per <i>RFC 4648</i> specifications.
      * 
-     * <strong>Note:</strong> Review page 8 of the RFC specification.
+     * <strong>Note:</strong> Review page 10 of the RFC specification.
      * 
      * @var    array
      * @access protected
      */
     protected array $table = [
-        "A", "B", "C", "D", "E", "F", "G", "H", "I",
-        "J", "K", "L", "M", "N", "O", "P", "Q", "R",
-        "S", "T", "U", "V", "W", "X", "Y", "Z", "a",
-        "b", "c", "d", "e", "f", "g", "h", "i", "j",
-        "k", "l", "m", "n", "o", "p", "q", "r", "s",
-        "t", "u", "v", "w", "x", "y", "z", "0", "1",
-        "2", "3", "4", "5", "6", "7", "8", "9", "+",
-        "/"
+        "0", "1", "2", "3", "4", "5", "6", "7",
+        "8", "9", "A", "B", "C", "D", "E", "F"
     ];
-    
-    /**
-     * String containing a single character used for padding-purposes per
-     * <i>RFC 4648</i> specifications.
-     * 
-     * Note: Review page 8 of the mentioned document for more information.
-     * 
-     * @var    string
-     * @access private
-     */
-    protected string $padding = "=";
     
     /****************\
     |* CORE METHODS *|
     \****************/
     
     /**
-     * Encodes a provided string to <i>Base64</i> encoding.
+     * Encodes a provided string to <i>Base16</i> encoding.
      *  
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -96,84 +79,29 @@ class Base64 extends BaseCore
      */
     public function encode(string $input) : string
     {
-        // Step 1 - Encode Input
+        $output = "";
         
         $n = strlen($input);
-        
-        $output = "";
-        $buffer = 0;
-        $queued = 0;
         
         for ($i = 0; $i < $n; $i++)
         {
             $byte = ord($input[$i]);
             
-            $buffer <<= 8;
-            $buffer  |= $byte;
-            
-            if (++$queued == 3)
-            {
-                $idx0 = ($buffer >> 18) & 0x3F;
-                $idx1 = ($buffer >> 12) & 0x3F;
-                $idx2 = ($buffer >>  6) & 0x3F;
-                $idx3 = ($buffer      ) & 0x3F;
-                
-                $out0 = $this->table[$idx0];
-                $out1 = $this->table[$idx1];
-                $out2 = $this->table[$idx2];
-                $out3 = $this->table[$idx3];
-                
-                $output .= ($out0 . $out1 . $out2 . $out3);
-                
-                $buffer = $queued = 0;
-            }
-        }
-        
-        if ($queued == 0)
-        {
-            return $output;
-        }
-        
-        // Step 2 - Handle Remainder
-        
-        $m = strlen($output);
-        
-        if ($queued == 1)
-        {
-            $m += 4;
-            
-            $idx0 = ($buffer >> 2) & 0x3F;
-            $idx1 = ($buffer << 4) & 0x3F;
+            $idx0 = ($byte     ) & 0xF;
+            $idx1 = ($byte >> 4) & 0xF;
             
             $out0 = $this->table[$idx0];
             $out1 = $this->table[$idx1];
             
-            $output .= ($out0 . $out1);
-        }
-        else if ($queued == 2)
-        {
-            $m += 4;
-            
-            $idx0 = ($buffer >> 10)  & 0x3F;
-            $idx1 = ($buffer >>  4)  & 0x3F;
-            $idx2 = ($buffer <<  2)  & 0x3F;
-            
-            $out0 = $this->table[$idx0];
-            $out1 = $this->table[$idx1];
-            $out2 = $this->table[$idx2];
-            
-            $output .= ($out0 . $out1 . $out2);
-        }
-        else
-        {
-            throw new \Exception("Fatal error");
+            $output .= $out1;
+            $output .= $out0;
         }
         
-        return str_pad($output, $m, $this->padding);
+        return $output;
     }
     
     /**
-     * Decodes a provided string from <i>Base64</i> encoding.
+     * Decodes a provided string from <i>Base16</i> encoding.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -192,65 +120,24 @@ class Base64 extends BaseCore
         
         if (!$this->isValid($input))
         {
-            throw new \InvalidArgumentException("Invalid input");
+            throw new \Exception("Invalid input");
         }
         
         // Step 2 - Decode Input
         
+        $output = "";
+        
         $n = strlen($input);
         
-        while ($n > 0 && $input[$n - 1] == $this->padding)
+        for ($i = 1; $i < $n; $i+=2)
         {
-            $n--;
-        }
-        
-        $output = "";
-        $buffer = 0;
-        $queued = 0;
-        
-        for ($i = 0; $i < $n; $i++)
-        {
-            $char = $input[$i];
-            $byte = $this->lookup[$char];
+            $char0 = $input[$i - 1];
+            $char1 = $input[$i    ];
             
-            $buffer <<= 6;
-            $buffer  |= $byte;
+            $byte0 = $this->lookup[$char0];
+            $byte1 = $this->lookup[$char1];
             
-            if (++$queued == 4)
-            {
-                $out0 = chr(($buffer >> 16) & 0xFF);
-                $out1 = chr(($buffer >>  8) & 0xFF);
-                $out2 = chr(($buffer      ) & 0xFF);
-                
-                $output .= ($out0 . $out1 . $out2);
-                
-                $buffer = $queued = 0;
-            }
-        }
-        
-        if ($queued == 0)
-        {
-            return $output;
-        }
-        
-        // Step 3 - Handle Remainder
-        
-        if ($queued == 2)
-        {
-            $out0 = chr(($buffer >> 4) & 0xFF);
-            
-            $output .= $out0;
-        }
-        else if ($queued == 3)
-        {
-            $out0 = chr(($buffer >> 10) & 0xFF);
-            $out1 = chr(($buffer >>  2) & 0xFF);
-            
-            $output .= ($out0 . $out1);
-        }
-        else
-        {
-            throw new \Exception("Fatal error");
+            $output .= chr(($byte0 << 4) | $byte1);
         }
         
         return $output;
@@ -261,7 +148,7 @@ class Base64 extends BaseCore
     \*****************/
     
     /**
-     * Checks if a provided <i>Base64</i> encoding is valid or not.
+     * Checks if a provided <i>Base16</i> encoding is valid or not.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -276,7 +163,7 @@ class Base64 extends BaseCore
     {
         $input = $this->normalize($input);
         
-        return (strlen($input) % 4) == 0 && parent::isValid($input);
+        return parent::isValid($input);
     }
     
     /*****************\
@@ -284,19 +171,19 @@ class Base64 extends BaseCore
     \*****************/
     
     /**
-     * Normalizes the <i>Base64</i> encoding provided as input.
+     * Normalizes the <i>Base16</i> encoding provided as input.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
      * @param string $value
-     *   User-provided <i>Base64</i> value.
+     *   User-provided <i>Base16</i> encoding.
      * @return string
-     *   Normalized <i>Base64</i> value.
+     *   Normalized <i>Base16</i> encoding.
      */
     protected function normalize(string $input) : string
     {
-        return trim($input);
+        return strtoupper(trim($input));
     }
 }

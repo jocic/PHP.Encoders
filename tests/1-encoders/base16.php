@@ -31,7 +31,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-use Jocic\Encoders\Base16;
+use Jocic\Encoders\Base\Base16;
 
 /**
  * <i>TestBase16</i> class is used for testing method implementation

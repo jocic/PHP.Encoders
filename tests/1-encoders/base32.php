@@ -31,7 +31,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-use Jocic\Encoders\Base32;
+use Jocic\Encoders\Base\Base32;
 
 /**
  * <i>TestBase32</i> class is used for testing method implementation
