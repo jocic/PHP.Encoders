@@ -138,13 +138,15 @@ class TestBase16 extends TestCase
     /**
      * Tests decoding of the <i>Base16</i> implementation.
      * 
+     * <strong>Test Case:</strong> Text-Based Encodings
+     * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
      * @return void
      */
-    public function testDecoding() : void
+    public function testDecoding_TEXT() : void
     {
         $encoder = new Base16();
        
@@ -222,6 +224,97 @@ class TestBase16 extends TestCase
             {
                 $this->assertSame($output,
                     $encoder->decode($input));
+            }
+            else
+            {
+                try
+                {
+                    $encoder->decode($input);
+                    
+                    $this->fail("Exception should've been thrown!");
+                }
+                catch (\Exception $e)
+                {
+                    $this->assertSame($e->getMessage(),
+                        "Invalid input");
+                }
+            }
+        }
+    }
+    
+    /**
+     * Tests decoding of the <i>Base16</i> implementation.
+     * 
+     * <strong>Test Case:</strong> Binary Encodings
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    public function testDecoding_BINARY() : void
+    {
+        $encoder = new Base16();
+       
+        $testValues = [ [
+            "input"  => "",
+            "output" => "",
+            "valid"  => true
+        ], [
+            "input"  => "FF",
+            "output" => "\xFF",
+            "valid"  => true
+        ], [
+            "input"  => "AA",
+            "output" => "\xAA",
+            "valid"  => true
+        ], [
+            "input"  => "AABB",
+            "output" => "\xAA\xBB",
+            "valid"  => true
+        ], [
+            "input"  => "AABBCC",
+            "output" => "\xAA\xBB\xCC",
+            "valid"  => true
+        ], [
+            "input"  => "AABBCCDD",
+            "output" => "\xAA\xBB\xCC\xDD",
+            "valid"  => true
+        ], [
+            "input"  => "AABBCCDDEE",
+            "output" => "\xAA\xBB\xCC\xDD\xEE",
+            "valid"  => true
+        ], [
+            "input"  => "AA00",
+            "output" => "\xAA\x00",
+            "valid"  => true
+        ], [
+            "input"  => "AA00BB00",
+            "output" => "\xAA\x00\xBB\x00",
+            "valid"  => true
+        ], [
+            "input"  => "AA00BB00",
+            "output" => "\xAA\x00\xBB\x00",
+            "valid"  => true
+        ], [
+            "input"  => "AA00BB00CC",
+            "output" => "\xAA\x00\xBB\x00\xCC",
+            "valid"  => true
+        ], [
+            "input"  => "AA00000000",
+            "output" => "\xAA\x00\x00\x00\x00",
+            "valid"  => true
+        ] ];
+        
+        foreach ($testValues as $testValue)
+        {
+            extract($testValue);
+            
+            if ($valid)
+            {
+                $this->assertSame($output,
+                    $encoder->decode($input), $input);
             }
             else
             {
