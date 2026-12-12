@@ -10,6 +10,7 @@
             <file>tests/1-base/base32.php</file>
             <file>tests/1-base/base32hex.php</file>
             <file>tests/1-base/base64.php</file>
+            <file>tests/1-base/base64url.php</file>
         </testsuite>
     </testsuites>
     <source>
