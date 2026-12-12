@@ -34,8 +34,8 @@ use PHPUnit\Framework\TestCase;
 use Jocic\Encoders\Base\Base32Hex;
 
 /**
- * <i>TestBase32</i> class is used for testing method implementation
- * of the class <i>Base32</i>.
+ * <i>TestBase32Hex</i> class is used for testing method implementation
+ * of the class <i>Base32-Hex</i>.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved

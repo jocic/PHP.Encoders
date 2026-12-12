@@ -47,7 +47,7 @@ class Base32Hex extends Base32
     
     /**
      * Array containing characters of the encoding table for
-     * <i>Base32</i> per <i>RFC 4648</i> specifications.
+     * <i>Base32-Hex</i> per <i>RFC 4648</i> specifications.
      * 
      * <strong>Note:</strong> Review page 9 of the RFC specification.
      * 
