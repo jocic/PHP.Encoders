@@ -33,7 +33,7 @@ namespace Jocic\Encoders\Interfaces;
 
 /**
  * <i>BaseInterface</i> is used to enforce implementation
- * of core methods of the <i>Base</i> classes.
+ * of core methods of the <i>Base</i> class.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved

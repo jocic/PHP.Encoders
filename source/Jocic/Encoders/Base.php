@@ -123,7 +123,7 @@ class Base implements BaseInterface
     }
     
     /***************\
-    |* GET METHODS *|
+    |* SET METHODS *|
     \***************/
     
     /**

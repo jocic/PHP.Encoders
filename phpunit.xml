@@ -4,6 +4,7 @@
         <testsuite name="essentials">
             <file>tests/0-essentials/autoloader.php</file>
             <file>tests/0-essentials/base.php</file>
+            <file>tests/0-essentials/variant.php</file>
         </testsuite>
         <testsuite name="base">
             <file>tests/1-base/base16.php</file>
