@@ -43,6 +43,48 @@ use Jocic\Encoders\Base;
  */
 class Base64 extends Base
 {
+    
+    /**
+     * Encoding map used to simplify implementation of the encoding scheme.
+     * 
+     * Keys represent number of bytes that should be processed within
+     * a single cycle, e.g. 3 for 3 bytes and 4 indices.
+     * 
+     * First field represents the number of steps, second the magnitude of
+     * the binary shift operation, and third the direction of the shift.
+     * 
+     * Positive direction represents right shift and vice versa.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected const array ENCODING_MAP = [
+        1 => [ 2, [  2,  4         ], [ 1, 0       ] ],
+        2 => [ 3, [ 10,  4,  2     ], [ 1, 1, 0    ] ],
+        3 => [ 4, [ 18, 12,  6,  0 ], [ 1, 1, 1, 1 ] ]
+    ];
+    
+    /**
+     * Decoding map used to simplify implementation of the decoding scheme.
+     * 
+     * Keys represent number of indices that should be processed within
+     * a single cycle, e.g. 4 for 4 indices and 3 bytes.
+     * 
+     * First field represents the number of steps, second the magnitude of
+     * the binary shift operation, and third the direction of the shift.
+     * 
+     * Positive direction represents right shift and vice versa.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected const array DECODING_MAP = [
+        1 => [ 1, [  2       ], [ 0      ] ],
+        2 => [ 1, [  4       ], [ 1      ] ],
+        3 => [ 2, [ 10, 2    ], [ 1, 1   ] ],
+        4 => [ 3, [ 16, 8, 0 ], [ 1, 1, 1] ]
+    ];
+    
     /******************\
     |* CORE VARIABLES *|
     \******************/
@@ -113,17 +155,14 @@ class Base64 extends Base
             
             if (++$queued == 3)
             {
-                $idx0 = ($buffer >> 18) & 0x3F;
-                $idx1 = ($buffer >> 12) & 0x3F;
-                $idx2 = ($buffer >>  6) & 0x3F;
-                $idx3 = ($buffer      ) & 0x3F;
+                [ $steps, $shifts, $directions ] = self::ENCODING_MAP[3];
                 
-                $out0 = $this->table[$idx0];
-                $out1 = $this->table[$idx1];
-                $out2 = $this->table[$idx2];
-                $out3 = $this->table[$idx3];
-                
-                $output .= ($out0 . $out1 . $out2 . $out3);
+                for ($j = 0; $j < $steps; $j++)
+                {
+                    $idx = ($buffer >> $shifts[$j]) & 0x3F;
+                    
+                    $output .= $this->table[$idx];
+                }
                 
                 $buffer = $queued = 0;
             }
@@ -136,40 +175,30 @@ class Base64 extends Base
         
         // Step 2 - Handle Remainder
         
-        $m = strlen($output);
-        
-        if ($queued == 1)
-        {
-            $m += 4;
-            
-            $idx0 = ($buffer >> 2) & 0x3F;
-            $idx1 = ($buffer << 4) & 0x3F;
-            
-            $out0 = $this->table[$idx0];
-            $out1 = $this->table[$idx1];
-            
-            $output .= ($out0 . $out1);
-        }
-        else if ($queued == 2)
-        {
-            $m += 4;
-            
-            $idx0 = ($buffer >> 10)  & 0x3F;
-            $idx1 = ($buffer >>  4)  & 0x3F;
-            $idx2 = ($buffer <<  2)  & 0x3F;
-            
-            $out0 = $this->table[$idx0];
-            $out1 = $this->table[$idx1];
-            $out2 = $this->table[$idx2];
-            
-            $output .= ($out0 . $out1 . $out2);
-        }
-        else
+        if (!isset(self::ENCODING_MAP[$queued]))
         {
             throw new \Exception("Fatal error");
         }
         
-        return str_pad($output, $m, $this->padding);
+        $m = strlen($output);
+        
+        [ $steps, $shifts, $directions ] = self::ENCODING_MAP[$queued];
+        
+        for ($i = 0; $i < $steps; $i++)
+        {
+            if ($directions[$i])
+            {
+                $idx = ($buffer >> $shifts[$i]) & 0x3F;
+            }
+            else
+            {
+                $idx = ($buffer << $shifts[$i]) & 0x3F;
+            }
+            
+            $output .= $this->table[$idx];
+        }
+        
+        return str_pad($output, $m + 4, $this->padding);
     }
     
     /**
@@ -218,11 +247,12 @@ class Base64 extends Base
             
             if (++$queued == 4)
             {
-                $out0 = chr(($buffer >> 16) & 0xFF);
-                $out1 = chr(($buffer >>  8) & 0xFF);
-                $out2 = chr(($buffer      ) & 0xFF);
+                [ $steps, $shifts, $directions ] = self::DECODING_MAP[4];
                 
-                $output .= ($out0 . $out1 . $out2);
+                for ($j = 0; $j < $steps; $j++)
+                {
+                    $output .= chr(($buffer >> $shifts[$j]) & 0xFF);
+                }
                 
                 $buffer = $queued = 0;
             }
@@ -235,22 +265,23 @@ class Base64 extends Base
         
         // Step 3 - Handle Remainder
         
-        if ($queued == 2)
-        {
-            $out0 = chr(($buffer >> 4) & 0xFF);
-            
-            $output .= $out0;
-        }
-        else if ($queued == 3)
-        {
-            $out0 = chr(($buffer >> 10) & 0xFF);
-            $out1 = chr(($buffer >>  2) & 0xFF);
-            
-            $output .= ($out0 . $out1);
-        }
-        else
+        if (!isset(self::DECODING_MAP[$queued]))
         {
             throw new \Exception("Fatal error");
+        }
+        
+        [ $steps, $shifts, $directions ] = self::DECODING_MAP[$queued];
+        
+        for ($i = 0; $i < $steps; $i++)
+        {
+            if ($directions[$i])
+            {
+                $output .= chr(($buffer >> $shifts[$i]) & 0xFF);
+            }
+            else
+            {
+                $output .= chr(($buffer << $shifts[$i]) & 0xFF);
+            }
         }
         
         return $output;
