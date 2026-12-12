@@ -41,7 +41,7 @@ use Jocic\Encoders\Interfaces\BaseInterface;
  * @copyright 2026 All Rights Reserved
  * @version   1.0.0
  */
-class Base implements BaseInterface
+class Base extends Variant implements BaseInterface
 {
     /******************\
     |* CORE VARIABLES *|
@@ -78,6 +78,14 @@ class Base implements BaseInterface
      * @access protected
      */
     protected bool $strict = true;
+    
+    /**
+     * Number of indices a full encoding block should have.
+     * 
+     * @var    bool
+     * @access protected
+     */
+    protected int $indices = 0;
     
     /*******************\
     |* MAGIC FUNCTIONS *|
@@ -279,9 +287,18 @@ class Base implements BaseInterface
      */
     public function isValid(string $input) : bool
     {
-        // Step 1 - Check Padding
+        // Step 1 - Normalize Input
+        
+        $input = $this->normalize($input);
         
         $n = strlen($input);
+        
+        if ($this->indices && ($n % $this->indices) != 0)
+        {
+            return false;
+        }
+        
+        // Step 2 - Check Padding
         
         for ($i = $n - 1; $i >= 0; $i--)
         {
@@ -295,7 +312,7 @@ class Base implements BaseInterface
             break;
         }
         
-        // Step 2 - Check Encoding
+        // Step 3 - Check Encoding
         
         for ($i = 0; $i < $n; $i++)
         {
@@ -308,5 +325,26 @@ class Base implements BaseInterface
         }
         
         return true;
+    }
+    
+    /*****************\
+    |* OTHER METHODS *|
+    \*****************/
+    
+    /**
+     * Normalizes the encoding provided as input.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $input
+     *   User-provided encoding.
+     * @return string
+     *   Normalized encoding.
+     */
+    protected function normalize(string $input) : string
+    {
+        return trim($input);
     }
 }

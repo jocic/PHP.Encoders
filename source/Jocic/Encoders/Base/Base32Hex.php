@@ -60,15 +60,4 @@ class Base32Hex extends Base32
         "I", "J", "K", "L", "M", "N", "O", "P", "Q",
         "R", "S", "T", "U", "V"
     ];
-    
-    /**
-     * String containing a single character used for padding-purposes per
-     * <i>RFC 4648</i> specifications.
-     * 
-     * Note: Review page 9 of the mentioned document for more information.
-     * 
-     * @var    string
-     * @access private
-     */
-    protected string $padding = "=";
 }

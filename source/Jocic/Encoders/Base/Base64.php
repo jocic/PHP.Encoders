@@ -120,6 +120,22 @@ class Base64 extends Base
      */
     protected string $padding = "=";
     
+    /**
+     * Flag used to denote whether padding enforcment is strict or not.
+     * 
+     * @var    bool
+     * @access protected
+     */
+    protected bool $strict = true;
+    
+    /**
+     * Number of indices a full encoding block should have.
+     * 
+     * @var    bool
+     * @access protected
+     */
+    protected int $indices = 4;
+    
     /****************\
     |* CORE METHODS *|
     \****************/
@@ -285,49 +301,5 @@ class Base64 extends Base
         }
         
         return $output;
-    }
-    
-    /*****************\
-    |* CHECK METHODS *|
-    \*****************/
-    
-    /**
-     * Checks if a provided <i>Base64</i> encoding is valid or not.
-     * 
-     * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2026 All Rights Reserved
-     * @version   1.0.0
-     * 
-     * @param string $input
-     *   Encoding that needs to be checked.
-     * @return bool
-     *   Value <i>TRUE</i> if encoding is valid, and vice versa.
-     */
-    public function isValid(string $input) : bool
-    {
-        $input = $this->normalize($input);
-        
-        return (strlen($input) % 4) == 0 && parent::isValid($input);
-    }
-    
-    /*****************\
-    |* OTHER METHODS *|
-    \*****************/
-    
-    /**
-     * Normalizes the <i>Base64</i> encoding provided as input.
-     * 
-     * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2026 All Rights Reserved
-     * @version   1.0.0
-     * 
-     * @param string $value
-     *   User-provided <i>Base64</i> value.
-     * @return string
-     *   Normalized <i>Base64</i> value.
-     */
-    protected function normalize(string $input) : string
-    {
-        return trim($input);
     }
 }

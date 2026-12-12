@@ -66,13 +66,10 @@ class Base64Url extends Base64
     ];
     
     /**
-     * String containing a single character used for padding-purposes per
-     * <i>RFC 4648</i> specifications.
+     * Flag used to denote whether padding enforcment is strict or not.
      * 
-     * Note: Review page 9 of the mentioned document for more information.
-     * 
-     * @var    string
-     * @access private
+     * @var    bool
+     * @access protected
      */
-    protected string $padding = "=";
+    protected bool $strict = false;
 }

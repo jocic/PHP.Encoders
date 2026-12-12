@@ -61,6 +61,22 @@ class Base16 extends Base
         "8", "9", "A", "B", "C", "D", "E", "F"
     ];
     
+    /**
+     * Flag used to denote whether padding enforcment is strict or not.
+     * 
+     * @var    bool
+     * @access protected
+     */
+    protected bool $strict = true;
+    
+    /**
+     * Number of indices a full encoding block should have.
+     * 
+     * @var    bool
+     * @access protected
+     */
+    protected int $indices = 2;
+    
     /****************\
     |* CORE METHODS *|
     \****************/
@@ -144,29 +160,6 @@ class Base16 extends Base
     }
     
     /*****************\
-    |* CHECK METHODS *|
-    \*****************/
-    
-    /**
-     * Checks if a provided <i>Base16</i> encoding is valid or not.
-     * 
-     * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2026 All Rights Reserved
-     * @version   1.0.0
-     * 
-     * @param string $input
-     *   Encoding that needs to be checked.
-     * @return bool
-     *   Value <i>TRUE</i> if encoding is valid, and vice versa.
-     */
-    public function isValid(string $input) : bool
-    {
-        $input = $this->normalize($input);
-        
-        return parent::isValid($input);
-    }
-    
-    /*****************\
     |* OTHER METHODS *|
     \*****************/
     
@@ -177,7 +170,7 @@ class Base16 extends Base
      * @copyright 2026 All Rights Reserved
      * @version   1.0.0
      * 
-     * @param string $value
+     * @param string $input
      *   User-provided <i>Base16</i> encoding.
      * @return string
      *   Normalized <i>Base16</i> encoding.
