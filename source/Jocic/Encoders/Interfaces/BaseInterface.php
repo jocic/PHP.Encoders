@@ -54,6 +54,7 @@ interface BaseInterface
     
     public function setTable(array $table) : self;
     public function setPadding(string $padding) : self;
+    public function setStrict(bool $strict) : self;
     
     /****************\
     |* CORE METHODS *|
@@ -66,5 +67,6 @@ interface BaseInterface
     |* CHECK METHODS *|
     \*****************/
     
+    public function isStrict() : bool;
     public function isValid(string $input) : bool;
 }

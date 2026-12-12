@@ -71,6 +71,14 @@ class Base implements BaseInterface
      */
     protected string $padding = "";
     
+    /**
+     * Flag used to denote whether padding enforcment is strict or not.
+     * 
+     * @var    bool
+     * @access protected
+     */
+    protected bool $strict = true;
+    
     /*******************\
     |* MAGIC FUNCTIONS *|
     \*******************/
@@ -176,6 +184,26 @@ class Base implements BaseInterface
         return $this;
     }
     
+    /**
+     * Sets a flag used to denote whether padding enforcment in the
+     * implementation should be strict or not.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param bool $strict
+     *   Value <i>TRUE</i> for strict padding enforcment, and vice versa.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
+    public function setStrict(bool $strict) : self
+    {
+        $this->strict = $strict;
+        
+        return $this;
+    }
+    
     /****************\
     |* CORE METHODS *|
     \****************/
@@ -221,6 +249,21 @@ class Base implements BaseInterface
     /*****************\
     |* CHECK METHODS *|
     \*****************/
+    
+    /**
+     * Checks if padding enforcment is strict or not.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return bool
+     *   Value <i>TRUE</i> if padding enforcment is strict, and vice versa.
+     */
+    public function isStrict() : bool
+    {
+        return $this->strict;
+    }
     
     /**
      * Checks if a provided encoding is valid or not.

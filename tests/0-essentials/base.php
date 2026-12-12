@@ -76,6 +76,9 @@ class TestBase extends TestCase
         
         $this->assertSame("",
             $base->getPadding());
+        
+        $this->assertSame(true,
+            $base->isStrict());
     }
     
     /*********************\
@@ -212,6 +215,37 @@ class TestBase extends TestCase
             
             $this->assertEquals($output,
                 $base->getPadding());
+        }
+    }
+    
+    /**
+     * Tests <i>setStrict</i> & <i>isStrict</i> methods.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    public function testStrictMethods() : void
+    {
+        $base = new Base();
+        
+        $testValues = [ [
+            "input"  => true
+        ], [
+            "input"  => false
+        ] ];
+        
+        foreach ($testValues as $testValue)
+        {
+            extract($testValue);
+            
+            $this->assertEquals($base,
+                $base->setStrict($input));
+            
+            $this->assertEquals($input,
+                $base->isStrict());
         }
     }
     
