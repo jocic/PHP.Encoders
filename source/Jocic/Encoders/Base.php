@@ -321,13 +321,13 @@ class Base extends Variant implements BaseInterface
      */
     public function isValid(string $input) : bool
     {
-        // Step 1 - Normalize Input
+        // Step 1 - Check Input Length
         
         $input = $this->normalize($input);
         
         $n = strlen($input);
         
-        if ($this->indices && ($n % $this->indices) != 0)
+        if ($this->strict && $this->indices && ($n % $this->indices) != 0)
         {
             return false;
         }

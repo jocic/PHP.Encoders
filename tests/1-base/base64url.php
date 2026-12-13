@@ -210,14 +210,14 @@ class TestBase64Url extends TestCase
             "valid"  => true
         ], [
             "input"  => "Zg=",
-            "output" => NULL,
-            "valid"  => false
-        ], [
-            "input"  => "Zg#=",
-            "output" => NULL,
-            "valid"  => false
+            "output" => "f",
+            "valid"  => true
         ], [
             "input"  => "Zg",
+            "output" => "f",
+            "valid"  => true
+        ], [
+            "input"  => "Zg#=",
             "output" => NULL,
             "valid"  => false
         ] ];
@@ -371,12 +371,12 @@ class TestBase64Url extends TestCase
             "valid" => true
         ], [
             "input" => "Zg=",
-            "valid" => false
-        ], [
-            "input" => "Zg#=",
-            "valid" => false
+            "valid" => true
         ], [
             "input" => "Zg",
+            "valid" => true
+        ], [
+            "input" => "Zg#=",
             "valid" => false
         ] ];
         
