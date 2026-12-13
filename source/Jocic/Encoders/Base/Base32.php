@@ -113,7 +113,7 @@ class Base32 extends Base
      * @var    array
      * @access protected
      */
-    protected const array DEFAULT_TABLE = [
+    protected const array TABLE_DEFAULT = [
         "A", "B", "C", "D", "E", "F", "G", "H", "I",
         "J", "K", "L", "M", "N", "O", "P", "Q", "R",
         "S", "T", "U", "V", "W", "X", "Y", "Z", "2",
@@ -135,7 +135,7 @@ class Base32 extends Base
      * @var    array
      * @access protected
      */
-    protected const array HEX_TABLE = [
+    protected const array TABLE_HEX = [
         "0", "1", "2", "3", "4", "5", "6", "7", "8",
         "9", "A", "B", "C", "D", "E", "F", "G", "H",
         "I", "J", "K", "L", "M", "N", "O", "P", "Q",
@@ -147,29 +147,6 @@ class Base32 extends Base
     \******************/
     
     /**
-     * String containing a single character used for padding-purposes per
-     * <i>RFC 4648</i> specifications.
-     * 
-     * Note: Review page 8 of the mentioned document for more information.
-     * 
-     * @var    string
-     * @access protected
-     */
-    protected string $padding = "=";
-    
-    /**
-     * Number of indices a full encoding block should have.
-     * 
-     * @var    bool
-     * @access protected
-     */
-    protected int $indices = 8;
-    
-    /*********************\
-    |* VARIANT VARIABLES *|
-    \*********************/
-    
-    /**
      * Array containing available variants of the encoding scheme.
      * 
      * @var    array
@@ -179,6 +156,10 @@ class Base32 extends Base
         0 => "RFC4648 (Generic)",
         1 => "RFC4648 (Hex)"
     ];
+    
+    /*****************\
+    |* MAGIC METHODS *|
+    \*****************/
     
     /**
      * Generic PHP constructor for the class <i>Base32</i>.
@@ -208,7 +189,10 @@ class Base32 extends Base
      */
     protected function setVariant_0() : void
     {
-        $this->setTable(self::DEFAULT_TABLE);
+        $this->setTable(self::TABLE_DEFAULT);
+        $this->setPadding("=");
+        $this->setIndices(8);
+        $this->setStrict(true);
     }
     
     /**
@@ -223,7 +207,10 @@ class Base32 extends Base
      */
     protected function setVariant_1() : void
     {
-        $this->setTable(self::HEX_TABLE);
+        $this->setTable(self::TABLE_HEX);
+        $this->setPadding("=");
+        $this->setIndices(8);
+        $this->setStrict(true);
     }
     
     /****************\

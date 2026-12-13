@@ -62,14 +62,6 @@ class Base16 extends Base
     ];
     
     /**
-     * Flag used to denote whether padding enforcment is strict or not.
-     * 
-     * @var    bool
-     * @access protected
-     */
-    protected bool $strict = true;
-    
-    /**
      * Number of indices a full encoding block should have.
      * 
      * @var    bool
