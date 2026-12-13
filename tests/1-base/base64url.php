@@ -31,7 +31,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-use Jocic\Encoders\Base\Base64Url;
+use Jocic\Encoders\Base\Base64;
 
 /**
  * <i>TestBase64Url</i> class is used for testing method implementation
@@ -71,7 +71,9 @@ class TestBase64Url extends TestCase
         
         /////////////////////////////////
         
-        $encoder = new Base64Url();
+        $encoder = new Base64();
+        
+        $encoder->setVariant(Base64::VARIANT_URL);
         
         $this->assertSame($table,
             $encoder->getTable());
@@ -92,7 +94,7 @@ class TestBase64Url extends TestCase
      */
     public function testEncoding() : void
     {
-        $encoder = new Base64Url();
+        $encoder = new Base64();
        
         $testValues = [ [
             "input"  => "",
@@ -136,6 +138,8 @@ class TestBase64Url extends TestCase
         {
             extract($testValue);
             
+            $encoder->setVariant(Base64::VARIANT_URL);
+            
             $this->assertSame($output,
                 $encoder->encode($input));
         }
@@ -154,7 +158,7 @@ class TestBase64Url extends TestCase
      */
     public function testDecoding_TEXT() : void
     {
-        $encoder = new Base64Url();
+        $encoder = new Base64();
        
         $testValues = [ [
             "input"  => "",
@@ -224,6 +228,8 @@ class TestBase64Url extends TestCase
             
             if ($valid)
             {
+                $encoder->setVariant(Base64::VARIANT_URL);
+                
                 $this->assertSame($output,
                     $encoder->decode($input));
             }
@@ -231,6 +237,8 @@ class TestBase64Url extends TestCase
             {
                 try
                 {
+                    $encoder->setVariant(Base64::VARIANT_URL);
+                    
                     $encoder->decode($input);
                     
                     $this->fail("Exception should've been thrown!");
@@ -257,7 +265,7 @@ class TestBase64Url extends TestCase
      */
     public function testDecoding_BINARY() : void
     {
-        $encoder = new Base64Url();
+        $encoder = new Base64();
        
         $testValues = [ [
             "input"  => "",
@@ -301,6 +309,8 @@ class TestBase64Url extends TestCase
         {
             extract($testValue);
             
+            $encoder->setVariant(Base64::VARIANT_URL);
+            
             $this->assertSame($output,
                 $encoder->decode($input), $input);
         }
@@ -321,7 +331,7 @@ class TestBase64Url extends TestCase
      */
     public function testValidation() : void
     {
-        $encoder = new Base64Url();
+        $encoder = new Base64();
        
         $testValues = [ [
             "input" => "",
@@ -374,6 +384,8 @@ class TestBase64Url extends TestCase
         {
             extract($testValue);
             
+            $encoder->setVariant(Base64::VARIANT_URL);
+            
             $this->assertSame($valid,
                 $encoder->isValid($input));
         }
@@ -394,7 +406,7 @@ class TestBase64Url extends TestCase
      */
     public function testNormalization() : void
     {
-        $encoder = new class extends Base64Url
+        $encoder = new class extends Base64
         {
             public function __normalize($input)
             {
@@ -421,6 +433,8 @@ class TestBase64Url extends TestCase
         foreach ($testValues as $testValue)
         {
             extract($testValue);
+            
+            $encoder->setVariant(Base64::VARIANT_URL);
             
             $this->assertSame($output,
                 $encoder->__normalize($input));

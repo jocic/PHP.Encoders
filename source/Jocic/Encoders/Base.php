@@ -72,20 +72,20 @@ class Base extends Variant implements BaseInterface
     protected string $padding = "";
     
     /**
-     * Flag used to denote whether padding enforcment is strict or not.
-     * 
-     * @var    bool
-     * @access protected
-     */
-    protected bool $strict = true;
-    
-    /**
      * Number of indices a full encoding block should have.
      * 
      * @var    bool
      * @access protected
      */
     protected int $indices = 0;
+    
+    /**
+     * Flag used to denote whether padding enforcment is strict or not.
+     * 
+     * @var    bool
+     * @access protected
+     */
+    protected bool $strict = true;
     
     /*******************\
     |* MAGIC FUNCTIONS *|
@@ -138,6 +138,21 @@ class Base extends Variant implements BaseInterface
         return $this->padding;
     }
     
+    /**
+     * Returns a the number of indices a full encoding block is set to have.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return object
+     *   Number of indices a full encoding block should have, e.g. <i>8</i>.
+     */
+    public function getIndices() : int
+    {
+        return $this->indices;
+    }
+    
     /***************\
     |* SET METHODS *|
     \***************/
@@ -188,6 +203,25 @@ class Base extends Variant implements BaseInterface
     public function setPadding(string $padding) : self
     {
         $this->padding = substr(trim($padding), 0, 1);
+        
+        return $this;
+    }
+    
+    /**
+     * Sets a the number of indices a full encoding block should have.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int $indices
+     *   Number of indices a full encoding block should have.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
+    public function setIndices(int $indices) : self
+    {
+        $this->indices = $indices;
         
         return $this;
     }

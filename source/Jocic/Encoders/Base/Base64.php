@@ -85,20 +85,26 @@ class Base64 extends Base
         4 => [ 3, [ 16, 8, 0 ], [ 1, 1, 1] ]
     ];
     
-    /******************\
-    |* CORE VARIABLES *|
-    \******************/
+    /*********************\
+    |* VARIANT CONSTANTS *|
+    \*********************/
     
     /**
-     * Array containing characters of the encoding table for
-     * <i>Base64</i> per <i>RFC 4648</i> specifications.
+     * Code representing generic <i>Base64</i> variant.
      * 
-     * <strong>Note:</strong> Review page 8 of the RFC specification.
+     * @var    int
+     * @access public
+     */
+    public const int VARIANT_DEFAULT = 0;
+    
+    /**
+     * Array containing characters of the encoding table
+     * for the generic <i>Base64</i> variant.
      * 
      * @var    array
      * @access protected
      */
-    protected array $table = [
+    protected const array TABLE_DEFAULT = [
         "A", "B", "C", "D", "E", "F", "G", "H", "I",
         "J", "K", "L", "M", "N", "O", "P", "Q", "R",
         "S", "T", "U", "V", "W", "X", "Y", "Z", "a",
@@ -110,31 +116,101 @@ class Base64 extends Base
     ];
     
     /**
-     * String containing a single character used for padding-purposes per
-     * <i>RFC 4648</i> specifications.
+     * Code representing <i>Base64-Url</i> variant.
      * 
-     * Note: Review page 8 of the mentioned document for more information.
-     * 
-     * @var    string
-     * @access private
+     * @var    int
+     * @access public
      */
-    protected string $padding = "=";
+    public const int VARIANT_URL = 1;
     
     /**
-     * Flag used to denote whether padding enforcment is strict or not.
+     * Array containing characters of the encoding table
+     * for the generic <i>Base64-Url</i> variant.
      * 
-     * @var    bool
+     * @var    array
      * @access protected
      */
-    protected bool $strict = true;
+    protected const array TABLE_URL = [
+        "A", "B", "C", "D", "E", "F", "G", "H", "I",
+        "J", "K", "L", "M", "N", "O", "P", "Q", "R",
+        "S", "T", "U", "V", "W", "X", "Y", "Z", "a",
+        "b", "c", "d", "e", "f", "g", "h", "i", "j",
+        "k", "l", "m", "n", "o", "p", "q", "r", "s",
+        "t", "u", "v", "w", "x", "y", "z", "0", "1",
+        "2", "3", "4", "5", "6", "7", "8", "9", "-",
+        "_"
+    ];
+    
+    /******************\
+    |* CORE VARIABLES *|
+    \******************/
     
     /**
-     * Number of indices a full encoding block should have.
+     * Array containing available variants of the encoding scheme.
      * 
-     * @var    bool
+     * @var    array
      * @access protected
      */
-    protected int $indices = 4;
+    protected array $variants = [
+        0 => "RFC4648 (Generic)",
+        1 => "RFC4648 (Url)"
+    ];
+    
+    /*****************\
+    |* MAGIC METHODS *|
+    \*****************/
+    
+    /**
+     * Generic PHP constructor for the class <i>Base64</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     */
+    public function __construct()
+    {
+        $this->setVariant_0();
+    }
+    
+    /***************\
+    |* SET METHODS *|
+    \***************/
+    
+    /**
+     * Reconfigures the encoder when a variant of the encoding scheme
+     * is changed to <i>RFC4648 (Generic)</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    protected function setVariant_0() : void
+    {
+        $this->setTable(self::TABLE_DEFAULT);
+        $this->setPadding("=");
+        $this->setIndices(4);
+        $this->setStrict(true);
+    }
+    
+    /**
+     * Reconfigures the encoder when a variant of the encoding scheme
+     * is changed to <i>RFC4648 (URL)</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    protected function setVariant_1() : void
+    {
+        $this->setTable(self::TABLE_URL);
+        $this->setPadding("=");
+        $this->setIndices(4);
+        $this->setStrict(false);
+    }
     
     /****************\
     |* CORE METHODS *|
