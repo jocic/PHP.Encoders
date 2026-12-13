@@ -54,7 +54,7 @@ class Variant implements VariantInterface
      * @access protected
      */
     protected array $variants = [
-        0 => "Default Variant"
+        0 => "Default"
     ];
     
     /**
@@ -129,6 +129,15 @@ class Variant implements VariantInterface
         {
             throw new \InvalidArgumentException("Invalid code");
         }
+        
+        $callable = [ $this, "setVariant_$variant" ];
+        
+        if (!is_callable($callable))
+        {
+            throw new \RuntimeException("Missing callable");
+        }
+        
+        call_user_func($callable);
         
         $this->variant = $variant;
         

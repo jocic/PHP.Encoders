@@ -94,25 +94,57 @@ class Base32 extends Base
         8 => [ 5, [ 32, 24, 16, 8, 0 ], [ 1, 1, 1, 1, 1 ] ]
     ];
     
-    /******************\
-    |* CORE VARIABLES *|
-    \******************/
+    /*********************\
+    |* VARIANT CONSTANTS *|
+    \*********************/
     
     /**
-     * Array containing characters of the encoding table for
-     * <i>Base32</i> per <i>RFC 4648</i> specifications.
+     * Code representing generic <i>Base32</i> variant.
      * 
-     * <strong>Note:</strong> Review page 8 of the RFC specification.
+     * @var    int
+     * @access public
+     */
+    public const int VARIANT_DEFAULT = 0;
+    
+    /**
+     * Array containing characters of the encoding table
+     * for the generic <i>Base32</i> variant.
      * 
      * @var    array
      * @access protected
      */
-    protected array $table = [
+    protected const array DEFAULT_TABLE = [
         "A", "B", "C", "D", "E", "F", "G", "H", "I",
         "J", "K", "L", "M", "N", "O", "P", "Q", "R",
         "S", "T", "U", "V", "W", "X", "Y", "Z", "2",
         "3", "4", "5", "6", "7"
     ];
+    
+    /**
+     * Code representing <i>Base32-Hex</i> variant.
+     * 
+     * @var    int
+     * @access public
+     */
+    public const int VARIANT_HEX = 1;
+    
+    /**
+     * Array containing characters of the encoding table
+     * for the generic <i>Base32-Hex</i> variant.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected const array HEX_TABLE = [
+        "0", "1", "2", "3", "4", "5", "6", "7", "8",
+        "9", "A", "B", "C", "D", "E", "F", "G", "H",
+        "I", "J", "K", "L", "M", "N", "O", "P", "Q",
+        "R", "S", "T", "U", "V"
+    ];
+    
+    /******************\
+    |* CORE VARIABLES *|
+    \******************/
     
     /**
      * String containing a single character used for padding-purposes per
@@ -126,20 +158,73 @@ class Base32 extends Base
     protected string $padding = "=";
     
     /**
-     * Flag used to denote whether padding enforcment is strict or not.
-     * 
-     * @var    bool
-     * @access protected
-     */
-    protected bool $strict = true;
-    
-    /**
      * Number of indices a full encoding block should have.
      * 
      * @var    bool
      * @access protected
      */
     protected int $indices = 8;
+    
+    /*********************\
+    |* VARIANT VARIABLES *|
+    \*********************/
+    
+    /**
+     * Array containing available variants of the encoding scheme.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected array $variants = [
+        0 => "RFC4648 (Generic)",
+        1 => "RFC4648 (Hex)"
+    ];
+    
+    /**
+     * Generic PHP constructor for the class <i>Base32</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     */
+    public function __construct()
+    {
+        $this->setVariant_0();
+    }
+    
+    /***************\
+    |* SET METHODS *|
+    \***************/
+    
+    /**
+     * Reconfigures the encoder when a variant of the encoding scheme
+     * is changed to <i>RFC4648 (Generic)</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    protected function setVariant_0() : void
+    {
+        $this->setTable(self::DEFAULT_TABLE);
+    }
+    
+    /**
+     * Reconfigures the encoder when a variant of the encoding scheme
+     * is changed to <i>RFC4648 (Hex)</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    protected function setVariant_1() : void
+    {
+        $this->setTable(self::HEX_TABLE);
+    }
     
     /****************\
     |* CORE METHODS *|

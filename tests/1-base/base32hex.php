@@ -31,7 +31,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-use Jocic\Encoders\Base\Base32Hex;
+use Jocic\Encoders\Base\Base32;
 
 /**
  * <i>TestBase32Hex</i> class is used for testing method implementation
@@ -67,7 +67,9 @@ class TestBase32Hex extends TestCase
         
         /////////////////////////////////
         
-        $encoder = new Base32Hex();
+        $encoder = new Base32();
+        
+        $encoder->setVariant(Base32::VARIANT_HEX);
         
         $this->assertSame($table,
             $encoder->getTable());
@@ -88,7 +90,7 @@ class TestBase32Hex extends TestCase
      */
     public function testEncoding() : void
     {
-        $encoder = new Base32Hex();
+        $encoder = new Base32();
        
         $testValues = [ [
             "input"  => "",
@@ -132,6 +134,8 @@ class TestBase32Hex extends TestCase
         {
             extract($testValue);
             
+            $encoder->setVariant(Base32::VARIANT_HEX);
+            
             $this->assertSame($output,
                 $encoder->encode($input));
         }
@@ -150,7 +154,7 @@ class TestBase32Hex extends TestCase
      */
     public function testDecoding_TEXT() : void
     {
-        $encoder = new Base32Hex();
+        $encoder = new Base32();
        
         $testValues = [ [
             "input"  => "",
@@ -224,6 +228,8 @@ class TestBase32Hex extends TestCase
             
             if ($valid)
             {
+                $encoder->setVariant(Base32::VARIANT_HEX);
+                
                 $this->assertSame($output,
                     $encoder->decode($input));
             }
@@ -231,6 +237,8 @@ class TestBase32Hex extends TestCase
             {
                 try
                 {
+                    $encoder->setVariant(Base32::VARIANT_HEX);
+                    
                     $encoder->decode($input);
                     
                     $this->fail("Exception should've been thrown!");
@@ -257,7 +265,7 @@ class TestBase32Hex extends TestCase
      */
     public function testDecoding_BINARY() : void
     {
-        $encoder = new Base32Hex();
+        $encoder = new Base32();
        
         $testValues = [ [
             "input"  => "",
@@ -301,6 +309,8 @@ class TestBase32Hex extends TestCase
         {
             extract($testValue);
             
+            $encoder->setVariant(Base32::VARIANT_HEX);
+            
             $this->assertSame($output,
                 $encoder->decode($input), $input);
         }
@@ -321,7 +331,7 @@ class TestBase32Hex extends TestCase
      */
     public function testValidation() : void
     {
-        $encoder = new Base32Hex();
+        $encoder = new Base32();
        
         $testValues = [ [
             "input" => "",
@@ -377,6 +387,8 @@ class TestBase32Hex extends TestCase
         {
             extract($testValue);
             
+            $encoder->setVariant(Base32::VARIANT_HEX);
+            
             $this->assertSame($valid,
                 $encoder->isValid($input));
         }
@@ -397,7 +409,7 @@ class TestBase32Hex extends TestCase
      */
     public function testNormalization() : void
     {
-        $encoder = new class extends Base32Hex
+        $encoder = new class extends Base32
         {
             public function __normalize($input)
             {
@@ -436,6 +448,8 @@ class TestBase32Hex extends TestCase
         foreach ($testValues as $testValue)
         {
             extract($testValue);
+            
+            $encoder->setVariant(Base32::VARIANT_HEX);
             
             $this->assertSame($output,
                 $encoder->__normalize($input));

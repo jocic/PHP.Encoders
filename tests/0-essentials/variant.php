@@ -62,7 +62,7 @@ class TestVariant extends TestCase
         
         /////////////////////////////////
         
-        $this->assertSame([ 0 => "Default Variant" ],
+        $this->assertSame([ 0 => "Default" ],
             $variant->getVariants());
         
         $this->assertSame(0,
@@ -136,6 +136,10 @@ class TestVariant extends TestCase
                 
                 return $this;
             }
+            
+            protected function setVariant_0() : void {}
+            protected function setVariant_1() : void {}
+            protected function setVariant_2() : void {}
         };
         
         /////////////////////////////////
