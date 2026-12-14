@@ -291,7 +291,12 @@ class Base32 extends Base
             $output .= $this->table[$idx];
         }
         
-        return str_pad($output, $m + 8, $this->padding);
+        if ($this->strict)
+        {
+            return str_pad($output, $m + 8, $this->padding);
+        }
+        
+        return $output;
     }
     
     /**

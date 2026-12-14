@@ -290,7 +290,12 @@ class Base64 extends Base
             $output .= $this->table[$idx];
         }
         
-        return str_pad($output, $m + 4, $this->padding);
+        if ($this->strict)
+        {
+            return str_pad($output, $m + 4, $this->padding);
+        }
+        
+        return $output;
     }
     
     /**

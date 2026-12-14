@@ -101,28 +101,28 @@ class TestBase64Url extends TestCase
             "output" => ""
         ], [
             "input"  => "f",
-            "output" => "Zg=="
+            "output" => "Zg"
         ], [
             "input"  => "fo",
-            "output" => "Zm8="
+            "output" => "Zm8"
         ], [
             "input"  => "foo",
             "output" => "Zm9v"
         ], [
             "input"  => "foob",
-            "output" => "Zm9vYg=="
+            "output" => "Zm9vYg"
         ], [
             "input"  => "fooba",
-            "output" => "Zm9vYmE="
+            "output" => "Zm9vYmE"
         ], [
             "input"  => "foobar",
             "output" => "Zm9vYmFy"
         ], [
             "input"  => "foobar1",
-            "output" => "Zm9vYmFyMQ=="
+            "output" => "Zm9vYmFyMQ"
         ], [
             "input"  => "foobar12",
-            "output" => "Zm9vYmFyMTI="
+            "output" => "Zm9vYmFyMTI"
         ], [
             "input"  => "foobar123",
             "output" => "Zm9vYmFyMTIz"
@@ -131,7 +131,7 @@ class TestBase64Url extends TestCase
             "output" => "SGVsbG8gV29ybGQh"
         ], [
             "input"  => "The quick brown fox jumps over the lazy dog.",
-            "output" => "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4="
+            "output" => "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4"
         ] ];
         
         foreach ($testValues as $testValue)
