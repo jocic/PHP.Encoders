@@ -32,7 +32,7 @@ $encoder = new Base32();
 
 $decoding = $encoder->decode($encoding);
 
-printf("Base16\n");
+printf("Base32\n");
 printf("  Encoding: %s\n", $encoding);
 printf("  Decoding: %s\n", $decoding);
 

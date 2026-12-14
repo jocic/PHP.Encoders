@@ -27,7 +27,7 @@ $encoder = new Base32();
 
 $encoding = $encoder->encode("Hello World!");
 
-printf("Base16\n");
+printf("Base32\n");
 printf("  Encoding: %s\n", $encoding);
 
 /////////////////////////////////////////////////
