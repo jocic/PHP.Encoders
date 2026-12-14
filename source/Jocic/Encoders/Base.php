@@ -171,18 +171,31 @@ class Base extends Variant implements BaseInterface
      */
     public function setTable(array $table) : self
     {
-        foreach ($table as &$ch)
+        $n = count($table);
+        
+        $lookup = [];
+        
+        for ($i = 0; $i < $n; $i++)
         {
+            $ch = &$table[$i];
+            
             $ch = substr(trim($ch), 0, 1);
             
             if ($ch === "")
             {
                 throw new \Exception("Missing character");
             }
+            
+            if (isset($lookup[$ch]))
+            {
+                throw new \Exception("Duplicate character");
+            }
+            
+            $lookup[$ch] = $i;
         }
         
         $this->table  = $table;
-        $this->lookup = array_flip($table);
+        $this->lookup = $lookup;
         
         return $this;
     }
