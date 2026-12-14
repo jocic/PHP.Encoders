@@ -128,7 +128,7 @@ class Base16 extends Base
         
         if (!$this->isValid($input))
         {
-            throw new \Exception("Invalid input");
+            throw new \InvalidArgumentException("Invalid input");
         }
         
         // Step 2 - Decode Input

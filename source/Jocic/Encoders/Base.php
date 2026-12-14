@@ -183,12 +183,12 @@ class Base extends Variant implements BaseInterface
             
             if ($ch === "")
             {
-                throw new \Exception("Missing character");
+                throw new \InvalidArgumentException("Missing character");
             }
             
             if (isset($lookup[$ch]))
             {
-                throw new \Exception("Duplicate character");
+                throw new \InvalidArgumentException("Duplicate character");
             }
             
             $lookup[$ch] = $i;

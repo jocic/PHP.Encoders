@@ -47,6 +47,7 @@ interface BaseInterface
     
     public function getTable() : array;
     public function getPadding() : string;
+    public function getIndices() : int;
     
     /***************\
     |* GET METHODS *|
@@ -54,6 +55,7 @@ interface BaseInterface
     
     public function setTable(array $table) : self;
     public function setPadding(string $padding) : self;
+    public function setIndices(int $indices) : self;
     public function setStrict(bool $strict) : self;
     
     /****************\

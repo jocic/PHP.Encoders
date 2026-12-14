@@ -269,7 +269,7 @@ class Base64 extends Base
         
         if (!isset(self::ENCODING_MAP[$queued]))
         {
-            throw new \Exception("Fatal error");
+            throw new \RuntimeException("Fatal error");
         }
         
         $m = strlen($output);
@@ -359,7 +359,7 @@ class Base64 extends Base
         
         if (!isset(self::DECODING_MAP[$queued]))
         {
-            throw new \Exception("Fatal error");
+            throw new \RuntimeException("Fatal error");
         }
         
         [ $steps, $shifts, $directions ] = self::DECODING_MAP[$queued];
