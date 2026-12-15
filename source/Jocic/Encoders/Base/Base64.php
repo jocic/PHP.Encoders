@@ -177,6 +177,30 @@ class Base64 extends Base
     \***************/
     
     /**
+     * Sets an array containing characters of the encoding table.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param array $table
+     *   Array containing characters of the encoding table.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
+    public function setTable(array $table) : self
+    {
+        $n = count($table);
+        
+        if ($n != 64)
+        {
+            throw new \InvalidArgumentException("Invalid table");
+        }
+        
+        return parent::setTable($table);
+    }
+    
+    /**
      * Reconfigures the encoder when a variant of the encoding scheme
      * is changed to <i>RFC4648 (Generic)</i>.
      * 

@@ -44,30 +44,67 @@ use Jocic\Encoders\Base;
 class Base16 extends Base
 {
     /******************\
-    |* CORE VARIABLES *|
+    |* CORE CONSTANTS *|
     \******************/
     
     /**
-     * Array containing characters of the encoding table for
-     * <i>Base16</i> per <i>RFC 4648</i> specifications.
-     * 
-     * <strong>Note:</strong> Review page 10 of the RFC specification.
+     * Array containing characters of the encoding table
+     * for the <i>Base16</i> encoding scheme.
      * 
      * @var    array
      * @access protected
      */
-    protected array $table = [
+    protected const array TABLE_DEFAULT = [
         "0", "1", "2", "3", "4", "5", "6", "7",
         "8", "9", "A", "B", "C", "D", "E", "F"
     ];
     
+    /*****************\
+    |* MAGIC METHODS *|
+    \*****************/
+    
     /**
-     * Number of indices a full encoding block should have.
+     * Generic PHP constructor for the class <i>Base32</i>.
      * 
-     * @var    bool
-     * @access protected
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
      */
-    protected int $indices = 2;
+    public function __construct()
+    {
+        $this->setTable(self::TABLE_DEFAULT);
+        $this->setPadding("");
+        $this->setIndices(2);
+        $this->setStrict(true);
+    }
+    
+    /***************\
+    |* SET METHODS *|
+    \***************/
+    
+    /**
+     * Sets an array containing characters of the encoding table.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param array $table
+     *   Array containing characters of the encoding table.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
+    public function setTable(array $table) : self
+    {
+        $n = count($table);
+        
+        if ($n != 16)
+        {
+            throw new \InvalidArgumentException("Invalid table");
+        }
+        
+        return parent::setTable($table);
+    }
     
     /****************\
     |* CORE METHODS *|
@@ -90,6 +127,7 @@ class Base16 extends Base
         $output = "";
         
         $n = strlen($input);
+        $m = count($this->table);
         
         for ($i = 0; $i < $n; $i++)
         {
