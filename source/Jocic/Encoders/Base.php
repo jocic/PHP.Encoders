@@ -171,6 +171,8 @@ class Base extends Variant implements BaseInterface
      */
     public function setTable(array $table) : self
     {
+        // Step 1 - Build Lookup Table
+        
         $n = count($table);
         
         $lookup = [];
@@ -194,6 +196,15 @@ class Base extends Variant implements BaseInterface
             $lookup[$ch] = $i;
         }
         
+        // Step 2 - Check For Padding Character Overlap
+        
+        if (isset($this->lookup[$this->padding]))
+        {
+            throw new \InvalidArgumentException("Invalid padding");
+        }
+        
+        // Step 3 - Set Variables
+        
         $this->table  = $table;
         $this->lookup = $lookup;
         
@@ -215,7 +226,14 @@ class Base extends Variant implements BaseInterface
      */
     public function setPadding(string $padding) : self
     {
-        $this->padding = substr(trim($padding), 0, 1);
+        $padding = substr(trim($padding), 0, 1);
+        
+        if (isset($this->lookup[$padding]))
+        {
+            throw new \InvalidArgumentException("Invalid padding");
+        }
+        
+        $this->padding = $padding;
         
         return $this;
     }
