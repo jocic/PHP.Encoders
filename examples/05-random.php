@@ -5,6 +5,10 @@
  *
  * Demonstrates how to securely randomize a Base64 table and
  * encode a ZLIB compressed plaintext.
+ * 
+ * Randomized Base64 table acts as a cryptographic key with 64!
+ * (1.26886932 × 10^89) possibilities, and ZLIB compression makes
+ * your plaintext more resistant to attacks involving frequency analysis.
  */
 
 require __DIR__ . "/vendor/autoload.php";
