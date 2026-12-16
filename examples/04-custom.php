@@ -15,20 +15,20 @@ use Jocic\Encoders\Base\Base64;
 $encoder = new Base64();
 
 $encoder->setTable([
-    "*", "+", "_", "1", "2", "3", "4", "5", "6",
-    "7", "8", "9", "A", "B", "C", "D", "E", "F",
-    "G", "H", "I", "J", "K", "L", "M", "N", "O",
-    "P", "Q", "R", "S", "T", "U", "V", "W", "X",
-    "Y", "Z", "a", "b", "c", "d", "e", "f", "g",
-    "h", "i", "j", "k", "l", "m", "n", "o", "p",
-    "q", "r", "s", "t", "u", "v", "w", "x", "y",
-    "z"
+    "p", "K", "a", "L", "m", "_", "w", "D", "G",
+    "1", "7", "o", "N", "S", "2", "c", "h", "E",
+    "d", "C", "4", "z", "n", "Y", "R", "T", "*",
+    "g", "v", "q", "Z", "X", "V", "A", "F", "8",
+    "J", "s", "u", "l", "k", "i", "t", "M", "I",
+    "j", "P", "5", "y", "U", "B", "6", "W", "Q",
+    "3", "+", "9", "x", "f", "e", "r", "O", "H",
+    "b"
 ]);
 
 $encoder->setStrict(true);
 
 $encoding = $encoder->encode("The quick brown fox jumps over the lazy dog.");
-$decoding = $encoder->decode("J4VZ653pOKBf647mPrRi64NjS_+eRKpkQm+jRaJm65FcNG+gMLdt64FjNms=");
+$decoding = $encoder->decode("zwAsGD_Q*nSMGw1Bg+qPGwT5ZaKtqnQyvBK5quzBGDEkTdKIRYixGwE5TB9=");
 
 printf("Encoding: %s\n", $encoding);
 printf("Decoding: %s\n", $decoding);
