@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Example 04: Decoding
+ * Example 04: Custom Table
  *
  * Demonstrates how to define and use a custom encoding table.
  */
