@@ -9,7 +9,7 @@ PHP library containing common data encoding implementations.
 Following specifications are referenced:
 
 *   [RFC 4648](other/specifications/rfc4648.txt) - Base16, Base32 & Base64 Data Encodings
-*   [IETF Base58 Draft](other/specifications/draft-msporny-base58-01.txt) - Base58 Data Encoding
+*   [IETF Base58 Draft v3](other/specifications/draft-msporny-base58-03.txt) - Base58 Data Encoding
 
 ## Versioning Scheme
 
