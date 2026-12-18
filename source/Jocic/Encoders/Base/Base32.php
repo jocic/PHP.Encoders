@@ -142,6 +142,28 @@ class Base32 extends Base
         "R", "S", "T", "U", "V"
     ];
     
+    /**
+     * Code representing <i>Z-Base32</i> variant.
+     * 
+     * @var    int
+     * @access public
+     */
+    public const int VARIANT_Z = 2;
+    
+    /**
+     * Array containing characters of the encoding table
+     * for the generic <i>Z-Base32</i> variant.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected const array TABLE_Z = [
+        "y", "b", "n", "d", "r", "f", "g", "8", "e",
+        "j", "k", "m", "c", "p", "q", "x", "o", "t",
+        "1", "u", "w", "i", "s", "z", "a", "3", "4",
+        "5", "h", "7", "6", "9"
+    ];
+    
     /******************\
     |* CORE VARIABLES *|
     \******************/
@@ -154,7 +176,8 @@ class Base32 extends Base
      */
     protected array $variants = [
         0 => "RFC4648 (Generic)",
-        1 => "RFC4648 (Hex)"
+        1 => "RFC4648 (Hex)",
+        2 => "Z-Base32"
     ];
     
     /*****************\
@@ -235,6 +258,24 @@ class Base32 extends Base
         $this->setPadding("=");
         $this->setIndices(8);
         $this->setStrict(true);
+    }
+    
+    /**
+     * Reconfigures the encoder when a variant of the encoding scheme
+     * is changed to <i>Z-Base32</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    protected function setVariant_2() : void
+    {
+        $this->setTable(self::TABLE_Z);
+        $this->setPadding("");
+        $this->setIndices(8);
+        $this->setStrict(false);
     }
     
     /****************\
@@ -427,6 +468,11 @@ class Base32 extends Base
      */
     protected function normalize(string $input) : string
     {
+        if ($this->variant == self::VARIANT_Z)
+        {
+            return trim($input);
+        }
+        
         return strtoupper(trim($input));
     }
 }
