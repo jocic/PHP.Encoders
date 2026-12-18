@@ -9,8 +9,46 @@ PHP library containing common data encoding implementations.
 Following specifications are referenced:
 
 *   [RFC 4648](other/specifications/rfc4648.txt) - Base16, Base32 & Base64 Data Encodings
-*   [Z-Base32](other/specifications/z-base32.txt) - Z-Base32 (z-base-32) Data Encoding
+*   [Z-Base32](other/specifications/z-base-32.txt) - Z-Base32 (z-base-32) Data Encoding
 *   [IETF Base58 Draft v3](other/specifications/draft-msporny-base58-03.txt) - Base58 Data Encoding
+
+## Implementations
+
+Encoding schemes that are currently available.
+
+### Base16
+
+| **Variant**       | **Code** | **Constant**    |
+| :---------------- | :------- | :-------------- |
+| RFC4648 (Default) | 0        | VARIANT_DEFAULT |
+
+### Base32
+
+| **Variant**       | **Code** | **Constant**    |
+| :---------------- | :------- | :-------------- |
+| RFC4648 (Default) | 0        | VARIANT_DEFAULT |
+| RFC4648 (Hex)     | 1        | VARIANT_HEX     |
+| z-base-32         | 2        | VARIANT_Z       |
+
+### Base64
+
+| **Variant**       | **Code** | **Constant**    |
+| :---------------- | :------- | :-------------- |
+| RFC4648 (Default) | 0        | VARIANT_DEFAULT |
+| RFC4648 (URL)     | 1        | VARIANT_URL     |
+
+## Example
+
+Additional examples are available [here](examples).
+
+```php
+$encoder = new Base64();
+
+$encoder->setVariant(Base64::VARIANT_URL);
+
+echo $encoder->encode("foo");
+echo $encoder->decode("Zm9v");
+```
 
 ## Versioning Scheme
 
@@ -21,41 +59,6 @@ I use a 3-digit [Semantic Versioning](https://semver.org/spec/v2.0.0.html) ident
 *   The third digit (2) specifies the PATCH version number.
 
 Complete documentation can be found by following the link above.
-
-## Examples
-
-Using encoders from the library is extremely simple.
-
-### Base Encoding & Decoding
-
-Only Base16, Base32 and Base64 are currently supported.
-
-#### Base 16
-
-```php
-$encoder = new Jocic\Encoders\Base\Base16();
-
-echo $encoder->encode("foo");
-echo $encoder->decode("666F6F");
-```
-
-#### Base 32
-
-```php
-$encoder = new Jocic\Encoders\Base\Base32();
-
-echo $encoder->encode("foo");
-echo $encoder->decode("MZXW6===");
-```
-
-#### Base 64
-
-```php
-$encoder = new Jocic\Encoders\Base\Base64();
-
-echo $encoder->encode("foo");
-echo $encoder->decode("Zm9v");
-```
 
 ## Installation
 
