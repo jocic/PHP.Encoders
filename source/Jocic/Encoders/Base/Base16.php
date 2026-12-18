@@ -59,6 +59,20 @@ class Base16 extends Base
         "8", "9", "A", "B", "C", "D", "E", "F"
     ];
     
+    /******************\
+    |* CORE VARIABLES *|
+    \******************/
+    
+    /**
+     * Array containing available variants of the encoding scheme.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected array $variants = [
+        0 => "RFC4648 (Generic)"
+    ];
+    
     /*****************\
     |* MAGIC METHODS *|
     \*****************/
@@ -72,10 +86,7 @@ class Base16 extends Base
      */
     public function __construct()
     {
-        $this->setTable(self::TABLE_DEFAULT);
-        $this->setPadding("");
-        $this->setIndices(2);
-        $this->setStrict(true);
+        $this->setVariant_0();
     }
     
     /***************\
@@ -104,6 +115,24 @@ class Base16 extends Base
         }
         
         return parent::setTable($table);
+    }
+    
+    /**
+     * Reconfigures the encoder when a variant of the encoding scheme
+     * is changed to <i>RFC4648 (Generic)</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    protected function setVariant_0() : void
+    {
+        $this->setTable(self::TABLE_DEFAULT);
+        $this->setPadding("");
+        $this->setIndices(2);
+        $this->setStrict(true);
     }
     
     /****************\
