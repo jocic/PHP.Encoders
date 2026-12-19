@@ -470,7 +470,7 @@ class Base32 extends Base
     {
         if ($this->variant == self::VARIANT_Z)
         {
-            return trim($input);
+            return strtolower(trim($input));
         }
         
         return strtoupper(trim($input));
