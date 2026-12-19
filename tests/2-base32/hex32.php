@@ -34,14 +34,14 @@ use PHPUnit\Framework\TestCase;
 use Jocic\Encoders\Base\Base32;
 
 /**
- * <i>TestZBase32</i> class is used for testing method implementation
- * of the <i>Z-Base32</i> variant.
+ * <i>Hex32</i> class is used for testing method implementation
+ * of the class <i>Base32-Hex</i>.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved
  * @version   1.0.0
  */
-class TestZBase32 extends TestCase
+class Hex32 extends TestCase
 {
     /*****************\
     |* DEFAULT STATE *|
@@ -59,17 +59,17 @@ class TestZBase32 extends TestCase
     public function testDefaults() : void
     {
         $table = [
-            "y", "b", "n", "d", "r", "f", "g", "8", "e",
-            "j", "k", "m", "c", "p", "q", "x", "o", "t",
-            "1", "u", "w", "i", "s", "z", "a", "3", "4",
-            "5", "h", "7", "6", "9"
+            "0", "1", "2", "3", "4", "5", "6", "7", "8",
+            "9", "A", "B", "C", "D", "E", "F", "G", "H",
+            "I", "J", "K", "L", "M", "N", "O", "P", "Q",
+            "R", "S", "T", "U", "V"
         ];
         
         /////////////////////////////////
         
         $encoder = new Base32();
         
-        $encoder->setVariant(Base32::VARIANT_Z);
+        $encoder->setVariant(Base32::VARIANT_HEX);
         
         $this->assertSame($table,
             $encoder->getTable());
@@ -80,7 +80,7 @@ class TestZBase32 extends TestCase
     \****************/
     
     /**
-     * Tests encoding of the <i>Z-Base32</i> implementation.
+     * Tests encoding of the <i>Base32-Hex</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -97,44 +97,44 @@ class TestZBase32 extends TestCase
             "output" => ""
         ], [
             "input"  => "f",
-            "output" => "ca"
+            "output" => "CO======"
         ], [
             "input"  => "fo",
-            "output" => "c3zo"
+            "output" => "CPNG===="
         ], [
             "input"  => "foo",
-            "output" => "c3zs6"
+            "output" => "CPNMU==="
         ], [
             "input"  => "foob",
-            "output" => "c3zs6ao"
+            "output" => "CPNMUOG="
         ], [
             "input"  => "fooba",
-            "output" => "c3zs6aub"
+            "output" => "CPNMUOJ1"
         ], [
             "input"  => "foobar",
-            "output" => "c3zs6aubqe"
+            "output" => "CPNMUOJ1E8======"
         ], [
             "input"  => "foobar1",
-            "output" => "c3zs6aubqeao"
+            "output" => "CPNMUOJ1E8OG===="
         ], [
             "input"  => "foobar12",
-            "output" => "c3zs6aubqeaur"
+            "output" => "CPNMUOJ1E8OJ4==="
         ], [
             "input"  => "foobar123",
-            "output" => "c3zs6aubqeaurca"
+            "output" => "CPNMUOJ1E8OJ4CO="
         ], [
             "input"  => "Hello World!",
-            "output" => "jb1sa5dxrbms6huccooo"
+            "output" => "91IMOR3F41BMUSJCCGGG===="
         ], [
             "input"  => "The quick brown fox jumps over the lazy dog.",
-            "output" => "ktwgkedtqiwsg43ycj3g675qrbug66bypj4s4hdurbzzc3m1rb4go3jyptozw6jyctzsqmo"
+            "output" => "AHK6A83HELKM6QP0C9P6UTRE41J6UU10D9QMQS3J41NNCPBI41Q6GP90DHGNKU90CHNMEBG="
         ] ];
         
         foreach ($testValues as $testValue)
         {
             extract($testValue);
             
-            $encoder->setVariant(Base32::VARIANT_Z);
+            $encoder->setVariant(Base32::VARIANT_HEX);
             
             $this->assertSame($output,
                 $encoder->encode($input));
@@ -142,7 +142,7 @@ class TestZBase32 extends TestCase
     }
     
     /**
-     * Tests decoding of the <i>Z-Base32</i> implementation.
+     * Tests decoding of the <i>Base32-Hex</i> implementation.
      * 
      * <strong>Test Case:</strong> Text-Based Encodings
      * 
@@ -161,63 +161,63 @@ class TestZBase32 extends TestCase
             "output" => "",
             "valid"  => true
         ], [
-            "input"  => "ca",
+            "input"  => "CO======",
             "output" => "f",
             "valid"  => true
         ], [
-            "input"  => "c3zo",
+            "input"  => "CPNG====",
             "output" => "fo",
             "valid"  => true
         ], [
-            "input"  => "c3zs6",
+            "input"  => "CPNMU===",
             "output" => "foo",
             "valid"  => true
         ], [
-            "input"  => "c3zs6ao",
+            "input"  => "CPNMUOG=",
             "output" => "foob",
             "valid"  => true
         ], [
-            "input"  => "c3zs6aub",
+            "input"  => "CPNMUOJ1",
             "output" => "fooba",
             "valid"  => true
         ], [
-            "input"  => "c3zs6aubqe",
+            "input"  => "CPNMUOJ1E8======",
             "output" => "foobar",
             "valid"  => true
         ], [
-            "input"  => "c3zs6aubqeao",
+            "input"  => "CPNMUOJ1E8OG====",
             "output" => "foobar1",
             "valid"  => true
         ], [
-            "input"  => "c3zs6aubqeaur",
+            "input"  => "CPNMUOJ1E8OJ4===",
             "output" => "foobar12",
             "valid"  => true
         ], [
-            "input"  => "c3zs6aubqeaurca",
+            "input"  => "CPNMUOJ1E8OJ4CO=",
             "output" => "foobar123",
             "valid"  => true
         ], [
-            "input"  => "jb1sa5dxrbms6huccooo",
+            "input"  => "91IMOR3F41BMUSJCCGGG====",
             "output" => "Hello World!",
             "valid"  => true
         ], [
-            "input"  => "ktwgkedtqiwsg43ycj3g675qrbug66bypj4s4hdurbzzc3m1rb4go3jyptozw6jyctzsqmo",
+            "input"  => "AHK6A83HELKM6QP0C9P6UTRE41J6UU10D9QMQS3J41NNCPBI41Q6GP90DHGNKU90CHNMEBG=",
             "output" => "The quick brown fox jumps over the lazy dog.",
             "valid"  => true
         ], [
-            "input"  => "cl",
+            "input"  => "CO=====",
             "output" => NULL,
             "valid"  => false
         ], [
-            "input"  => "c3Zs6a0",
+            "input"  => "CPNMUOG",
             "output" => NULL,
             "valid"  => false
         ], [
-            "input"  => "jb2sa5dxrbms6huccooo",
+            "input"  => "91IMOR3F41MUSJCCGGG====",
             "output" => NULL,
             "valid"  => false
         ], [
-            "input"  => "jb1sa5dxrbms6huccooo===",
+            "input"  => "91IMOR3F41BMUSJCCZGG====",
             "output" => NULL,
             "valid"  => false
         ] ];
@@ -228,7 +228,7 @@ class TestZBase32 extends TestCase
             
             if ($valid)
             {
-                $encoder->setVariant(Base32::VARIANT_Z);
+                $encoder->setVariant(Base32::VARIANT_HEX);
                 
                 $this->assertSame($output,
                     $encoder->decode($input));
@@ -237,7 +237,7 @@ class TestZBase32 extends TestCase
             {
                 try
                 {
-                    $encoder->setVariant(Base32::VARIANT_Z);
+                    $encoder->setVariant(Base32::VARIANT_HEX);
                     
                     $encoder->decode($input);
                     
@@ -246,7 +246,7 @@ class TestZBase32 extends TestCase
                 catch (\Exception $e)
                 {
                     $this->assertSame($e->getMessage(),
-                        "Invalid input", $input);
+                        "Invalid input");
                 }
             }
         }
@@ -271,34 +271,37 @@ class TestZBase32 extends TestCase
             "input"  => "",
             "output" => ""
         ], [
-            "input"  => "9h",
+            "input"  => "VS======",
             "output" => "\xFF"
         ], [
-            "input"  => "ie",
+            "input"  => "VV======",
+            "output" => "\xFF"
+        ], [
+            "input"  => "L8======",
             "output" => "\xAA"
         ], [
-            "input"  => "ik7o",
+            "input"  => "LATG====",
             "output" => "\xAA\xBB"
         ], [
-            "input"  => "ik7ha",
+            "input"  => "LATSO===",
             "output" => "\xAA\xBB\xCC"
         ], [
-            "input"  => "ik7h3ze",
+            "input"  => "LATSPN8=",
             "output" => "\xAA\xBB\xCC\xDD"
         ], [
-            "input"  => "ik7h3zxq",
+            "input"  => "LATSPNFE",
             "output" => "\xAA\xBB\xCC\xDD\xEE"
         ], [
-            "input"  => "ieyy",
+            "input"  => "L800====",
             "output" => "\xAA\x00"
         ], [
-            "input"  => "ieymsyy",
+            "input"  => "L80BM00=",
             "output" => "\xAA\x00\xBB\x00"
         ], [
-            "input"  => "ieymsygc",
+            "input"  => "L80BM06C",
             "output" => "\xAA\x00\xBB\x00\xCC"
         ], [
-            "input"  => "ieyyyyyy",
+            "input"  => "L8000000",
             "output" => "\xAA\x00\x00\x00\x00"
         ] ];
         
@@ -306,7 +309,7 @@ class TestZBase32 extends TestCase
         {
             extract($testValue);
             
-            $encoder->setVariant(Base32::VARIANT_Z);
+            $encoder->setVariant(Base32::VARIANT_HEX);
             
             $this->assertSame($output,
                 $encoder->decode($input), $input);
@@ -334,49 +337,49 @@ class TestZBase32 extends TestCase
             "input" => "",
             "valid" => true
         ], [
-            "input" => "ca",
+            "input" => "CO======",
             "valid" => true
         ], [
-            "input" => "c3zo",
+            "input" => "CPNG====",
             "valid" => true
         ], [
-            "input" => "c3zs6",
+            "input" => "CPNMU===",
             "valid" => true
         ], [
-            "input" => "c3zs6ao",
+            "input" => "CPNMUOG=",
             "valid" => true
         ], [
-            "input" => "c3zs6aub",
+            "input" => "CPNMUOJ1",
             "valid" => true
         ], [
-            "input" => "c3zs6aubqe",
+            "input" => "CPNMUOJ1E8======",
             "valid" => true
         ], [
-            "input" => "c3zs6aubqeao",
+            "input" => "CPNMUOJ1E8OG====",
             "valid" => true
         ], [
-            "input" => "c3zs6aubqeaur",
+            "input" => "CPNMUOJ1E8OJ4===",
             "valid" => true
         ], [
-            "input" => "c3zs6aubqeaurca",
+            "input" => "CPNMUOJ1E8OJ4CO=",
             "valid" => true
         ], [
-            "input" => "jb1sa5dxrbms6huccooo",
+            "input" => "91IMOR3F41BMUSJCCGGG====",
             "valid" => true
         ], [
-            "input" => "ktwgkedtqiwsg43ycj3g675qrbug66bypj4s4hdurbzzc3m1rb4go3jyptozw6jyctzsqmo",
+            "input" => "AHK6A83HELKM6QP0C9P6UTRE41J6UU10D9QMQS3J41NNCPBI41Q6GP90DHGNKU90CHNMEBG=",
             "valid" => true
         ], [
-            "input" => "cl",
+            "input" => "CO=====",
             "valid" => false
         ], [
-            "input" => "c3Zs6a0",
+            "input" => "CPNMUOG",
             "valid" => false
         ], [
-            "input" => "jb2sa5dxrbms6huccooo",
+            "input" => "91IMOR3F41MUSJCCGGG====",
             "valid" => false
         ], [
-            "input" => "jb1sa5dxrbms6huccooo===",
+            "input" => "91IMOR3F41BMUSJCCZGG====",
             "valid" => false
         ] ];
         
@@ -384,7 +387,7 @@ class TestZBase32 extends TestCase
         {
             extract($testValue);
             
-            $encoder->setVariant(Base32::VARIANT_Z);
+            $encoder->setVariant(Base32::VARIANT_HEX);
             
             $this->assertSame($valid,
                 $encoder->isValid($input));
@@ -396,7 +399,7 @@ class TestZBase32 extends TestCase
     \*****************/
     
     /**
-     * Tests normalization function of the <i>Z-Base32</i> implementation.
+     * Tests normalization function of the <i>Base32-Hex</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -417,36 +420,36 @@ class TestZBase32 extends TestCase
         /////////////////////////////////
        
         $testValues = [ [
-            "input"  => "c3zs6ao",
-            "output" => "c3zs6ao"
+            "input"  => "CPNMUOJ1E8======",
+            "output" => "CPNMUOJ1E8======"
         ], [
-            "input"  => " c3zs6ao",
-            "output" => "c3zs6ao"
+            "input"  => " CPNMUOJ1E8======",
+            "output" => "CPNMUOJ1E8======"
         ], [
-            "input"  => "c3zs6ao ",
-            "output" => "c3zs6ao"
+            "input"  => "CPNMUOJ1E8====== ",
+            "output" => "CPNMUOJ1E8======"
         ], [
-            "input"  => " c3zs6ao ",
-            "output" => "c3zs6ao"
+            "input"  => " CPNMUOJ1E8====== ",
+            "output" => "CPNMUOJ1E8======"
         ], [
-            "input"  => "C3ZS6AO",
-            "output" => "c3zs6ao"
+            "input"  => "cpnmuoj1e8======",
+            "output" => "CPNMUOJ1E8======"
         ], [
-            "input"  => "c3zs6AO",
-            "output" => "c3zs6ao"
+            "input"  => "cpnMUOJ1E8======",
+            "output" => "CPNMUOJ1E8======"
         ], [
-            "input"  => "c3ZS6ao",
-            "output" => "c3zs6ao"
+            "input"  => "CPNmuoJ1E8======",
+            "output" => "CPNMUOJ1E8======"
         ], [
-            "input"  => "C3zs6ao",
-            "output" => "c3zs6ao"
+            "input"  => "CPNMUOj1e8======",
+            "output" => "CPNMUOJ1E8======"
         ] ];
         
         foreach ($testValues as $testValue)
         {
             extract($testValue);
             
-            $encoder->setVariant(Base32::VARIANT_Z);
+            $encoder->setVariant(Base32::VARIANT_HEX);
             
             $this->assertSame($output,
                 $encoder->__normalize($input));

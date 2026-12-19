@@ -6,13 +6,17 @@
             <file>tests/0-essentials/base.php</file>
             <file>tests/0-essentials/variant.php</file>
         </testsuite>
-        <testsuite name="base">
-            <file>tests/1-base/base16.php</file>
-            <file>tests/1-base/base32.php</file>
-            <file>tests/1-base/base32hex.php</file>
-            <file>tests/1-base/zbase32.php</file>
-            <file>tests/1-base/base64.php</file>
-            <file>tests/1-base/base64url.php</file>
+        <testsuite name="base-16">
+            <file>tests/1-base16/default16.php</file>
+        </testsuite>
+        <testsuite name="base-32">
+            <file>tests/2-base32/default32.php</file>
+            <file>tests/2-base32/hex32.php</file>
+            <file>tests/2-base32/z32.php</file>
+        </testsuite>
+        <testsuite name="base-64">
+            <file>tests/4-base64/default64.php</file>
+            <file>tests/4-base64/url64.php</file>
         </testsuite>
     </testsuites>
     <source>

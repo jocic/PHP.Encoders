@@ -34,14 +34,14 @@ use PHPUnit\Framework\TestCase;
 use Jocic\Encoders\Base\Base64;
 
 /**
- * <i>TestBase64Url</i> class is used for testing method implementation
+ * <i>Default64</i> class is used for testing method implementation
  * of the class <i>Base64</i>.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved
  * @version   1.0.0
  */
-class TestBase64Url extends TestCase
+class Default64 extends TestCase
 {
     /*****************\
     |* DEFAULT STATE *|
@@ -65,15 +65,13 @@ class TestBase64Url extends TestCase
             "b", "c", "d", "e", "f", "g", "h", "i", "j",
             "k", "l", "m", "n", "o", "p", "q", "r", "s",
             "t", "u", "v", "w", "x", "y", "z", "0", "1",
-            "2", "3", "4", "5", "6", "7", "8", "9", "-",
-            "_"
+            "2", "3", "4", "5", "6", "7", "8", "9", "+",
+            "/"
         ];
         
         /////////////////////////////////
         
         $encoder = new Base64();
-        
-        $encoder->setVariant(Base64::VARIANT_URL);
         
         $this->assertSame($table,
             $encoder->getTable());
@@ -101,28 +99,28 @@ class TestBase64Url extends TestCase
             "output" => ""
         ], [
             "input"  => "f",
-            "output" => "Zg"
+            "output" => "Zg=="
         ], [
             "input"  => "fo",
-            "output" => "Zm8"
+            "output" => "Zm8="
         ], [
             "input"  => "foo",
             "output" => "Zm9v"
         ], [
             "input"  => "foob",
-            "output" => "Zm9vYg"
+            "output" => "Zm9vYg=="
         ], [
             "input"  => "fooba",
-            "output" => "Zm9vYmE"
+            "output" => "Zm9vYmE="
         ], [
             "input"  => "foobar",
             "output" => "Zm9vYmFy"
         ], [
             "input"  => "foobar1",
-            "output" => "Zm9vYmFyMQ"
+            "output" => "Zm9vYmFyMQ=="
         ], [
             "input"  => "foobar12",
-            "output" => "Zm9vYmFyMTI"
+            "output" => "Zm9vYmFyMTI="
         ], [
             "input"  => "foobar123",
             "output" => "Zm9vYmFyMTIz"
@@ -131,14 +129,12 @@ class TestBase64Url extends TestCase
             "output" => "SGVsbG8gV29ybGQh"
         ], [
             "input"  => "The quick brown fox jumps over the lazy dog.",
-            "output" => "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4"
+            "output" => "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4="
         ] ];
         
         foreach ($testValues as $testValue)
         {
             extract($testValue);
-            
-            $encoder->setVariant(Base64::VARIANT_URL);
             
             $this->assertSame($output,
                 $encoder->encode($input));
@@ -210,14 +206,14 @@ class TestBase64Url extends TestCase
             "valid"  => true
         ], [
             "input"  => "Zg=",
-            "output" => "f",
-            "valid"  => true
-        ], [
-            "input"  => "Zg",
-            "output" => "f",
-            "valid"  => true
+            "output" => NULL,
+            "valid"  => false
         ], [
             "input"  => "Zg#=",
+            "output" => NULL,
+            "valid"  => false
+        ], [
+            "input"  => "Zg",
             "output" => NULL,
             "valid"  => false
         ] ];
@@ -228,8 +224,6 @@ class TestBase64Url extends TestCase
             
             if ($valid)
             {
-                $encoder->setVariant(Base64::VARIANT_URL);
-                
                 $this->assertSame($output,
                     $encoder->decode($input));
             }
@@ -237,8 +231,6 @@ class TestBase64Url extends TestCase
             {
                 try
                 {
-                    $encoder->setVariant(Base64::VARIANT_URL);
-                    
                     $encoder->decode($input);
                     
                     $this->fail("Exception should've been thrown!");
@@ -271,7 +263,7 @@ class TestBase64Url extends TestCase
             "input"  => "",
             "output" => ""
         ], [
-            "input"  => "_w==",
+            "input"  => "/w==",
             "output" => "\xFF"
         ], [
             "input"  => "qg==",
@@ -289,7 +281,7 @@ class TestBase64Url extends TestCase
             "input"  => "qrvM3e4=",
             "output" => "\xAA\xBB\xCC\xDD\xEE"
         ], [
-            "input"  => "qrvM3e7_",
+            "input"  => "qrvM3e7/",
             "output" => "\xAA\xBB\xCC\xDD\xEE\xFF"
         ], [
             "input"  => "qgA=",
@@ -308,8 +300,6 @@ class TestBase64Url extends TestCase
         foreach ($testValues as $testValue)
         {
             extract($testValue);
-            
-            $encoder->setVariant(Base64::VARIANT_URL);
             
             $this->assertSame($output,
                 $encoder->decode($input), $input);
@@ -371,20 +361,18 @@ class TestBase64Url extends TestCase
             "valid" => true
         ], [
             "input" => "Zg=",
-            "valid" => true
-        ], [
-            "input" => "Zg",
-            "valid" => true
+            "valid" => false
         ], [
             "input" => "Zg#=",
+            "valid" => false
+        ], [
+            "input" => "Zg",
             "valid" => false
         ] ];
         
         foreach ($testValues as $testValue)
         {
             extract($testValue);
-            
-            $encoder->setVariant(Base64::VARIANT_URL);
             
             $this->assertSame($valid,
                 $encoder->isValid($input));
@@ -433,8 +421,6 @@ class TestBase64Url extends TestCase
         foreach ($testValues as $testValue)
         {
             extract($testValue);
-            
-            $encoder->setVariant(Base64::VARIANT_URL);
             
             $this->assertSame($output,
                 $encoder->__normalize($input));
