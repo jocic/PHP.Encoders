@@ -77,7 +77,9 @@ composer require jocic/encoders
 Following unit tests are available:
 
 *   [Essentials](tests/0-essentials) - Tests for library's essentials ex. Autoloader, etc.
-*   [Base Encoders](tests/1-base) - Tests for Base encoders - Base16, Base32 & Base64.
+*   [Base16](tests/1-base16) - Base16 data encoding tests.
+*   [Base32](tests/2-base32) - Base32 data encoding tests.
+*   [Base64](tests/4-base64) - Base64 data encoding tests.
 
 Reference the examples below if you ever need to run them.
 
