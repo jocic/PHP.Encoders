@@ -14,6 +14,9 @@
             <file>tests/2-base32/hex.php</file>
             <file>tests/2-base32/z.php</file>
         </testsuite>
+        <testsuite name="base-58">
+            <file>tests/3-base58/generic.php</file>
+        </testsuite>
         <testsuite name="base-64">
             <file>tests/4-base64/generic.php</file>
             <file>tests/4-base64/url.php</file>

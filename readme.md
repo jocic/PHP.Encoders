@@ -31,6 +31,12 @@ Encoding schemes that are currently available.
 | RFC4648 (Hex)     | 1        | VARIANT_HEX     |
 | z-base-32         | 2        | VARIANT_Z       |
 
+### Base58
+
+| **Variant**    | **Code** | **Constant**    |
+| :------------- | :------- | :-------------- |
+| msporny-base58 | 0        | VARIANT_DEFAULT |
+
 ### Base64
 
 | **Variant**       | **Code** | **Constant**    |
@@ -79,13 +85,17 @@ Following unit tests are available:
 *   [Essentials](tests/0-essentials) - Tests for library's essentials ex. Autoloader, etc.
 *   [Base16](tests/1-base16) - Base16 data encoding tests.
 *   [Base32](tests/2-base32) - Base32 data encoding tests.
+*   [Base58](tests/3-base58) - Base58 data encoding tests.
 *   [Base64](tests/4-base64) - Base64 data encoding tests.
 
 Reference the examples below if you ever need to run them.
 
 ```bash
 bash ./scripts/phpunit.sh --testsuite essentials
-bash ./scripts/phpunit.sh --testsuite base
+bash ./scripts/phpunit.sh --testsuite base-16
+bash ./scripts/phpunit.sh --testsuite base-32
+bash ./scripts/phpunit.sh --testsuite base-58
+bash ./scripts/phpunit.sh --testsuite base-64
 ```
 
 #### Installing Dependencies
