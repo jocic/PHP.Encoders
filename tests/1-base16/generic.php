@@ -29,19 +29,21 @@
 |* OTHER DEALINGS IN THE SOFTWARE.                                 *|
 \*******************************************************************/
 
+namespace Tests\Base16;
+
 use PHPUnit\Framework\TestCase;
 
 use Jocic\Encoders\Base\Base16;
 
 /**
- * <i>Default16</i> class is used for testing method implementation
+ * <i>Generic</i> class is used for testing method implementation
  * of the class <i>Base16</i>.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved
  * @version   1.0.0
  */
-class Default16 extends TestCase
+class Generic extends TestCase
 {
     /*****************\
     |* DEFAULT STATE *|

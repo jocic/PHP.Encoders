@@ -29,19 +29,21 @@
 |* OTHER DEALINGS IN THE SOFTWARE.                                 *|
 \*******************************************************************/
 
+namespace Tests\Base32;
+
 use PHPUnit\Framework\TestCase;
 
-use Jocic\Encoders\Base\Base64;
+use Jocic\Encoders\Base\Base32;
 
 /**
- * <i>Default64</i> class is used for testing method implementation
- * of the class <i>Base64</i>.
+ * <i>Generic</i> class is used for testing method implementation
+ * of the class <i>Base32</i>.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved
  * @version   1.0.0
  */
-class Default64 extends TestCase
+class Generic extends TestCase
 {
     /*****************\
     |* DEFAULT STATE *|
@@ -61,17 +63,13 @@ class Default64 extends TestCase
         $table = [
             "A", "B", "C", "D", "E", "F", "G", "H", "I",
             "J", "K", "L", "M", "N", "O", "P", "Q", "R",
-            "S", "T", "U", "V", "W", "X", "Y", "Z", "a",
-            "b", "c", "d", "e", "f", "g", "h", "i", "j",
-            "k", "l", "m", "n", "o", "p", "q", "r", "s",
-            "t", "u", "v", "w", "x", "y", "z", "0", "1",
-            "2", "3", "4", "5", "6", "7", "8", "9", "+",
-            "/"
+            "S", "T", "U", "V", "W", "X", "Y", "Z", "2",
+            "3", "4", "5", "6", "7"
         ];
         
         /////////////////////////////////
         
-        $encoder = new Base64();
+        $encoder = new Base32();
         
         $this->assertSame($table,
             $encoder->getTable());
@@ -82,7 +80,7 @@ class Default64 extends TestCase
     \****************/
     
     /**
-     * Tests encoding of the <i>Base64</i> implementation.
+     * Tests encoding of the <i>Base32</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -92,44 +90,44 @@ class Default64 extends TestCase
      */
     public function testEncoding() : void
     {
-        $encoder = new Base64();
+        $encoder = new Base32();
        
         $testValues = [ [
             "input"  => "",
             "output" => ""
         ], [
             "input"  => "f",
-            "output" => "Zg=="
+            "output" => "MY======"
         ], [
             "input"  => "fo",
-            "output" => "Zm8="
+            "output" => "MZXQ===="
         ], [
             "input"  => "foo",
-            "output" => "Zm9v"
+            "output" => "MZXW6==="
         ], [
             "input"  => "foob",
-            "output" => "Zm9vYg=="
+            "output" => "MZXW6YQ="
         ], [
             "input"  => "fooba",
-            "output" => "Zm9vYmE="
+            "output" => "MZXW6YTB"
         ], [
             "input"  => "foobar",
-            "output" => "Zm9vYmFy"
+            "output" => "MZXW6YTBOI======"
         ], [
             "input"  => "foobar1",
-            "output" => "Zm9vYmFyMQ=="
+            "output" => "MZXW6YTBOIYQ===="
         ], [
             "input"  => "foobar12",
-            "output" => "Zm9vYmFyMTI="
+            "output" => "MZXW6YTBOIYTE==="
         ], [
             "input"  => "foobar123",
-            "output" => "Zm9vYmFyMTIz"
+            "output" => "MZXW6YTBOIYTEMY="
         ], [
             "input"  => "Hello World!",
-            "output" => "SGVsbG8gV29ybGQh"
+            "output" => "JBSWY3DPEBLW64TMMQQQ===="
         ], [
             "input"  => "The quick brown fox jumps over the lazy dog.",
-            "output" => "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4="
+            "output" => "KRUGKIDROVUWG2ZAMJZG653OEBTG66BANJ2W24DTEBXXMZLSEB2GQZJANRQXU6JAMRXWOLQ="
         ] ];
         
         foreach ($testValues as $testValue)
@@ -142,7 +140,7 @@ class Default64 extends TestCase
     }
     
     /**
-     * Tests decoding of the <i>Base64</i> implementation.
+     * Tests decoding of the <i>Base32</i> implementation.
      * 
      * <strong>Test Case:</strong> Text-Based Encodings
      * 
@@ -154,66 +152,70 @@ class Default64 extends TestCase
      */
     public function testDecoding_TEXT() : void
     {
-        $encoder = new Base64();
+        $encoder = new Base32();
        
         $testValues = [ [
             "input"  => "",
             "output" => "",
             "valid"  => true
         ], [
-            "input"  => "Zg==",
+            "input"  => "MY======",
             "output" => "f",
             "valid"  => true
         ], [
-            "input"  => "Zm8=",
+            "input"  => "MZXQ====",
             "output" => "fo",
             "valid"  => true
         ], [
-            "input"  => "Zm9v",
+            "input"  => "MZXW6===",
             "output" => "foo",
             "valid"  => true
         ], [
-            "input"  => "Zm9vYg==",
+            "input"  => "MZXW6YQ=",
             "output" => "foob",
             "valid"  => true
         ], [
-            "input"  => "Zm9vYmE=",
+            "input"  => "MZXW6YTB",
             "output" => "fooba",
             "valid"  => true
         ], [
-            "input"  => "Zm9vYmFy",
+            "input"  => "MZXW6YTBOI======",
             "output" => "foobar",
             "valid"  => true
         ], [
-            "input"  => "Zm9vYmFyMQ==",
+            "input"  => "MZXW6YTBOIYQ====",
             "output" => "foobar1",
             "valid"  => true
         ], [
-            "input"  => "Zm9vYmFyMTI=",
+            "input"  => "MZXW6YTBOIYTE===",
             "output" => "foobar12",
             "valid"  => true
         ], [
-            "input"  => "Zm9vYmFyMTIz",
+            "input"  => "MZXW6YTBOIYTEMY=",
             "output" => "foobar123",
             "valid"  => true
         ], [
-            "input"  => "SGVsbG8gV29ybGQh",
+            "input"  => "JBSWY3DPEBLW64TMMQQQ====",
             "output" => "Hello World!",
             "valid"  => true
         ], [
-            "input"  => "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4=",
+            "input"  => "KRUGKIDROVUWG2ZAMJZG653OEBTG66BANJ2W24DTEBXXMZLSEB2GQZJANRQXU6JAMRXWOLQ=",
             "output" => "The quick brown fox jumps over the lazy dog.",
             "valid"  => true
         ], [
-            "input"  => "Zg=",
+            "input"  => "MY=====",
             "output" => NULL,
             "valid"  => false
         ], [
-            "input"  => "Zg#=",
+            "input"  => "MZXW6YQ",
             "output" => NULL,
             "valid"  => false
         ], [
-            "input"  => "Zg",
+            "input"  => "JBSWY3DPEBLW64TMMQQQ===",
+            "output" => NULL,
+            "valid"  => false
+        ], [
+            "input"  => "JBSWY3DPEBL84TMMQQQ====",
             "output" => NULL,
             "valid"  => false
         ] ];
@@ -245,7 +247,7 @@ class Default64 extends TestCase
     }
     
     /**
-     * Tests decoding of the <i>Base64</i> implementation.
+     * Tests decoding of the <i>Base32</i> implementation.
      * 
      * <strong>Test Case:</strong> Binary Encodings
      * 
@@ -257,44 +259,44 @@ class Default64 extends TestCase
      */
     public function testDecoding_BINARY() : void
     {
-        $encoder = new Base64();
+        $encoder = new Base32();
        
         $testValues = [ [
             "input"  => "",
             "output" => ""
         ], [
-            "input"  => "/w==",
+            "input"  => "74======",
             "output" => "\xFF"
         ], [
-            "input"  => "qg==",
+            "input"  => "77======",
+            "output" => "\xFF"
+        ], [
+            "input"  => "VI======",
             "output" => "\xAA"
         ], [
-            "input"  => "qrs=",
+            "input"  => "VK5Q====",
             "output" => "\xAA\xBB"
         ], [
-            "input"  => "qrvM",
+            "input"  => "VK54Y===",
             "output" => "\xAA\xBB\xCC"
         ], [
-            "input"  => "qrvM3Q==",
+            "input"  => "VK54ZXI=",
             "output" => "\xAA\xBB\xCC\xDD"
         ], [
-            "input"  => "qrvM3e4=",
+            "input"  => "VK54ZXPO",
             "output" => "\xAA\xBB\xCC\xDD\xEE"
         ], [
-            "input"  => "qrvM3e7/",
-            "output" => "\xAA\xBB\xCC\xDD\xEE\xFF"
-        ], [
-            "input"  => "qgA=",
+            "input"  => "VIAA====",
             "output" => "\xAA\x00"
         ], [
-            "input"  => "qgC7AA==",
+            "input"  => "VIALWAA=",
             "output" => "\xAA\x00\xBB\x00"
         ], [
-            "input"  => "qgC7AMwA",
-            "output" => "\xAA\x00\xBB\x00\xCC\x00"
+            "input"  => "VIALWAGM",
+            "output" => "\xAA\x00\xBB\x00\xCC"
         ], [
-            "input"  => "qgAAAAAA",
-            "output" => "\xAA\x00\x00\x00\x00\x00"
+            "input"  => "VIAAAAAA",
+            "output" => "\xAA\x00\x00\x00\x00"
         ] ];
         
         foreach ($testValues as $testValue)
@@ -311,7 +313,7 @@ class Default64 extends TestCase
     \*****************/
     
     /**
-     * Tests encoding validation for the <i>Base64</i> implementation.
+     * Tests encoding validation for the <i>Base32</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -321,52 +323,55 @@ class Default64 extends TestCase
      */
     public function testValidation() : void
     {
-        $encoder = new Base64();
+        $encoder = new Base32();
        
         $testValues = [ [
             "input" => "",
             "valid" => true
         ], [
-            "input" => "Zg==",
+            "input" => "MY======",
             "valid" => true
         ], [
-            "input" => "Zm8=",
+            "input" => "MZXQ====",
             "valid" => true
         ], [
-            "input" => "Zm9v",
+            "input" => "MZXW6===",
             "valid" => true
         ], [
-            "input" => "Zm9vYg==",
+            "input" => "MZXW6YQ=",
             "valid" => true
         ], [
-            "input" => "Zm9vYmE=",
+            "input" => "MZXW6YTB",
             "valid" => true
         ], [
-            "input" => "Zm9vYmFy",
+            "input" => "MZXW6YTBOI======",
             "valid" => true
         ], [
-            "input" => "Zm9vYmFyMQ==",
+            "input" => "MZXW6YTBOIYQ====",
             "valid" => true
         ], [
-            "input" => "Zm9vYmFyMTI=",
+            "input" => "MZXW6YTBOIYTE===",
             "valid" => true
         ], [
-            "input" => "Zm9vYmFyMTIz",
+            "input" => "MZXW6YTBOIYTEMY=",
             "valid" => true
         ], [
-            "input" => "SGVsbG8gV29ybGQh",
+            "input" => "JBSWY3DPEBLW64TMMQQQ====",
             "valid" => true
         ], [
-            "input" => "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4=",
+            "input" => "KRUGKIDROVUWG2ZAMJZG653OEBTG66BANJ2W24DTEBXXMZLSEB2GQZJANRQXU6JAMRXWOLQ=",
             "valid" => true
         ], [
-            "input" => "Zg=",
+            "input" => "MY=====",
             "valid" => false
         ], [
-            "input" => "Zg#=",
+            "input" => "MZXW6YQ",
             "valid" => false
         ], [
-            "input" => "Zg",
+            "input" => "JBSWY3DPEBLW64TMMQQQ===",
+            "valid" => false
+        ], [
+            "input" => "JBSWY3DPEBL84TMMQQQ====",
             "valid" => false
         ] ];
         
@@ -384,7 +389,7 @@ class Default64 extends TestCase
     \*****************/
     
     /**
-     * Tests normalization function of the <i>Base64</i> implementation.
+     * Tests normalization function of the <i>Base32</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -394,7 +399,7 @@ class Default64 extends TestCase
      */
     public function testNormalization() : void
     {
-        $encoder = new class extends Base64
+        $encoder = new class extends Base32
         {
             public function __normalize($input)
             {
@@ -405,17 +410,32 @@ class Default64 extends TestCase
         /////////////////////////////////
        
         $testValues = [ [
-            "input"  => "Zg==",
-            "output" => "Zg=="
+            "input"  => "MY======",
+            "output" => "MY======"
         ], [
-            "input"  => " Zg==",
-            "output" => "Zg=="
+            "input"  => " MY======",
+            "output" => "MY======"
         ], [
-            "input"  => "Zg== ",
-            "output" => "Zg=="
+            "input"  => "MY====== ",
+            "output" => "MY======"
         ], [
-            "input"  => " Zg== ",
-            "output" => "Zg=="
+            "input"  => " MY====== ",
+            "output" => "MY======"
+        ], [
+            "input"  => "my======",
+            "output" => "MY======"
+        ], [
+            "input"  => "My======",
+            "output" => "MY======"
+        ], [
+            "input"  => "mY======",
+            "output" => "MY======"
+        ], [
+            "input"  => "MZXW6YTBOIYQ====",
+            "output" => "MZXW6YTBOIYQ===="
+        ], [
+            "input"  => "mzXW6yTBoiYQ====",
+            "output" => "MZXW6YTBOIYQ===="
         ] ];
         
         foreach ($testValues as $testValue)

@@ -29,19 +29,21 @@
 |* OTHER DEALINGS IN THE SOFTWARE.                                 *|
 \*******************************************************************/
 
+namespace Tests\Base64;
+
 use PHPUnit\Framework\TestCase;
 
-use Jocic\Encoders\Base\Base32;
+use Jocic\Encoders\Base\Base64;
 
 /**
- * <i>Z32</i> class is used for testing method implementation
- * of the <i>Z-Base32</i> variant.
+ * <i>Generic</i> class is used for testing method implementation
+ * of the class <i>Base64</i>.
  * 
  * @author    Djordje Jocic <office@djordjejocic.com>
  * @copyright 2026 All Rights Reserved
  * @version   1.0.0
  */
-class Z32 extends TestCase
+class Generic extends TestCase
 {
     /*****************\
     |* DEFAULT STATE *|
@@ -59,17 +61,19 @@ class Z32 extends TestCase
     public function testDefaults() : void
     {
         $table = [
-            "y", "b", "n", "d", "r", "f", "g", "8", "e",
-            "j", "k", "m", "c", "p", "q", "x", "o", "t",
-            "1", "u", "w", "i", "s", "z", "a", "3", "4",
-            "5", "h", "7", "6", "9"
+            "A", "B", "C", "D", "E", "F", "G", "H", "I",
+            "J", "K", "L", "M", "N", "O", "P", "Q", "R",
+            "S", "T", "U", "V", "W", "X", "Y", "Z", "a",
+            "b", "c", "d", "e", "f", "g", "h", "i", "j",
+            "k", "l", "m", "n", "o", "p", "q", "r", "s",
+            "t", "u", "v", "w", "x", "y", "z", "0", "1",
+            "2", "3", "4", "5", "6", "7", "8", "9", "+",
+            "/"
         ];
         
         /////////////////////////////////
         
-        $encoder = new Base32();
-        
-        $encoder->setVariant(Base32::VARIANT_Z);
+        $encoder = new Base64();
         
         $this->assertSame($table,
             $encoder->getTable());
@@ -80,7 +84,7 @@ class Z32 extends TestCase
     \****************/
     
     /**
-     * Tests encoding of the <i>Z-Base32</i> implementation.
+     * Tests encoding of the <i>Base64</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -90,51 +94,49 @@ class Z32 extends TestCase
      */
     public function testEncoding() : void
     {
-        $encoder = new Base32();
+        $encoder = new Base64();
        
         $testValues = [ [
             "input"  => "",
             "output" => ""
         ], [
             "input"  => "f",
-            "output" => "ca"
+            "output" => "Zg=="
         ], [
             "input"  => "fo",
-            "output" => "c3zo"
+            "output" => "Zm8="
         ], [
             "input"  => "foo",
-            "output" => "c3zs6"
+            "output" => "Zm9v"
         ], [
             "input"  => "foob",
-            "output" => "c3zs6ao"
+            "output" => "Zm9vYg=="
         ], [
             "input"  => "fooba",
-            "output" => "c3zs6aub"
+            "output" => "Zm9vYmE="
         ], [
             "input"  => "foobar",
-            "output" => "c3zs6aubqe"
+            "output" => "Zm9vYmFy"
         ], [
             "input"  => "foobar1",
-            "output" => "c3zs6aubqeao"
+            "output" => "Zm9vYmFyMQ=="
         ], [
             "input"  => "foobar12",
-            "output" => "c3zs6aubqeaur"
+            "output" => "Zm9vYmFyMTI="
         ], [
             "input"  => "foobar123",
-            "output" => "c3zs6aubqeaurca"
+            "output" => "Zm9vYmFyMTIz"
         ], [
             "input"  => "Hello World!",
-            "output" => "jb1sa5dxrbms6huccooo"
+            "output" => "SGVsbG8gV29ybGQh"
         ], [
             "input"  => "The quick brown fox jumps over the lazy dog.",
-            "output" => "ktwgkedtqiwsg43ycj3g675qrbug66bypj4s4hdurbzzc3m1rb4go3jyptozw6jyctzsqmo"
+            "output" => "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4="
         ] ];
         
         foreach ($testValues as $testValue)
         {
             extract($testValue);
-            
-            $encoder->setVariant(Base32::VARIANT_Z);
             
             $this->assertSame($output,
                 $encoder->encode($input));
@@ -142,7 +144,7 @@ class Z32 extends TestCase
     }
     
     /**
-     * Tests decoding of the <i>Z-Base32</i> implementation.
+     * Tests decoding of the <i>Base64</i> implementation.
      * 
      * <strong>Test Case:</strong> Text-Based Encodings
      * 
@@ -154,70 +156,66 @@ class Z32 extends TestCase
      */
     public function testDecoding_TEXT() : void
     {
-        $encoder = new Base32();
+        $encoder = new Base64();
        
         $testValues = [ [
             "input"  => "",
             "output" => "",
             "valid"  => true
         ], [
-            "input"  => "ca",
+            "input"  => "Zg==",
             "output" => "f",
             "valid"  => true
         ], [
-            "input"  => "c3zo",
+            "input"  => "Zm8=",
             "output" => "fo",
             "valid"  => true
         ], [
-            "input"  => "c3zs6",
+            "input"  => "Zm9v",
             "output" => "foo",
             "valid"  => true
         ], [
-            "input"  => "c3zs6ao",
+            "input"  => "Zm9vYg==",
             "output" => "foob",
             "valid"  => true
         ], [
-            "input"  => "c3zs6aub",
+            "input"  => "Zm9vYmE=",
             "output" => "fooba",
             "valid"  => true
         ], [
-            "input"  => "c3zs6aubqe",
+            "input"  => "Zm9vYmFy",
             "output" => "foobar",
             "valid"  => true
         ], [
-            "input"  => "c3zs6aubqeao",
+            "input"  => "Zm9vYmFyMQ==",
             "output" => "foobar1",
             "valid"  => true
         ], [
-            "input"  => "c3zs6aubqeaur",
+            "input"  => "Zm9vYmFyMTI=",
             "output" => "foobar12",
             "valid"  => true
         ], [
-            "input"  => "c3zs6aubqeaurca",
+            "input"  => "Zm9vYmFyMTIz",
             "output" => "foobar123",
             "valid"  => true
         ], [
-            "input"  => "jb1sa5dxrbms6huccooo",
+            "input"  => "SGVsbG8gV29ybGQh",
             "output" => "Hello World!",
             "valid"  => true
         ], [
-            "input"  => "ktwgkedtqiwsg43ycj3g675qrbug66bypj4s4hdurbzzc3m1rb4go3jyptozw6jyctzsqmo",
+            "input"  => "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4=",
             "output" => "The quick brown fox jumps over the lazy dog.",
             "valid"  => true
         ], [
-            "input"  => "cl",
+            "input"  => "Zg=",
             "output" => NULL,
             "valid"  => false
         ], [
-            "input"  => "c3Zs6a0",
+            "input"  => "Zg#=",
             "output" => NULL,
             "valid"  => false
         ], [
-            "input"  => "jb2sa5dxrbms6huccooo",
-            "output" => NULL,
-            "valid"  => false
-        ], [
-            "input"  => "jb1sa5dxrbms6huccooo===",
+            "input"  => "Zg",
             "output" => NULL,
             "valid"  => false
         ] ];
@@ -228,8 +226,6 @@ class Z32 extends TestCase
             
             if ($valid)
             {
-                $encoder->setVariant(Base32::VARIANT_Z);
-                
                 $this->assertSame($output,
                     $encoder->decode($input));
             }
@@ -237,8 +233,6 @@ class Z32 extends TestCase
             {
                 try
                 {
-                    $encoder->setVariant(Base32::VARIANT_Z);
-                    
                     $encoder->decode($input);
                     
                     $this->fail("Exception should've been thrown!");
@@ -246,14 +240,14 @@ class Z32 extends TestCase
                 catch (\Exception $e)
                 {
                     $this->assertSame($e->getMessage(),
-                        "Invalid input", $input);
+                        "Invalid input");
                 }
             }
         }
     }
     
     /**
-     * Tests decoding of the <i>Base32-Hex</i> implementation.
+     * Tests decoding of the <i>Base64</i> implementation.
      * 
      * <strong>Test Case:</strong> Binary Encodings
      * 
@@ -265,48 +259,49 @@ class Z32 extends TestCase
      */
     public function testDecoding_BINARY() : void
     {
-        $encoder = new Base32();
+        $encoder = new Base64();
        
         $testValues = [ [
             "input"  => "",
             "output" => ""
         ], [
-            "input"  => "9h",
+            "input"  => "/w==",
             "output" => "\xFF"
         ], [
-            "input"  => "ie",
+            "input"  => "qg==",
             "output" => "\xAA"
         ], [
-            "input"  => "ik7o",
+            "input"  => "qrs=",
             "output" => "\xAA\xBB"
         ], [
-            "input"  => "ik7ha",
+            "input"  => "qrvM",
             "output" => "\xAA\xBB\xCC"
         ], [
-            "input"  => "ik7h3ze",
+            "input"  => "qrvM3Q==",
             "output" => "\xAA\xBB\xCC\xDD"
         ], [
-            "input"  => "ik7h3zxq",
+            "input"  => "qrvM3e4=",
             "output" => "\xAA\xBB\xCC\xDD\xEE"
         ], [
-            "input"  => "ieyy",
+            "input"  => "qrvM3e7/",
+            "output" => "\xAA\xBB\xCC\xDD\xEE\xFF"
+        ], [
+            "input"  => "qgA=",
             "output" => "\xAA\x00"
         ], [
-            "input"  => "ieymsyy",
+            "input"  => "qgC7AA==",
             "output" => "\xAA\x00\xBB\x00"
         ], [
-            "input"  => "ieymsygc",
-            "output" => "\xAA\x00\xBB\x00\xCC"
+            "input"  => "qgC7AMwA",
+            "output" => "\xAA\x00\xBB\x00\xCC\x00"
         ], [
-            "input"  => "ieyyyyyy",
-            "output" => "\xAA\x00\x00\x00\x00"
+            "input"  => "qgAAAAAA",
+            "output" => "\xAA\x00\x00\x00\x00\x00"
         ] ];
         
         foreach ($testValues as $testValue)
         {
             extract($testValue);
-            
-            $encoder->setVariant(Base32::VARIANT_Z);
             
             $this->assertSame($output,
                 $encoder->decode($input), $input);
@@ -318,7 +313,7 @@ class Z32 extends TestCase
     \*****************/
     
     /**
-     * Tests encoding validation for the <i>Base32-Hex</i> implementation.
+     * Tests encoding validation for the <i>Base64</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -328,63 +323,58 @@ class Z32 extends TestCase
      */
     public function testValidation() : void
     {
-        $encoder = new Base32();
+        $encoder = new Base64();
        
         $testValues = [ [
             "input" => "",
             "valid" => true
         ], [
-            "input" => "ca",
+            "input" => "Zg==",
             "valid" => true
         ], [
-            "input" => "c3zo",
+            "input" => "Zm8=",
             "valid" => true
         ], [
-            "input" => "c3zs6",
+            "input" => "Zm9v",
             "valid" => true
         ], [
-            "input" => "c3zs6ao",
+            "input" => "Zm9vYg==",
             "valid" => true
         ], [
-            "input" => "c3zs6aub",
+            "input" => "Zm9vYmE=",
             "valid" => true
         ], [
-            "input" => "c3zs6aubqe",
+            "input" => "Zm9vYmFy",
             "valid" => true
         ], [
-            "input" => "c3zs6aubqeao",
+            "input" => "Zm9vYmFyMQ==",
             "valid" => true
         ], [
-            "input" => "c3zs6aubqeaur",
+            "input" => "Zm9vYmFyMTI=",
             "valid" => true
         ], [
-            "input" => "c3zs6aubqeaurca",
+            "input" => "Zm9vYmFyMTIz",
             "valid" => true
         ], [
-            "input" => "jb1sa5dxrbms6huccooo",
+            "input" => "SGVsbG8gV29ybGQh",
             "valid" => true
         ], [
-            "input" => "ktwgkedtqiwsg43ycj3g675qrbug66bypj4s4hdurbzzc3m1rb4go3jyptozw6jyctzsqmo",
+            "input" => "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4=",
             "valid" => true
         ], [
-            "input" => "cl",
+            "input" => "Zg=",
             "valid" => false
         ], [
-            "input" => "c3Zs6a0",
+            "input" => "Zg#=",
             "valid" => false
         ], [
-            "input" => "jb2sa5dxrbms6huccooo",
-            "valid" => false
-        ], [
-            "input" => "jb1sa5dxrbms6huccooo===",
+            "input" => "Zg",
             "valid" => false
         ] ];
         
         foreach ($testValues as $testValue)
         {
             extract($testValue);
-            
-            $encoder->setVariant(Base32::VARIANT_Z);
             
             $this->assertSame($valid,
                 $encoder->isValid($input));
@@ -396,7 +386,7 @@ class Z32 extends TestCase
     \*****************/
     
     /**
-     * Tests normalization function of the <i>Z-Base32</i> implementation.
+     * Tests normalization function of the <i>Base64</i> implementation.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -406,7 +396,7 @@ class Z32 extends TestCase
      */
     public function testNormalization() : void
     {
-        $encoder = new class extends Base32
+        $encoder = new class extends Base64
         {
             public function __normalize($input)
             {
@@ -417,36 +407,22 @@ class Z32 extends TestCase
         /////////////////////////////////
        
         $testValues = [ [
-            "input"  => "c3zs6ao",
-            "output" => "c3zs6ao"
+            "input"  => "Zg==",
+            "output" => "Zg=="
         ], [
-            "input"  => " c3zs6ao",
-            "output" => "c3zs6ao"
+            "input"  => " Zg==",
+            "output" => "Zg=="
         ], [
-            "input"  => "c3zs6ao ",
-            "output" => "c3zs6ao"
+            "input"  => "Zg== ",
+            "output" => "Zg=="
         ], [
-            "input"  => " c3zs6ao ",
-            "output" => "c3zs6ao"
-        ], [
-            "input"  => "C3ZS6AO",
-            "output" => "c3zs6ao"
-        ], [
-            "input"  => "c3zs6AO",
-            "output" => "c3zs6ao"
-        ], [
-            "input"  => "c3ZS6ao",
-            "output" => "c3zs6ao"
-        ], [
-            "input"  => "C3zs6ao",
-            "output" => "c3zs6ao"
+            "input"  => " Zg== ",
+            "output" => "Zg=="
         ] ];
         
         foreach ($testValues as $testValue)
         {
             extract($testValue);
-            
-            $encoder->setVariant(Base32::VARIANT_Z);
             
             $this->assertSame($output,
                 $encoder->__normalize($input));
