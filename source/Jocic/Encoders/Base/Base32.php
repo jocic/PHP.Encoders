@@ -143,7 +143,7 @@ class Base32 extends Base
     ];
     
     /**
-     * Code representing <i>Z-Base32</i> variant.
+     * Code representing <i>z-base-32</i> variant.
      * 
      * @var    int
      * @access public
@@ -152,7 +152,7 @@ class Base32 extends Base
     
     /**
      * Array containing characters of the encoding table
-     * for the generic <i>Z-Base32</i> variant.
+     * for the generic <i>z-base-32</i> variant.
      * 
      * @var    array
      * @access protected
@@ -162,6 +162,28 @@ class Base32 extends Base
         "j", "k", "m", "c", "p", "q", "x", "o", "t",
         "1", "u", "w", "i", "s", "z", "a", "3", "4",
         "5", "h", "7", "6", "9"
+    ];
+    
+    /**
+     * Code representing <i>Base32+</i> variant.
+     * 
+     * @var    int
+     * @access public
+     */
+    public const int VARIANT_PLUS = 3;
+    
+    /**
+     * Array containing characters of the encoding table
+     * for the generic <i>Base32+</i> variant.
+     * 
+     * @var    array
+     * @access protected
+     */
+    protected const array TABLE_PLUS = [
+        "0", "1", "2", "3", "4", "5", "6", "7", "8",
+        "9", "A", "B", "C", "D", "E", "F", "G", "H",
+        "J", "K", "M", "N", "P", "Q", "R", "S", "T",
+        "V", "W", "X", "Y", "Z"
     ];
     
     /******************\
@@ -177,7 +199,8 @@ class Base32 extends Base
     protected array $variants = [
         0 => "RFC4648 (Generic)",
         1 => "RFC4648 (Hex)",
-        2 => "Z-Base32"
+        2 => "Zooko's Base32 (z-base-32)",
+        3 => "Crockford's Base32 (Base32+)"
     ];
     
     /*****************\
@@ -262,7 +285,7 @@ class Base32 extends Base
     
     /**
      * Reconfigures the encoder when a variant of the encoding scheme
-     * is changed to <i>Z-Base32</i>.
+     * is changed to <i>z-base-32</i>.
      * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
@@ -273,6 +296,24 @@ class Base32 extends Base
     protected function setVariant_2() : void
     {
         $this->setTable(self::TABLE_Z);
+        $this->setPadding("");
+        $this->setIndices(8);
+        $this->setStrict(false);
+    }
+    
+    /**
+     * Reconfigures the encoder when a variant of the encoding scheme
+     * is changed to <i>Base32+</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return void
+     */
+    protected function setVariant_3() : void
+    {
+        $this->setTable(self::TABLE_PLUS);
         $this->setPadding("");
         $this->setIndices(8);
         $this->setStrict(false);

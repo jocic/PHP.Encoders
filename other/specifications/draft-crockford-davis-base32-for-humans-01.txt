@@ -54,7 +54,7 @@ Status of This Memo
 
 
 Crockford & Davis        Expires 12 October 2026                [Page 1]
-
+
 Internet-Draft              base32-for-humans                 April 2026
 
 
@@ -110,7 +110,7 @@ Table of Contents
 
 
 Crockford & Davis        Expires 12 October 2026                [Page 2]
-
+
 Internet-Draft              base32-for-humans                 April 2026
 
 
@@ -166,7 +166,7 @@ Internet-Draft              base32-for-humans                 April 2026
 
 
 Crockford & Davis        Expires 12 October 2026                [Page 3]
-
+
 Internet-Draft              base32-for-humans                 April 2026
 
 
@@ -222,7 +222,7 @@ Internet-Draft              base32-for-humans                 April 2026
 
 
 Crockford & Davis        Expires 12 October 2026                [Page 4]
-
+
 Internet-Draft              base32-for-humans                 April 2026
 
 
@@ -278,7 +278,7 @@ Internet-Draft              base32-for-humans                 April 2026
 
 
 Crockford & Davis        Expires 12 October 2026                [Page 5]
-
+
 Internet-Draft              base32-for-humans                 April 2026
 
 
@@ -334,7 +334,7 @@ Internet-Draft              base32-for-humans                 April 2026
 
 
 Crockford & Davis        Expires 12 October 2026                [Page 6]
-
+
 Internet-Draft              base32-for-humans                 April 2026
 
 
@@ -390,7 +390,7 @@ Internet-Draft              base32-for-humans                 April 2026
 
 
 Crockford & Davis        Expires 12 October 2026                [Page 7]
-
+
 Internet-Draft              base32-for-humans                 April 2026
 
 
@@ -446,7 +446,7 @@ Internet-Draft              base32-for-humans                 April 2026
 
 
 Crockford & Davis        Expires 12 October 2026                [Page 8]
-
+
 Internet-Draft              base32-for-humans                 April 2026
 
 
@@ -502,7 +502,7 @@ B.1.  Encoding
 
 
 Crockford & Davis        Expires 12 October 2026                [Page 9]
-
+
 Internet-Draft              base32-for-humans                 April 2026
 
 
@@ -558,7 +558,7 @@ Authors' Addresses
 
 
 Crockford & Davis        Expires 12 October 2026               [Page 10]
-
+
 Internet-Draft              base32-for-humans                 April 2026
 
 

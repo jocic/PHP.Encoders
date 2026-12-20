@@ -45,5 +45,8 @@ use Jocic\Encoders\Base\Base58;
  */
 class Generic extends TestCase
 {
-    
+    public function testDummy() : void
+    {
+        $this->assertTrue(true);
+    }
 }

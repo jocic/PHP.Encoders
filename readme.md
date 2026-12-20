@@ -25,11 +25,12 @@ Encoding schemes that are currently available.
 
 ### Base32
 
-| **Variant**       | **Code** | **Constant**    |
-| :---------------- | :------- | :-------------- |
-| RFC4648 (Default) | 0        | VARIANT_DEFAULT |
-| RFC4648 (Hex)     | 1        | VARIANT_HEX     |
-| z-base-32         | 2        | VARIANT_Z       |
+| **Variant**                  | **Code** | **Constant**    |
+| :--------------------------- | :------- | :-------------- |
+| RFC4648 (Default)            | 0        | VARIANT_DEFAULT |
+| RFC4648 (Hex)                | 1        | VARIANT_HEX     |
+| Zooko's Base32 (z-base-32)   | 2        | VARIANT_Z       |
+| Crockford's Base32 (Base32+) | 3        | VARIANT_PLUS    |
 
 ### Base58
 
