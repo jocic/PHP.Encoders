@@ -54,7 +54,7 @@ Copyright Notice
 
 
 Nakamoto & Sporny        Expires October 2, 2021                [Page 1]
-
+
 Internet-Draft               Base58 Encoding                  March 2021
 
 
@@ -110,7 +110,7 @@ Table of Contents
 
 
 Nakamoto & Sporny        Expires October 2, 2021                [Page 2]
-
+
 Internet-Draft               Base58 Encoding                  March 2021
 
 
@@ -166,7 +166,7 @@ Internet-Draft               Base58 Encoding                  March 2021
 
 
 Nakamoto & Sporny        Expires October 2, 2021                [Page 3]
-
+
 Internet-Draft               Base58 Encoding                  March 2021
 
 
@@ -222,7 +222,7 @@ Internet-Draft               Base58 Encoding                  March 2021
 
 
 Nakamoto & Sporny        Expires October 2, 2021                [Page 4]
-
+
 Internet-Draft               Base58 Encoding                  March 2021
 
 
@@ -278,7 +278,7 @@ Internet-Draft               Base58 Encoding                  March 2021
 
 
 Nakamoto & Sporny        Expires October 2, 2021                [Page 5]
-
+
 Internet-Draft               Base58 Encoding                  March 2021
 
 

@@ -54,7 +54,7 @@ Copyright Notice
 
 
 Nakamoto & Sporny         Expires May 30, 2020                  [Page 1]
-
+
 Internet-Draft               Base58 Encoding               November 2019
 
 
@@ -110,7 +110,7 @@ Table of Contents
 
 
 Nakamoto & Sporny         Expires May 30, 2020                  [Page 2]
-
+
 Internet-Draft               Base58 Encoding               November 2019
 
 
@@ -166,7 +166,7 @@ Internet-Draft               Base58 Encoding               November 2019
 
 
 Nakamoto & Sporny         Expires May 30, 2020                  [Page 3]
-
+
 Internet-Draft               Base58 Encoding               November 2019
 
 
@@ -222,7 +222,7 @@ Internet-Draft               Base58 Encoding               November 2019
 
 
 Nakamoto & Sporny         Expires May 30, 2020                  [Page 4]
-
+
 Internet-Draft               Base58 Encoding               November 2019
 
 
@@ -278,7 +278,7 @@ Authors' Addresses
 
 
 Nakamoto & Sporny         Expires May 30, 2020                  [Page 5]
-
+
 Internet-Draft               Base58 Encoding               November 2019
 
 
