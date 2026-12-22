@@ -199,6 +199,30 @@ class Base58 extends Base
      */
     public function decode(string $input) : string
     {
-        return $output;
+        // Step 1 - Convert Input to Decimal
+        
+        $n = strlen($input);
+        
+        $output = "";
+        $carry  = 0;
+        
+        for ($i = 0; $i < $n; $i++)
+        {
+            $char = $input[$i];
+            $byte = $this->lookup[$char];
+            
+            $carry += $byte * pow(58, $n - $i - 1);
+        }
+        
+        // Step 2 - Generate Decoded Value
+        
+        while ($carry)
+        {
+            $output .= chr($carry & 0xFF);
+            
+            $carry >>= 8;
+        }
+        
+        return strrev($output);
     }
 }
