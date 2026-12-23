@@ -68,6 +68,20 @@ I use a 3-digit [Semantic Versioning](https://semver.org/spec/v2.0.0.html) ident
 
 Complete documentation can be found by following the link above.
 
+## Requirements
+
+You need to have PHP >=8.5 available on your system to use **Encoders** in your application.
+
+Additionally, you should have the following PHP extensions installed as well:
+*   [Multibyte String](https://www.php.net/manual/en/book.mbstring.php)
+*   [DOM](https://www.php.net/manual/en/dom.setup.php)
+
+```bash
+apt-get install php-mbstring php-xml -y
+```
+
+**Note:** Extensions are needed for unit testing.
+
 ## Installation
 
 There's two ways you can add **Encoders** library to your project:
