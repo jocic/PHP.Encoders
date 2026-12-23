@@ -10,12 +10,12 @@ Following specifications are referenced:
 
 *   [RFC 4648](other/specifications/rfc4648.txt) - Base16, Base32 & Base64 Data Encodings
 *   [Z-Base32](other/specifications/z-base-32.txt) - Z-Base32 (z-base-32) Data Encoding
-*   [Crockford's Base32](other/specifications/draft-crockford-davis-base32-for-humans-01.txt) - Crockford's Base32 Data Encoding
+*   [Crockford's Base32](other/specifications/draft-crockford-davis-base32-for-humans-01.txt) - Crockford's Base32 (Base32plus) Data Encoding
 *   [IETF Base58 Draft v3](other/specifications/draft-msporny-base58-03.txt) - Base58 Data Encoding
 
 ## Implementations
 
-Encoding schemes that are currently available.
+Encoding schemes implemented within the library.
 
 ### Base16
 
@@ -70,17 +70,17 @@ Complete documentation can be found by following the link above.
 
 ## Requirements
 
-You need to have PHP >=8.5 available on your system to use **Encoders** in your application.
+You need to have `PHP >=8.5` available on your system to use `Encoders`.
 
-Additionally, you should have the following PHP extensions installed as well:
+There are no production-level dependencies.
+
+For unit testing you should have the following PHP extensions installed:
 *   [Multibyte String](https://www.php.net/manual/en/book.mbstring.php)
 *   [DOM](https://www.php.net/manual/en/dom.setup.php)
 
 ```bash
 apt-get install php-mbstring php-xml -y
 ```
-
-**Note:** Extensions are needed for unit testing.
 
 ## Installation
 

@@ -50,7 +50,7 @@ interface BaseInterface
     public function getIndices() : int;
     
     /***************\
-    |* GET METHODS *|
+    |* SET METHODS *|
     \***************/
     
     public function setTable(array $table) : self;
