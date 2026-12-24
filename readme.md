@@ -82,6 +82,14 @@ For unit testing you should have the following PHP extensions installed:
 apt-get install php-mbstring php-xml -y
 ```
 
+For minor to moderate performance gains in `Base58` encoding you may install `GMP` or `BCMath` extensions.
+*   [GMP](https://www.php.net/manual/en/book.gmp.php)
+*   [BCMath](https://www.php.net/manual/en/book.bc.php)
+
+```bash
+apt-get install php-gmp php-bcmath -y
+```
+
 ## Installation
 
 There's two ways you can add **Encoders** library to your project:
