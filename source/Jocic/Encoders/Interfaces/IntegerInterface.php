@@ -62,6 +62,7 @@ interface IntegerInterface
     public function subtractValue(string $value) : self;
     public function multiplyValue(string $value) : self;
     public function divideValue(string $value) : self;
+    public function powValue(string $value) : self;
     
     /*****************\
     |* CHECK METHODS *|

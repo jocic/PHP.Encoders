@@ -387,6 +387,53 @@ class Integer implements IntegerInterface
         return $this;
     }
     
+    public function powValue(string $value) : self
+    {
+        if ($this->engine == self::ENGINE_GMP)
+        {
+            if (class_exists(GmpValue::class))
+            {
+                if (is_numeric($value))
+                {
+                    $this->gmp_value = gmp_pow($this->gmp_value, $value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->gmp_value = gmp_pow(
+                        $this->gmp_value, $value->gmp_value);
+                }
+            }
+            else
+            {
+                throw new \InvalidArgumentException("GMP missing");
+            }
+        }
+        else if ($value->engine == self::ENGINE_BCMATH)
+        {
+            if (class_exists(BcValue::class))
+            {
+                if (is_numeric($value))
+                {
+                    $this->bc_value = $this->bc_value->pow($value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->bc_value = $this->bc_value->pow($value->bc_value);
+                }
+            }
+            else
+            {
+                throw new \InvalidArgumentException("BCMath missing");
+            }
+        }
+        else
+        {
+            throw new \RuntimeException("Unsupported engine");
+        }
+        
+        return $this;
+    }
+    
     /*****************\
     |* CHECK METHODS *|
     \*****************/
