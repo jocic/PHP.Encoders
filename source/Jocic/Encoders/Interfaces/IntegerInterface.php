@@ -62,6 +62,7 @@ interface IntegerInterface
     public function subtractValue(string $value) : self;
     public function multiplyValue(string $value) : self;
     public function divideValue(string $value) : self;
+    public function modValue(string $value) : self;
     public function powValue(string $value) : self;
     
     /*****************\
@@ -74,6 +75,5 @@ interface IntegerInterface
     |* OTHER METHODS *|
     \*****************/
     
-    public function findRemainder(string $value) : self;
     public function resetValue() : self;
 }
