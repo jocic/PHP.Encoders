@@ -32,6 +32,7 @@
 namespace Jocic\Encoders\Base;
 
 use Jocic\Encoders\Base;
+use Jocic\Encoders\Integer;
 
 /**
  * <i>Base58</i> class is used for encoding data using <i>Base58</i>
@@ -135,7 +136,7 @@ class Base58 extends Base
         $n = strlen($input);
         
         $zero_counter = 0;
-        $carry        = 0;
+        $accumulator  = new Integer();
         
         $encoding_flag = false;
         
@@ -143,43 +144,42 @@ class Base58 extends Base
         {
             $byte = ord($input[$i]);
             
-            if ($byte == 0 && $encoding_flag)
+            if ($byte == 0 && !$encoding_flag)
             {
                 $zero_counter++;
             }
-            
-            if ($byte != 0)
-            {
-                $encoding_flag = false;
+            else {
+                $encoding_flag = true;
             }
             
-            $carry *= 256;
-            $carry += $byte;
+            $accumulator->multiplyValue(256)->addValue($byte);
         }
         
         // Step 2 - Find Remainders
         
         $remainders = [];
         
-        while ($carry > 0)
+        while (!$accumulator->isZero())
         {
-            $quotient  = intdiv($carry, 58);
-            $remainder = $carry % 58;
+            $remainder = new Integer($accumulator)
+                ->findRemainder(58);
             
-            $carry = $quotient;
+            $accumulator->divideValue(58);
             
             $remainders[] = $remainder;
         }
         
         // Step 3 - Build Encoding
         
-        $output = str_pad("1", $zero_counter);
+        $output = str_repeat("1", $zero_counter);
         
         for ($i = count($remainders) - 1; $i >= 0; $i--)
         {
             $remainder = $remainders[$i];
             
-            $output .= $this->table[$remainder];
+            $idx = ($remainder->getValue());
+            
+            $output .= $this->table[$idx];
         }
         
         return $output;
@@ -199,6 +199,12 @@ class Base58 extends Base
      */
     public function decode(string $input) : string
     {
+        $raw_bytes = [];
+        $carry     = 0;
+        
+        
+    
+    
         // Step 1 - Convert Input to Decimal
         
         $n = strlen($input);

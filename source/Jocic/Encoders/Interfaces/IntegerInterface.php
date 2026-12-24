@@ -64,6 +64,12 @@ interface IntegerInterface
     public function divideValue(string $value) : self;
     
     /*****************\
+    |* CHECK METHODS *|
+    \*****************/
+    
+    public function isZero() : bool;
+    
+    /*****************\
     |* OTHER METHODS *|
     \*****************/
     

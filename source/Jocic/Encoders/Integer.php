@@ -62,13 +62,8 @@ class Integer implements IntegerInterface
     |* MAGIC FUNCTIONS *|
     \*******************/
     
-    public function __construct(int|string|null $value = null)
+    public function __construct(int|string|Integer|null $value = null)
     {
-        if ($value === null)
-        {
-            return;
-        }
-        
         if (class_exists(GmpValue::class))
         {
             $this->engine = self::ENGINE_GMP;
@@ -78,7 +73,10 @@ class Integer implements IntegerInterface
             $this->engine = self::ENGINE_BCMATH;
         }
         
-        $this->setValue($value);
+        if ($value !== null)
+        {
+            $this->setValue($value);
+        }
     }
     
     /***************\
@@ -89,7 +87,7 @@ class Integer implements IntegerInterface
     {
         if ($this->engine == self::ENGINE_GMP)
         {
-            return gmp_strval($this->gmp_value, -16);
+            return gmp_strval($this->gmp_value, 10);
         }
         else if ($this->engine == self::ENGINE_BCMATH)
         {
@@ -125,7 +123,14 @@ class Integer implements IntegerInterface
         {
             if (class_exists(GmpValue::class))
             {
-                $this->gmp_value = new GmpValue($value);
+                if (is_numeric($value))
+                {
+                    $this->gmp_value = new GmpValue($value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->gmp_value = new GmpValue($value->gmp_value);
+                }
             }
             else
             {
@@ -136,7 +141,14 @@ class Integer implements IntegerInterface
         {
             if (class_exists(BcValue::class))
             {
-                $this->bc_value = new BcValue($value);
+                if (is_numeric($value))
+                {
+                    $this->bc_value = new BcValue($value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->bc_value = new BcValue($value->bc_value);
+                }
             }
             else
             {
@@ -373,6 +385,40 @@ class Integer implements IntegerInterface
         }
         
         return $this;
+    }
+    
+    /*****************\
+    |* CHECK METHODS *|
+    \*****************/
+    
+    public function isZero() : bool
+    {
+        if ($this->engine == self::ENGINE_GMP)
+        {
+            if (class_exists(GmpValue::class))
+            {
+                return gmp_cmp($this->gmp_value, 0) === 0;
+            }
+            else
+            {
+                throw new \InvalidArgumentException("GMP missing");
+            }
+        }
+        else if ($value->engine == self::ENGINE_BCMATH)
+        {
+            if (class_exists(BcValue::class))
+            {
+                return $this->bc_value->compare(0) == 0;
+            }
+            else
+            {
+                throw new \InvalidArgumentException("BCMath missing");
+            }
+        }
+        
+        throw new \RuntimeException("Unsupported engine");
+        
+        return false;
     }
     
     /*****************\
