@@ -162,7 +162,7 @@ class Base58 extends Base
         while (!$accumulator->isZero())
         {
             $remainder = new Integer($accumulator)
-                ->findRemainder(58);
+                ->modValue(58);
             
             $accumulator->divideValue(58);
             
@@ -199,34 +199,33 @@ class Base58 extends Base
      */
     public function decode(string $input) : string
     {
-        $raw_bytes = [];
-        $carry     = 0;
-        
-        
-    
-    
         // Step 1 - Convert Input to Decimal
         
         $n = strlen($input);
         
-        $output = "";
-        $carry  = 0;
+        $output      = "";
+        $accumulator = new Integer();
         
         for ($i = 0; $i < $n; $i++)
         {
             $char = $input[$i];
             $byte = $this->lookup[$char];
             
-            $carry += $byte * pow(58, $n - $i - 1);
+            $increment = (new Integer(58))
+                ->powValue($n - $i - 1)->multiplyValue($byte);
+            
+            $accumulator->addValue($increment);
         }
         
         // Step 2 - Generate Decoded Value
         
-        while ($carry)
+        while (!$accumulator->isZero())
         {
-            $output .= chr($carry & 0xFF);
+            $byte = (new Integer($accumulator))->modValue(256);
             
-            $carry >>= 8;
+            $output .= chr($byte->getValue());
+            
+            $accumulator->divideValue(256);
         }
         
         return strrev($output);
