@@ -64,6 +64,11 @@ class Integer implements IntegerInterface
     
     public function __construct(int|string|null $value = null)
     {
+        if ($value === null)
+        {
+            return;
+        }
+        
         if (class_exists(GmpValue::class))
         {
             $this->engine = self::ENGINE_GMP;
@@ -86,10 +91,9 @@ class Integer implements IntegerInterface
         {
             return gmp_strval($this->gmp_value, -16);
         }
-        
-        if ($this->engine == self::ENGINE_BCMATH)
+        else if ($this->engine == self::ENGINE_BCMATH)
         {
-        
+            return (string)$this->bc_value;
         }
         
         return "";
@@ -117,17 +121,31 @@ class Integer implements IntegerInterface
     
     public function setValue(int|string|Integer $value) : self
     {
-        if (class_exists(GmpValue::class))
+        if ($this->engine == self::ENGINE_GMP)
         {
-            $this->gmp_value = gmp_init($value);
+            if (class_exists(GmpValue::class))
+            {
+                $this->gmp_value = new GmpValue($value);
+            }
+            else
+            {
+                throw new \InvalidArgumentException("GMP missing");
+            }
         }
-        else if (class_exists(BcValue::class))
+        else if ($this->engine == self::ENGINE_BCMATH)
         {
-            
+            if (class_exists(BcValue::class))
+            {
+                $this->bc_value = new BcValue($value);
+            }
+            else
+            {
+                throw new \InvalidArgumentException("BCMath missing");
+            }
         }
         else
         {
-            
+            throw new \RuntimeException("Unsupported engine");
         }
         
         return $this;
@@ -135,7 +153,7 @@ class Integer implements IntegerInterface
     
     public function setEngine(int $engine) : self
     {
-        if ($this->engine == self::ENGINE_GMP)
+        if ($engine == self::ENGINE_GMP)
         {
             if (class_exists(GmpValue::class))
             {
@@ -146,7 +164,7 @@ class Integer implements IntegerInterface
                 throw new \InvalidArgumentException("GMP missing");
             }
         }
-        else if ($this->engine == self::ENGINE_BCMATH)
+        else if ($engine == self::ENGINE_BCMATH)
         {
             if (class_exists(BcValue::class))
             {
@@ -159,7 +177,7 @@ class Integer implements IntegerInterface
         }
         else
         {
-            
+            throw new \RuntimeException("Unsupported engine");
         }
         
         return $this->resetValue();
@@ -171,33 +189,46 @@ class Integer implements IntegerInterface
     
     public function addValue(int|string|Integer $value) : self
     {
-        if (class_exists(GmpValue::class))
+        if ($this->engine == self::ENGINE_GMP)
         {
-            if (is_numeric($value))
+            if (class_exists(GmpValue::class))
             {
-                $this->gmp_value = gmp_add($this->gmp_value, $value);
-            }
-            else if ($value->engine == self::ENGINE_GMP)
-            {
-                $this->gmp_value = gmp_add(
-                    $this->gmp_value, $value->gmp_value);
-            }
-            else if ($value->engine == self::ENGINE_BCEMATH)
-            {
-                
+                if (is_numeric($value))
+                {
+                    $this->gmp_value = gmp_add($this->gmp_value, $value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->gmp_value = gmp_add(
+                        $this->gmp_value, $value->gmp_value);
+                }
             }
             else
             {
-                
+                throw new \InvalidArgumentException("GMP missing");
             }
         }
-        else if (class_exists(BcValue::class))
+        else if ($value->engine == self::ENGINE_BCMATH)
         {
-            
+            if (class_exists(BcValue::class))
+            {
+                if (is_numeric($value))
+                {
+                    $this->bc_value = $this->bc_value->add($value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->bc_value = $this->bc_value->add($value->bc_value);
+                }
+            }
+            else
+            {
+                throw new \InvalidArgumentException("BCMath missing");
+            }
         }
         else
         {
-            
+            throw new \RuntimeException("Unsupported engine");
         }
         
         return $this;
@@ -205,33 +236,46 @@ class Integer implements IntegerInterface
     
     public function subtractValue(int|string|Integer $value) : self
     {
-        if (class_exists(GmpValue::class))
+        if ($this->engine == self::ENGINE_GMP)
         {
-            if (is_numeric($value))
+            if (class_exists(GmpValue::class))
             {
-                $this->gmp_value = gmp_sub($this->gmp_value, $value);
-            }
-            else if ($value->engine == self::ENGINE_GMP)
-            {
-                $this->gmp_value = gmp_sub(
-                    $this->gmp_value, $value->gmp_value);
-            }
-            else if ($value->engine == self::ENGINE_BCEMATH)
-            {
-                
+                if (is_numeric($value))
+                {
+                    $this->gmp_value = gmp_sub($this->gmp_value, $value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->gmp_value = gmp_sub(
+                        $this->gmp_value, $value->gmp_value);
+                }
             }
             else
             {
-                
+                throw new \InvalidArgumentException("GMP missing");
             }
         }
-        else if (class_exists(BcValue::class))
+        else if ($value->engine == self::ENGINE_BCMATH)
         {
-            
+            if (class_exists(BcValue::class))
+            {
+                if (is_numeric($value))
+                {
+                    $this->bc_value = $this->bc_value->sub($value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->bc_value = $this->bc_value->sub($value->bc_value);
+                }
+            }
+            else
+            {
+                throw new \InvalidArgumentException("BCMath missing");
+            }
         }
         else
         {
-            
+            throw new \RuntimeException("Unsupported engine");
         }
         
         return $this;
@@ -239,33 +283,46 @@ class Integer implements IntegerInterface
     
     public function multiplyValue(int|string|Integer $value) : self
     {
-        if (class_exists(GmpValue::class))
+        if ($this->engine == self::ENGINE_GMP)
         {
-            if (is_numeric($value))
+            if (class_exists(GmpValue::class))
             {
-                $this->gmp_value = gmp_mul($this->gmp_value, $value);
-            }
-            else if ($value->engine == self::ENGINE_GMP)
-            {
-                $this->gmp_value = gmp_mul(
-                    $this->gmp_value, $value->gmp_value);
-            }
-            else if ($value->engine == self::ENGINE_BCEMATH)
-            {
-                
+                if (is_numeric($value))
+                {
+                    $this->gmp_value = gmp_mul($this->gmp_value, $value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->gmp_value = gmp_mul(
+                        $this->gmp_value, $value->gmp_value);
+                }
             }
             else
             {
-                
+                throw new \InvalidArgumentException("GMP missing");
             }
         }
-        else if (class_exists(BcValue::class))
+        else if ($value->engine == self::ENGINE_BCMATH)
         {
-            
+            if (class_exists(BcValue::class))
+            {
+                if (is_numeric($value))
+                {
+                    $this->bc_value = $this->bc_value->mul($value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->bc_value = $this->bc_value->mul($value->bc_value);
+                }
+            }
+            else
+            {
+                throw new \InvalidArgumentException("BCMath missing");
+            }
         }
         else
         {
-            
+            throw new \RuntimeException("Unsupported engine");
         }
         
         return $this;
@@ -273,33 +330,46 @@ class Integer implements IntegerInterface
     
     public function divideValue(int|string|Integer $value) : self
     {
-        if (class_exists(GmpValue::class))
+        if ($this->engine == self::ENGINE_GMP)
         {
-            if (is_numeric($value))
+            if (class_exists(GmpValue::class))
             {
-                $this->gmp_value = gmp_div($this->gmp_value, $value);
-            }
-            else if ($value->engine == self::ENGINE_GMP)
-            {
-                $this->gmp_value = gmp_div(
-                    $this->gmp_value, $value->gmp_value);
-            }
-            else if ($value->engine == self::ENGINE_BCEMATH)
-            {
-                
+                if (is_numeric($value))
+                {
+                    $this->gmp_value = gmp_div($this->gmp_value, $value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->gmp_value = gmp_div(
+                        $this->gmp_value, $value->gmp_value);
+                }
             }
             else
             {
-                
+                throw new \InvalidArgumentException("GMP missing");
             }
         }
-        else if (class_exists(BcValue::class))
+        else if ($value->engine == self::ENGINE_BCMATH)
         {
-            
+            if (class_exists(BcValue::class))
+            {
+                if (is_numeric($value))
+                {
+                    $this->bc_value = $this->bc_value->div($value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->bc_value = $this->bc_value->div($value->bc_value);
+                }
+            }
+            else
+            {
+                throw new \InvalidArgumentException("BCMath missing");
+            }
         }
         else
         {
-            
+            throw new \RuntimeException("Unsupported engine");
         }
         
         return $this;
@@ -311,33 +381,46 @@ class Integer implements IntegerInterface
     
     public function findRemainder(int|string|Integer $value) : self
     {
-        if (class_exists(GmpValue::class))
+        if ($this->engine == self::ENGINE_GMP)
         {
-            if (is_numeric($value))
+            if (class_exists(GmpValue::class))
             {
-                $this->gmp_value = gmp_mod($this->gmp_value, $value);
-            }
-            else if ($value->engine == self::ENGINE_GMP)
-            {
-                $this->gmp_value = gmp_mod(
-                    $this->gmp_value, $value->gmp_value);
-            }
-            else if ($value->engine == self::ENGINE_BCEMATH)
-            {
-                
+                if (is_numeric($value))
+                {
+                    $this->gmp_value = gmp_mod($this->gmp_value, $value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->gmp_value = gmp_mod(
+                        $this->gmp_value, $value->gmp_value);
+                }
             }
             else
             {
-                
+                throw new \InvalidArgumentException("GMP missing");
             }
         }
-        else if (class_exists(BcValue::class))
+        else if ($value->engine == self::ENGINE_BCMATH)
         {
-            
+            if (class_exists(BcValue::class))
+            {
+                if (is_numeric($value))
+                {
+                    $this->bc_value = $this->bc_value->mod($value);
+                }
+                else if ($value instanceof Integer)
+                {
+                    $this->bc_value = $this->bc_value->mod($value->bc_value);
+                }
+            }
+            else
+            {
+                throw new \InvalidArgumentException("BCMath missing");
+            }
         }
         else
         {
-            
+            throw new \RuntimeException("Unsupported engine");
         }
         
         return $this;
@@ -345,19 +428,6 @@ class Integer implements IntegerInterface
     
     public function resetValue() : self
     {
-        if ($this->engine == self::ENGINE_GMP)
-        {
-            $this->gmp_value = gmp_init(0);
-        }
-        else if ($this->engine == self::ENGINE_BCMATH)
-        {
-            
-        }
-        else
-        {
-            
-        }
-        
-        return $this;
+        return $this->setValue(0);
     }
 }
