@@ -41,31 +41,12 @@ namespace Jocic\Encoders\Interfaces;
  */
 interface IntegerInterface
 {
-    /***************\
-    |* GET METHODS *|
-    \***************/
-    
-    public function getValue() : string;
-    public function getLimbs() : array;
-    
-    /***************\
-    |* SET METHODS *|
-    \***************/
-    
-    public function setValue(string $value) : self;
-    
     /****************\
     |* CORE METHODS *|
     \****************/
     
+    public function stringify() : string;
     public function evaluate(int $op, string $value) : self;
-    
-    public function addValue(string $value) : self;
-    public function subtractValue(string $value) : self;
-    public function multiplyValue(string $value) : self;
-    public function divideValue(string $value) : self;
-    public function modValue(string $value) : self;
-    public function powValue(string $value) : self;
     
     /*****************\
     |* CHECK METHODS *|
@@ -77,5 +58,12 @@ interface IntegerInterface
     |* OTHER METHODS *|
     \*****************/
     
-    public function resetValue() : self;
+    public function assign(string $value) : self;
+    public function add(string $value) : self;
+    public function subtract(string $value) : self;
+    public function multiply(string $value) : self;
+    public function divide(string $value) : self;
+    public function modulo(string $value) : self;
+    public function power(string $value) : self;
+    public function reset() : self;
 }

@@ -38,9 +38,9 @@ use \Jocic\Encoders\Interfaces\IntegerInterface;
 
 class Integer implements IntegerInterface
 {
-    /******************\
-    |* CORE CONSTANTS *|
-    \******************/
+    /********************\
+    |* ENGINE CONSTANTS *|
+    \********************/
     
     public const int ENGINE_NONE = 0;
     
@@ -48,17 +48,23 @@ class Integer implements IntegerInterface
     
     public const int ENGINE_BCMATH = 2;
     
-    public const int OP_ADD = 0;
+    /***********************\
+    |* OPERATION CONSTANTS *|
+    \***********************/
     
-    public const int OP_SUB = 1;
+    public const int OP_ASSIGN = 0;
     
-    public const int OP_MUL = 2;
+    public const int OP_ADD = 1;
     
-    public const int OP_DIV = 3;
+    public const int OP_SUB = 2;
     
-    public const int OP_MOD = 4;
+    public const int OP_MUL = 3;
     
-    public const int OP_POW = 5;
+    public const int OP_DIV = 4;
+    
+    public const int OP_MOD = 5;
+    
+    public const int OP_POW = 6;
     
     /******************\
     |* CORE VARIABLES *|
@@ -76,6 +82,8 @@ class Integer implements IntegerInterface
     
     public function __construct(int|string|Integer|null $value = null)
     {
+        // Step 1 - Check Math Extensions Availability
+        
         if (class_exists(GmpValue::class))
         {
             $this->engine = self::ENGINE_GMP;
@@ -85,40 +93,23 @@ class Integer implements IntegerInterface
             $this->engine = self::ENGINE_BCMATH;
         }
         
+        // Step 2 - Set Value If Passed
+        
         if ($value !== null)
         {
-            $this->setValue($value);
+            $this->evaluate(self::OP_ASSIGN, $value);
         }
+    }
+    
+    public function __toString()
+    {
+    
+        return $this->stringify();
     }
     
     /***************\
     |* GET METHODS *|
     \***************/
-    
-    public function getValue() : string
-    {
-        if ($this->engine == self::ENGINE_GMP)
-        {
-            return gmp_strval($this->gmp_value, 10);
-        }
-        else if ($this->engine == self::ENGINE_BCMATH)
-        {
-            return (string)$this->bc_value;
-        }
-        
-        return "";
-    }
-    
-    public function getLimbs() : array
-    {
-        if (   $this->engine == self::ENGINE_GMP
-            || $this->engine == self::ENGINE_BCMATH)
-        {
-            throw new \RuntimeException("Unsupported engine");
-        }
-        
-        return $this->limbs;
-    }
     
     public function getEngine() : int
     {
@@ -128,52 +119,6 @@ class Integer implements IntegerInterface
     /***************\
     |* SET METHODS *|
     \***************/
-    
-    public function setValue(int|string|Integer $value) : self
-    {
-        if ($this->engine == self::ENGINE_GMP)
-        {
-            if (class_exists(GmpValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->gmp_value = new GmpValue($value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->gmp_value = new GmpValue($value->gmp_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("GMP missing");
-            }
-        }
-        else if ($this->engine == self::ENGINE_BCMATH)
-        {
-            if (class_exists(BcValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->bc_value = new BcValue($value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->bc_value = new BcValue($value->bc_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("BCMath missing");
-            }
-        }
-        else
-        {
-            throw new \RuntimeException("Unsupported engine");
-        }
-        
-        return $this;
-    }
     
     public function setEngine(int $engine) : self
     {
@@ -204,12 +149,27 @@ class Integer implements IntegerInterface
             throw new \RuntimeException("Unsupported engine");
         }
         
-        return $this->resetValue();
+        return $this->reset();
     }
     
     /****************\
     |* CORE METHODS *|
     \****************/
+    
+    public function stringify() : string
+    {
+        switch ($this->engine)
+        {
+            case self::ENGINE_GMP:
+                return gmp_strval($this->gmp_value, 10);
+            case self::ENGINE_BCMATH:
+                return (string)$this->bc_value;
+            case self::ENGINE_NONE:
+                throw new \RuntimeException("Not implemented");
+        }
+        
+        throw new \LogicException("Unsupported engine");
+    }
     
     public function evaluate(int $op, int|string|Integer $value) : self
     {
@@ -235,6 +195,9 @@ class Integer implements IntegerInterface
         
         switch ($op)
         {
+            case self::OP_ASSIGN:
+                $this->gmp_value = new GmpValue($value);
+                break;
             case self::OP_ADD:
                 $this->gmp_value = gmp_add($this->gmp_value, $value);
                 break;
@@ -269,6 +232,9 @@ class Integer implements IntegerInterface
         
         switch ($op)
         {
+            case self::OP_ASSIGN:
+                $this->bc_value = new BcValue($value);
+                break;
             case self::OP_ADD:
                 $this->bc_value = $this->bc_value->add($value);
                 break;
@@ -339,38 +305,43 @@ class Integer implements IntegerInterface
     |* OTHER METHODS *|
     \*****************/
     
-    public function addValue(int|string|Integer $value) : self
+    public function assign(string $value) : self
+    {
+        return $this->evaluate(self::OP_ASSIGN, $value);
+    }
+    
+    public function add(int|string|Integer $value) : self
     {
         return $this->evaluate(self::OP_ADD, $value);
     }
     
-    public function subtractValue(int|string|Integer $value) : self
+    public function subtract(int|string|Integer $value) : self
     {
         return $this->evaluate(self::OP_SUB, $value);
     }
     
-    public function multiplyValue(int|string|Integer $value) : self
+    public function multiply(int|string|Integer $value) : self
     {
         return $this->evaluate(self::OP_MUL, $value);
     }
     
-    public function divideValue(int|string|Integer $value) : self
+    public function divide(int|string|Integer $value) : self
     {
         return $this->evaluate(self::OP_DIV, $value);
     }
     
-    public function modValue(int|string|Integer $value) : self
+    public function modulo(int|string|Integer $value) : self
     {
         return $this->evaluate(self::OP_MOD, $value);
     }
     
-    public function powValue(string $value) : self
+    public function power(string $value) : self
     {
         return $this->evaluate(self::OP_POW, $value);
     }
     
-    public function resetValue() : self
+    public function reset() : self
     {
-        return $this->setValue(0);
+        return $this->evaluate(self::OP_ASSIGN, 0);
     }
 }

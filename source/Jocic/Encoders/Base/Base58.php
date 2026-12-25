@@ -152,7 +152,7 @@ class Base58 extends Base
                 $encoding_flag = true;
             }
             
-            $accumulator->multiplyValue(256)->addValue($byte);
+            $accumulator->multiply(256)->add($byte);
         }
         
         // Step 2 - Find Remainders
@@ -161,10 +161,9 @@ class Base58 extends Base
         
         while (!$accumulator->isZero())
         {
-            $remainder = new Integer($accumulator)
-                ->modValue(58);
+            $remainder = (new Integer($accumulator))->modulo(58);
             
-            $accumulator->divideValue(58);
+            $accumulator->divide(58);
             
             $remainders[] = $remainder;
         }
@@ -177,7 +176,7 @@ class Base58 extends Base
         {
             $remainder = $remainders[$i];
             
-            $idx = ($remainder->getValue());
+            $idx = intval($remainder->stringify());
             
             $output .= $this->table[$idx];
         }
@@ -212,20 +211,20 @@ class Base58 extends Base
             $byte = $this->lookup[$char];
             
             $increment = (new Integer(58))
-                ->powValue($n - $i - 1)->multiplyValue($byte);
+                ->power($n - $i - 1)->multiply($byte);
             
-            $accumulator->addValue($increment);
+            $accumulator->add($increment);
         }
         
         // Step 2 - Generate Decoded Value
         
         while (!$accumulator->isZero())
         {
-            $byte = (new Integer($accumulator))->modValue(256);
+            $byte = (new Integer($accumulator))->modulo(256);
             
-            $output .= chr($byte->getValue());
+            $output .= chr($byte->stringify());
             
-            $accumulator->divideValue(256);
+            $accumulator->divide(256);
         }
         
         return strrev($output);
