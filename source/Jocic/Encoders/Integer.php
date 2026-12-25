@@ -253,9 +253,9 @@ class Integer implements IntegerInterface
             case self::OP_POW:
                 $this->gmp_value = gmp_pow($this->gmp_value, $value);
                 break;
+            default:
+                throw new \LogicException("Unsupported operation");
         }
-        
-        throw new \LogicException("Unsupported operation");
         
         return $this;
     }
@@ -287,9 +287,9 @@ class Integer implements IntegerInterface
             case self::OP_POW:
                 $this->bc_value = $this->bc_value->pow($value);
                 break;
+            default:
+                throw new \LogicException("Unsupported operation");
         }
-        
-        throw new \LogicException("Unsupported operation");
         
         return $this;
     }
@@ -297,290 +297,6 @@ class Integer implements IntegerInterface
     private function __evaluate(int $op, int|string|Integer $value) : self
     {
         throw new \RuntimeException("Not implemented");
-        
-        return $this;
-    }
-    
-    
-    
-    public function addValue(int|string|Integer $value) : self
-    {
-        if ($this->engine == self::ENGINE_GMP)
-        {
-            if (class_exists(GmpValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->gmp_value = gmp_add($this->gmp_value, $value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->gmp_value = gmp_add(
-                        $this->gmp_value, $value->gmp_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("GMP missing");
-            }
-        }
-        else if ($value->engine == self::ENGINE_BCMATH)
-        {
-            if (class_exists(BcValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->bc_value = $this->bc_value->add($value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->bc_value = $this->bc_value->add($value->bc_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("BCMath missing");
-            }
-        }
-        else
-        {
-            throw new \RuntimeException("Unsupported engine");
-        }
-        
-        return $this;
-    }
-    
-    public function subtractValue(int|string|Integer $value) : self
-    {
-        if ($this->engine == self::ENGINE_GMP)
-        {
-            if (class_exists(GmpValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->gmp_value = gmp_sub($this->gmp_value, $value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->gmp_value = gmp_sub(
-                        $this->gmp_value, $value->gmp_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("GMP missing");
-            }
-        }
-        else if ($value->engine == self::ENGINE_BCMATH)
-        {
-            if (class_exists(BcValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->bc_value = $this->bc_value->sub($value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->bc_value = $this->bc_value->sub($value->bc_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("BCMath missing");
-            }
-        }
-        else
-        {
-            throw new \RuntimeException("Unsupported engine");
-        }
-        
-        return $this;
-    }
-    
-    public function multiplyValue(int|string|Integer $value) : self
-    {
-        if ($this->engine == self::ENGINE_GMP)
-        {
-            if (class_exists(GmpValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->gmp_value = gmp_mul($this->gmp_value, $value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->gmp_value = gmp_mul(
-                        $this->gmp_value, $value->gmp_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("GMP missing");
-            }
-        }
-        else if ($value->engine == self::ENGINE_BCMATH)
-        {
-            if (class_exists(BcValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->bc_value = $this->bc_value->mul($value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->bc_value = $this->bc_value->mul($value->bc_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("BCMath missing");
-            }
-        }
-        else
-        {
-            throw new \RuntimeException("Unsupported engine");
-        }
-        
-        return $this;
-    }
-    
-    public function divideValue(int|string|Integer $value) : self
-    {
-        if ($this->engine == self::ENGINE_GMP)
-        {
-            if (class_exists(GmpValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->gmp_value = gmp_div($this->gmp_value, $value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->gmp_value = gmp_div(
-                        $this->gmp_value, $value->gmp_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("GMP missing");
-            }
-        }
-        else if ($value->engine == self::ENGINE_BCMATH)
-        {
-            if (class_exists(BcValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->bc_value = $this->bc_value->div($value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->bc_value = $this->bc_value->div($value->bc_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("BCMath missing");
-            }
-        }
-        else
-        {
-            throw new \RuntimeException("Unsupported engine");
-        }
-        
-        return $this;
-    }
-    
-    public function modValue(int|string|Integer $value) : self
-    {
-        if ($this->engine == self::ENGINE_GMP)
-        {
-            if (class_exists(GmpValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->gmp_value = gmp_mod($this->gmp_value, $value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->gmp_value = gmp_mod(
-                        $this->gmp_value, $value->gmp_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("GMP missing");
-            }
-        }
-        else if ($value->engine == self::ENGINE_BCMATH)
-        {
-            if (class_exists(BcValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->bc_value = $this->bc_value->mod($value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->bc_value = $this->bc_value->mod($value->bc_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("BCMath missing");
-            }
-        }
-        else
-        {
-            throw new \RuntimeException("Unsupported engine");
-        }
-        
-        return $this;
-    }
-    
-    public function powValue(string $value) : self
-    {
-        if ($this->engine == self::ENGINE_GMP)
-        {
-            if (class_exists(GmpValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->gmp_value = gmp_pow($this->gmp_value, $value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->gmp_value = gmp_pow(
-                        $this->gmp_value, $value->gmp_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("GMP missing");
-            }
-        }
-        else if ($value->engine == self::ENGINE_BCMATH)
-        {
-            if (class_exists(BcValue::class))
-            {
-                if (is_numeric($value))
-                {
-                    $this->bc_value = $this->bc_value->pow($value);
-                }
-                else if ($value instanceof Integer)
-                {
-                    $this->bc_value = $this->bc_value->pow($value->bc_value);
-                }
-            }
-            else
-            {
-                throw new \InvalidArgumentException("BCMath missing");
-            }
-        }
-        else
-        {
-            throw new \RuntimeException("Unsupported engine");
-        }
         
         return $this;
     }
@@ -622,6 +338,36 @@ class Integer implements IntegerInterface
     /*****************\
     |* OTHER METHODS *|
     \*****************/
+    
+    public function addValue(int|string|Integer $value) : self
+    {
+        return $this->evaluate(self::OP_ADD, $value);
+    }
+    
+    public function subtractValue(int|string|Integer $value) : self
+    {
+        return $this->evaluate(self::OP_SUB, $value);
+    }
+    
+    public function multiplyValue(int|string|Integer $value) : self
+    {
+        return $this->evaluate(self::OP_MUL, $value);
+    }
+    
+    public function divideValue(int|string|Integer $value) : self
+    {
+        return $this->evaluate(self::OP_DIV, $value);
+    }
+    
+    public function modValue(int|string|Integer $value) : self
+    {
+        return $this->evaluate(self::OP_MOD, $value);
+    }
+    
+    public function powValue(string $value) : self
+    {
+        return $this->evaluate(self::OP_POW, $value);
+    }
     
     public function resetValue() : self
     {

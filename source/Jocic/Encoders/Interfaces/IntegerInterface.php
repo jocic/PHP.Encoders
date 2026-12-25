@@ -58,6 +58,8 @@ interface IntegerInterface
     |* CORE METHODS *|
     \****************/
     
+    public function evaluate(int $op, string $value) : self;
+    
     public function addValue(string $value) : self;
     public function subtractValue(string $value) : self;
     public function multiplyValue(string $value) : self;
