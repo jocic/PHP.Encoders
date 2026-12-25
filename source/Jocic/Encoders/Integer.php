@@ -48,6 +48,18 @@ class Integer implements IntegerInterface
     
     public const int ENGINE_BCMATH = 2;
     
+    public const int OP_ADD = 0;
+    
+    public const int OP_SUB = 1;
+    
+    public const int OP_MUL = 2;
+    
+    public const int OP_DIV = 3;
+    
+    public const int OP_MOD = 4;
+    
+    public const int OP_POW = 5;
+    
     /******************\
     |* CORE VARIABLES *|
     \******************/
@@ -198,6 +210,98 @@ class Integer implements IntegerInterface
     /****************\
     |* CORE METHODS *|
     \****************/
+    
+    public function evaluate(int $op, int|string|Integer $value) : self
+    {
+        switch ($this->engine)
+        {
+            case self::ENGINE_GMP:
+                return $this->__evaluate_GMP($op, $value);
+            case self::ENGINE_BCMATH:
+                return $this->__evaluate_BCMATH($op, $value);
+            case self::ENGINE_NONE:
+                return $this->__evaluate($op, $value);
+        }
+        
+        throw new \LogicException("Unsupported engine");
+    }
+    
+    private function __evaluate_GMP(int $op, int|string|Integer $value) : self
+    {
+        if ($value instanceof Integer)
+        {
+            $value = $value->gmp_value;
+        }
+        
+        switch ($op)
+        {
+            case self::OP_ADD:
+                $this->gmp_value = gmp_add($this->gmp_value, $value);
+                break;
+            case self::OP_SUB:
+                $this->gmp_value = gmp_sub($this->gmp_value, $value);
+                break;
+            case self::OP_MUL:
+                $this->gmp_value = gmp_mul($this->gmp_value, $value);
+                break;
+            case self::OP_DIV:
+                $this->gmp_value = gmp_div($this->gmp_value, $value);
+                break;
+            case self::OP_MOD:
+                $this->gmp_value = gmp_mod($this->gmp_value, $value);
+                break;
+            case self::OP_POW:
+                $this->gmp_value = gmp_pow($this->gmp_value, $value);
+                break;
+        }
+        
+        throw new \LogicException("Unsupported operation");
+        
+        return $this;
+    }
+    
+    private function __evaluate_BCMATH(int $op, int|string|Integer $value) : self
+    {
+        if ($value instanceof Integer)
+        {
+            $value = $value->bc_value;
+        }
+        
+        switch ($op)
+        {
+            case self::OP_ADD:
+                $this->bc_value = $this->bc_value->add($value);
+                break;
+            case self::OP_SUB:
+                $this->bc_value = $this->bc_value->sub($value);
+                break;
+            case self::OP_MUL:
+                $this->bc_value = $this->bc_value->mul($value);
+                break;
+            case self::OP_DIV:
+                $this->bc_value = $this->bc_value->div($value);
+                break;
+            case self::OP_MOD:
+                $this->bc_value = $this->bc_value->mod($value);
+                break;
+            case self::OP_POW:
+                $this->bc_value = $this->bc_value->pow($value);
+                break;
+        }
+        
+        throw new \LogicException("Unsupported operation");
+        
+        return $this;
+    }
+    
+    private function __evaluate(int $op, int|string|Integer $value) : self
+    {
+        throw new \RuntimeException("Not implemented");
+        
+        return $this;
+    }
+    
+    
     
     public function addValue(int|string|Integer $value) : self
     {
