@@ -72,8 +72,6 @@ Complete documentation can be found by following the link above.
 
 You need to have `PHP >=8.5` available on your system to use `Encoders`.
 
-There are no production-level dependencies.
-
 For unit testing you should have the following PHP extensions installed:
 *   [Multibyte String](https://www.php.net/manual/en/book.mbstring.php)
 *   [DOM](https://www.php.net/manual/en/dom.setup.php)
@@ -82,7 +80,7 @@ For unit testing you should have the following PHP extensions installed:
 apt-get install php-mbstring php-xml -y
 ```
 
-For minor to moderate performance gains in `Base58` encoding you may install `GMP` or `BCMath` extensions.
+For minor to moderate performance gains in `Base58` encoding you may install `GMP` or `BCMath` extension.
 *   [GMP](https://www.php.net/manual/en/book.gmp.php)
 *   [BCMath](https://www.php.net/manual/en/book.bc.php)
 
