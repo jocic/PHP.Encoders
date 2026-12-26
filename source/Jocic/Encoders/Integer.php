@@ -248,7 +248,8 @@ class Integer implements IntegerInterface
     {
         if ($value instanceof Integer)
         {
-            $value = $value->stringify();
+            $value = ($this->engine == $value->engine) ?
+                $value->gmp_value : $value->stringify();
         }
         
         switch ($op)
@@ -285,7 +286,8 @@ class Integer implements IntegerInterface
     {
         if ($value instanceof Integer)
         {
-            $value = $value->stringify();
+            $value = ($this->engine == $value->engine) ?
+                $value->bc_value : $value->stringify();
         }
         
         switch ($op)
