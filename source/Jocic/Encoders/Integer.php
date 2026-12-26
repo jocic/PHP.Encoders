@@ -89,7 +89,7 @@ class Integer implements IntegerInterface
      * @access public
      */
     public const int OP_ASSIGN = 0;
-    =
+    
     /**
      * Constant used for denoting mathematical operation: <i>ADDITION</i>.
      * 
