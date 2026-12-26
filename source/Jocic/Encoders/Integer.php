@@ -36,50 +36,154 @@ use \BCMath\Number as BcValue;
 
 use \Jocic\Encoders\Interfaces\IntegerInterface;
 
+/**
+ * <i>Integer</i> class implements common operations that enable
+ * arbitrary precision arithmetics without any external extensions,
+ * or it makes use of them if they're available on the system.
+ * 
+ * @author    Djordje Jocic <office@djordjejocic.com>
+ * @copyright 2026 All Rights Reserved
+ * @version   1.0.0
+ */
 class Integer implements IntegerInterface
 {
     /********************\
     |* ENGINE CONSTANTS *|
     \********************/
     
+    /**
+     * Constant used for denoting that no external math library
+     * should be used during evaluations.
+     * 
+     * @var    int
+     * @access public
+     */
     public const int ENGINE_NONE = 0;
     
+    /**
+     * Constant used for denoting that the external math library
+     * <i>GMP</i> should be used during evaluations.
+     * 
+     * @var    int
+     * @access public
+     */
     public const int ENGINE_GMP = 1;
     
+    /**
+     * Constant used for denoting that the external math library
+     * <i>BCMath</i> should be used during evaluations.
+     * 
+     * @var    int
+     * @access public
+     */
     public const int ENGINE_BCMATH = 2;
     
     /***********************\
     |* OPERATION CONSTANTS *|
     \***********************/
     
+    /**
+     * Constant used for denoting mathematical operation: <i>ASSIGNMENT</i>.
+     * 
+     * @var    int
+     * @access public
+     */
     public const int OP_ASSIGN = 0;
-    
+    =
+    /**
+     * Constant used for denoting mathematical operation: <i>ADDITION</i>.
+     * 
+     * @var    int
+     * @access public
+     */
     public const int OP_ADD = 1;
     
-    public const int OP_SUB = 2;
+    /**
+     * Constant used for denoting mathematical operation: <i>SUBTRACTION</i>.
+     * 
+     * @var    int
+     * @access public
+     */
+    public const int OP_SUBTRACT = 2;
     
-    public const int OP_MUL = 3;
+    /**
+     * Constant used for denoting mathematical operation: <i>MULTIPLICATION</i>.
+     * 
+     * @var    int
+     * @access public
+     */
+    public const int OP_MULTIPLY = 3;
     
-    public const int OP_DIV = 4;
+    /**
+     * Constant used for denoting mathematical operation: <i>DIVISION</i>.
+     * 
+     * @var    int
+     * @access public
+     */
+    public const int OP_DIVIDE = 4;
     
-    public const int OP_MOD = 5;
+    /**
+     * Constant used for denoting mathematical operation: <i>MODULUS</i>.
+     * 
+     * @var    int
+     * @access public
+     */
+    public const int OP_MODULO = 5;
     
-    public const int OP_POW = 6;
+    /**
+     * Constant used for denoting mathematical operation: <i>EXPONENTIATION</i>.
+     * 
+     * @var    int
+     * @access public
+     */
+    public const int OP_POWER = 6;
     
     /******************\
     |* CORE VARIABLES *|
     \******************/
     
+    /**
+     * Math extension that should be used during evaluations.
+     * 
+     * @var    int
+     * @access private
+     */
     private int $engine = self::ENGINE_NONE;
     
+    /**
+     * Current <i>GMP</i> number if the <i>GMP</i> extension is used.
+     * 
+     * <i>https://www.php.net/manual/en/function.gmp-init.php</i>
+     * 
+     * @var    int
+     * @access private
+     */
     private GmpValue|null $gmp_value = null;
     
+    /**
+     * Current <i>BCMath</i> number if the <i>BCMath</i> extension is used.
+     * 
+     * <i>https://www.php.net/manual/en/class.bcmath-number.php</i>
+     * 
+     * @var    int
+     * @access private
+     */
     private BcValue|null $bc_value = null;
     
     /*******************\
     |* MAGIC FUNCTIONS *|
     \*******************/
     
+    /**
+     * Generic PHP constructor for the class <i>Integer</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int|string|Integer $value
+     *   Value that should be assigned during instantiation.
+     */
     public function __construct(int|string|Integer $value = 0)
     {
         if (class_exists(GmpValue::class))
@@ -94,6 +198,16 @@ class Integer implements IntegerInterface
         $this->evaluate(self::OP_ASSIGN, $value);
     }
     
+    /**
+     * Converts the Integer value to decimal string during casting.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return string
+     *   Integer value in decimal format as string.
+     */
     public function __toString()
     {
         return $this->stringify();
@@ -103,6 +217,17 @@ class Integer implements IntegerInterface
     |* GET METHODS *|
     \***************/
     
+    /**
+     * Returns a value denoting math extension that is currently
+     * used during evaluations.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return int
+     *   Value denoting currently used external math extension.
+     */
     public function getEngine() : int
     {
         return $this->engine;
@@ -112,6 +237,18 @@ class Integer implements IntegerInterface
     |* SET METHODS *|
     \***************/
     
+    /**
+     * Sets the math extension that should be used during evaluations.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int $engine
+     *   Value denoting currently used math extension.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     public function setEngine(int $engine) : self
     {
         // Step 1 - Check Engine Variable
@@ -120,13 +257,11 @@ class Integer implements IntegerInterface
         {
             throw new \InvalidArgumentException("GMP missing");
         }
-        
-        if ($engine == self::ENGINE_BCMATH && !class_exists(BcValue::class))
+        else if ($engine == self::ENGINE_BCMATH && !class_exists(BcValue::class))
         {
             throw new \InvalidArgumentException("BCMath missing");
         }
-        
-        if ($engine == self::ENGINE_NONE)
+        else if ($engine == self::ENGINE_NONE)
         {
             throw new \RuntimeException("Not implemented");
         }
@@ -151,6 +286,16 @@ class Integer implements IntegerInterface
     |* CORE METHODS *|
     \****************/
     
+    /**
+     * Converts the Integer value to decimal string and returns it.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return string
+     *   Integer value in decimal format as string.
+     */
     public function stringify() : string
     {
         switch ($this->engine)
@@ -166,6 +311,23 @@ class Integer implements IntegerInterface
         throw new \LogicException("Unsupported engine");
     }
     
+    /**
+     * Evaluates the existing value of the <i>Integer</i> class with an
+     * another one in the specified operation.
+     * 
+     * NUM = NUM (op) VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int $op
+     *   Operation that should be used during evaluation, ex. <i>OP_ADD</i>.
+     * @param int|string|Integer $value
+     *   Value that should be used during evaluation, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     public function evaluate(int $op, int|string|Integer $value) : self
     {
         switch ($this->engine)
@@ -181,41 +343,149 @@ class Integer implements IntegerInterface
         throw new \LogicException("Unsupported engine");
     }
     
+    /**
+     * Assigns the specified value to the <i>Integer</i> class.
+     * 
+     * NUM = VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int|string|Integer $value
+     *   Value that should be assigned, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     public function assign(int|string|Integer $value) : self
     {
         return $this->evaluate(self::OP_ASSIGN, $value);
     }
     
+    /**
+     * Adds the specified value to the <i>Integer</i> class.
+     * 
+     * NUM = NUM + VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int|string|Integer $value
+     *   Value that should be added, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     public function add(int|string|Integer $value) : self
     {
         return $this->evaluate(self::OP_ADD, $value);
     }
     
+    /**
+     * Subtracts the specified value from the <i>Integer</i> class.
+     * 
+     * NUM = NUM - VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int|string|Integer $value
+     *   Value that should be subtracted, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     public function subtract(int|string|Integer $value) : self
     {
-        return $this->evaluate(self::OP_SUB, $value);
+        return $this->evaluate(self::OP_SUBTRACT, $value);
     }
     
+    /**
+     * Multiplies the specified value with the <i>Integer</i> class.
+     * 
+     * NUM = NUM * VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int|string|Integer $value
+     *   Value that should be used in multiplication, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     public function multiply(int|string|Integer $value) : self
     {
-        return $this->evaluate(self::OP_MUL, $value);
+        return $this->evaluate(self::OP_MULTIPLY, $value);
     }
     
+    /**
+     * Divides the specified value with the <i>Integer</i> class.
+     * 
+     * NUM = NUM / VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int|string|Integer $value
+     *   Value that should be used in division, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     public function divide(int|string|Integer $value) : self
     {
-        return $this->evaluate(self::OP_DIV, $value);
+        return $this->evaluate(self::OP_DIVIDE, $value);
     }
     
+    /**
+     * Performs the modulus operation on the <i>Integer</i> class.
+     * 
+     * NUM = NUM % VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int|string|Integer $value
+     *   Value that should be used in the operation, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     public function modulo(int|string|Integer $value) : self
     {
-        return $this->evaluate(self::OP_MOD, $value);
+        return $this->evaluate(self::OP_MODULO, $value);
     }
     
+    /**
+     * Performs the exponentiation of the <i>Integer</i> class.
+     * 
+     * NUM = NUM^VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int|string|Integer $value
+     *   Value that should be used in the operation, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     public function power(int|string|Integer $value) : self
     {
-        return $this->evaluate(self::OP_POW, $value);
+        return $this->evaluate(self::OP_POWER, $value);
     }
     
+    /**
+     * Resets the <i>Integer</i> class to <i>0</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     public function reset() : self
     {
         return $this->evaluate(self::OP_ASSIGN, 0);
@@ -225,6 +495,17 @@ class Integer implements IntegerInterface
     |* CHECK METHODS *|
     \*****************/
     
+    /**
+     * Checks if the <i>Integer</i> class is <i>0</i>.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @return bool
+     *   Value <i>TRUE</i> if the <i>Integer</i> class is <i>0</i>,
+     *   and vice versa - <i>FALSE</i> if it is not.
+     */
     public function isZero() : bool
     {
         switch ($this->engine)
@@ -244,6 +525,24 @@ class Integer implements IntegerInterface
     |* OTHER METHODS *|
     \*****************/
     
+    /**
+     * Evaluates the existing value of the <i>Integer</i> class with an
+     * another one in the specified operation using the external <i>GMP</i>
+     * math extension.
+     * 
+     * NUM = NUM (op) VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int $op
+     *   Operation that should be used during evaluation, ex. <i>OP_ADD</i>.
+     * @param int|string|Integer $value
+     *   Value that should be used during evaluation, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     private function __evaluate_GMP(int $op, int|string|Integer $value) : self
     {
         if ($value instanceof Integer)
@@ -260,19 +559,19 @@ class Integer implements IntegerInterface
             case self::OP_ADD:
                 $this->gmp_value = gmp_add($this->gmp_value, $value);
                 break;
-            case self::OP_SUB:
+            case self::OP_SUBTRACT:
                 $this->gmp_value = gmp_sub($this->gmp_value, $value);
                 break;
-            case self::OP_MUL:
+            case self::OP_MULTIPLY:
                 $this->gmp_value = gmp_mul($this->gmp_value, $value);
                 break;
-            case self::OP_DIV:
+            case self::OP_DIVIDE:
                 $this->gmp_value = gmp_div($this->gmp_value, $value);
                 break;
-            case self::OP_MOD:
+            case self::OP_MODULO:
                 $this->gmp_value = gmp_mod($this->gmp_value, $value);
                 break;
-            case self::OP_POW:
+            case self::OP_POWER:
                 $this->gmp_value = gmp_pow($this->gmp_value, $value);
                 break;
             default:
@@ -282,6 +581,24 @@ class Integer implements IntegerInterface
         return $this;
     }
     
+    /**
+     * Evaluates the existing value of the <i>Integer</i> class with an
+     * another one in the specified operation using the external <i>BCMath</i>
+     * math extension.
+     * 
+     * NUM = NUM (op) VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int $op
+     *   Operation that should be used during evaluation, ex. <i>OP_ADD</i>.
+     * @param int|string|Integer $value
+     *   Value that should be used during evaluation, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     private function __evaluate_BCMATH(int $op, int|string|Integer $value) : self
     {
         if ($value instanceof Integer)
@@ -298,19 +615,19 @@ class Integer implements IntegerInterface
             case self::OP_ADD:
                 $this->bc_value = $this->bc_value->add($value);
                 break;
-            case self::OP_SUB:
+            case self::OP_SUBTRACT:
                 $this->bc_value = $this->bc_value->sub($value);
                 break;
-            case self::OP_MUL:
+            case self::OP_MULTIPLY:
                 $this->bc_value = $this->bc_value->mul($value);
                 break;
-            case self::OP_DIV:
+            case self::OP_DIVIDE:
                 $this->bc_value = $this->bc_value->div($value);
                 break;
-            case self::OP_MOD:
+            case self::OP_MODULO:
                 $this->bc_value = $this->bc_value->mod($value);
                 break;
-            case self::OP_POW:
+            case self::OP_POWER:
                 $this->bc_value = $this->bc_value->pow($value);
                 break;
             default:
@@ -320,6 +637,24 @@ class Integer implements IntegerInterface
         return $this;
     }
     
+    /**
+     * Evaluates the existing value of the <i>Integer</i> class with an
+     * another one in the specified operation using local implementation
+     * of arbitrary precision arithemtics.
+     * 
+     * NUM = NUM (op) VALUE
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param int $op
+     *   Operation that should be used during evaluation, ex. <i>OP_ADD</i>.
+     * @param int|string|Integer $value
+     *   Value that should be used during evaluation, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
     private function __evaluate(int $op, int|string|Integer $value) : self
     {
         throw new \RuntimeException("Not implemented");
