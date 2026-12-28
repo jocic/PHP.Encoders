@@ -155,7 +155,7 @@ class Integer implements IntegerInterface
      * 
      * <i>https://www.php.net/manual/en/function.gmp-init.php</i>
      * 
-     * @var    int
+     * @var    GmpValue
      * @access private
      */
     private GmpValue|null $gmp_value = null;
@@ -165,10 +165,27 @@ class Integer implements IntegerInterface
      * 
      * <i>https://www.php.net/manual/en/class.bcmath-number.php</i>
      * 
-     * @var    int
+     * @var    BcValue
      * @access private
      */
     private BcValue|null $bc_value = null;
+    
+    /**
+     * Current number in decimal string format if no extension is used.
+     * 
+     * @var    string
+     * @access private
+     */
+    private string $value = "";
+    
+    /**
+     * Current number split into multiple 64-bit chunks (limbs) if no
+     * arbitrary precision math extension is used.
+     * 
+     * @var    array
+     * @access private
+     */
+    private array $limbs = [];
     
     /*******************\
     |* MAGIC FUNCTIONS *|
@@ -208,7 +225,7 @@ class Integer implements IntegerInterface
      * @return string
      *   Integer value in decimal format as string.
      */
-    public function __toString()
+    public function __toString() : string
     {
         return $this->stringify();
     }
@@ -261,10 +278,6 @@ class Integer implements IntegerInterface
         {
             throw new \InvalidArgumentException("BCMath missing");
         }
-        else if ($engine == self::ENGINE_NONE)
-        {
-            throw new \RuntimeException("Not implemented");
-        }
         
         // Step 2 - Assign Engine Variable
         
@@ -305,7 +318,7 @@ class Integer implements IntegerInterface
             case self::ENGINE_BCMATH:
                 return (string)$this->bc_value;
             case self::ENGINE_NONE:
-                throw new \RuntimeException("Not implemented");
+                return $this->value;
         }
         
         throw new \LogicException("Unsupported engine");
@@ -657,8 +670,134 @@ class Integer implements IntegerInterface
      */
     private function __evaluate(int $op, int|string|Integer $value) : self
     {
-        throw new \RuntimeException("Not implemented");
+        $value = $this->__normalize($value);
+        
+        switch ($op)
+        {
+            case self::OP_ASSIGN:
+                return $this->__assign($value);
+            default:
+                throw new \LogicException("Unsupported operation");
+        }
+    }
+    
+    /**
+     * Assigns the specified value to the <i>Integer</i> class without
+     * leveraging any of the Math extensions.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $value
+     *   Value that should be assigned, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Reference to the object calling the method - current object.
+     */
+    private function __assign(string $value) : self
+    {
+        $this->value = $value;
         
         return $this;
+    }
+    
+    /**
+     * Normalizes the provided number, converting it to a decimal string.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $value
+     *   Value that should be normalized, ex. <i>0xAABBCC</i>.
+     * @return object
+     *   Normalized value of the provided number, ex. <i>11189196</i>
+     *   for <i>0xAABBCC</i>.
+     */
+    private function __normalize(int|string|Integer $value) : string
+    {
+        if (is_integer($value))
+        {
+            $value = $this->__normalize_INT($value);
+        }
+        else if (is_string($value))
+        {
+            $value = $this->__normalize_STRING($value);
+        }
+        else
+        {
+            $value = $value->stringify();
+        }
+        
+        return $value;
+    }
+    
+    /**
+     * Helper normalization method for the <i>INT</i> data type.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $value
+     *   Value that should be normalized, ex. <i>170</i>.
+     * @return object
+     *   Normalized value of the provided number.
+     */
+    private function __normalize_INT(int $value) : string
+    {
+        return strval(abs($value));
+    }
+    
+    /**
+     * Helper normalization method for the <i>STRING</i> data type.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $value
+     *   Value that should be normalized, ex. <i>0xAA</i>.
+     * @return object
+     *   Normalized value of the provided number.
+     */
+    private function __normalize_STRING(string $value) : string
+    {
+        $value = strtolower($value);
+        
+        if (str_starts_with($value, "0x"))
+        {
+            return $this->__convert_HEX2DEC($value);
+        }
+        else if (str_starts_with($value, "0"))
+        {
+            return $this->__convert_OCT2DEC($value);
+        }
+        else
+        {
+            $value = ltrim($value, "-0");
+        
+            return ($value == "") ? "0" : $value;
+        }
+    }
+    
+    /**
+     * Placeholder method...
+     */
+    public function __convert_HEX2DEC(string $value) : string
+    {
+        $output = "";
+        
+        return $output;
+    }
+    
+    /**
+     * Placeholder method...
+     */
+    private function __convert_OCT2DEC(string $value) : string
+    {
+        $output = "";
+        
+        return $output;
     }
 }
