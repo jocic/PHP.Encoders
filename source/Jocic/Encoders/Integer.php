@@ -675,10 +675,14 @@ class Integer implements IntegerInterface
         switch ($op)
         {
             case self::OP_ASSIGN:
-                return $this->__assign($value);
+                $this->__assign($value);
+            case self::OP_ADD:
+                $value = $this->__add($this->value, $value);
             default:
                 throw new \LogicException("Unsupported operation");
         }
+        
+        return $this;
     }
     
     /**
@@ -779,6 +783,48 @@ class Integer implements IntegerInterface
         
             return ($value == "") ? "0" : $value;
         }
+    }
+    
+    /**
+     * Implementation of the arbitrary precision addition.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $num1
+     *   First number that should be used in the operation.
+     * @param string $num1
+     *   Second number that should be used in the operation.
+     * @return string
+     *   Addition result in decimal string format.
+     */
+    private function __add(string $num1, string $num2) : string
+    {
+        $l = strlen($num1);
+        $m = strlen($num2);
+        $n = $l + $m;
+        
+        $result = array_fill(0, $n, 0);
+        
+        $k = 0;
+        
+        for ($i = $l - 1, $j = $m - 1, $k = $n - 1; $k > 0; $i--, $j--, $k--)
+        {
+            $x = intval(($i >= 0) ? $num1[$i] : 0);
+            $y = intval(($j >= 0) ? $num2[$j] : 0);
+            
+            $carry = $result[$k];
+            
+            $z = $x + $y + $carry;
+            
+            $result[$k    ] = $z % 10;
+            $result[$k - 1] = intdiv($z, 10);
+        }
+        
+        $result = ltrim(implode($result), "0");
+        
+        return ($result == "") ? "0" : $result;
     }
     
     /**
