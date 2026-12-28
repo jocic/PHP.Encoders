@@ -675,32 +675,14 @@ class Integer implements IntegerInterface
         switch ($op)
         {
             case self::OP_ASSIGN:
-                $this->__assign($value);
+                $this->value = $value;
+                break;
             case self::OP_ADD:
-                $value = $this->__add($this->value, $value);
+                $this->value = $this->__add($this->value, $value);
+                break;
             default:
                 throw new \LogicException("Unsupported operation");
         }
-        
-        return $this;
-    }
-    
-    /**
-     * Assigns the specified value to the <i>Integer</i> class without
-     * leveraging any of the Math extensions.
-     * 
-     * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2026 All Rights Reserved
-     * @version   1.0.0
-     * 
-     * @param string $value
-     *   Value that should be assigned, ex. <i>0xAABBCC</i>.
-     * @return object
-     *   Reference to the object calling the method - current object.
-     */
-    private function __assign(string $value) : self
-    {
-        $this->value = $value;
         
         return $this;
     }
@@ -830,7 +812,7 @@ class Integer implements IntegerInterface
     /**
      * Placeholder method...
      */
-    public function __convert_HEX2DEC(string $value) : string
+    private function __convert_HEX2DEC(string $value) : string
     {
         $output = "";
         
