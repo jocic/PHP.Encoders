@@ -786,7 +786,7 @@ class Integer implements IntegerInterface
      * @param string $num2
      *   Second number that should be used in the operation.
      * @return string
-     *   Addition result in decimal string format.
+     *   Addition result in the decimal string format.
      */
     private function __add(string $num1, string $num2) : string
     {
@@ -828,7 +828,7 @@ class Integer implements IntegerInterface
      * @param string $num2
      *   Second number that should be used in the operation.
      * @return string
-     *   Subtraction result in decimal string format.
+     *   Subtraction result in the decimal string format.
      */
     private function __subtract(string $num1, string $num2) : string
     {
@@ -876,79 +876,44 @@ class Integer implements IntegerInterface
      * @param string $num2
      *   Second number that should be used in the operation.
      * @return string
-     *   Multiplication result in decimal string format.
+     *   Multiplication result in the decimal string format.
      */
     private function __multiply(string $num1, string $num2) : string
     {
-        $total = "";
-        
-        $n = strlen($num1);
+        $l = strlen($num1);
         $m = strlen($num2);
-        $l = 0;
+        $n = $l + $m;
         
-        $addends = [];
+        $result = array_fill(0, $n, 0);
         
-        for ($i = $m - 1; $i >= 0; $i--)
+        for ($i = $l - 1; $i >= 0; $i--)
         {
-            $x = intval($num2[$i]);
-            $z = str_repeat("0", $m - $i - 1);
+            $x = intval($num1[$i]);
             
-            $carry = 0;
-            
-            for ($j = $n - 1; $j >= 0; $j--)
+            for ($j = $m - 1; $j >= 0; $j--)
             {
-                $y = intval($num1[$j]);
+                $y = intval($num2[$j]);
+                $z = $x * $y;
                 
-                $product   = ($x * $y) + $carry;
-                $remainder = $product % 10;
-                $carry     = intdiv($product, 10);
-                
-                $z .= strval($remainder);
+                $result[$i + $j + 1] += $z % 10;
+                $result[$i + $j    ] += intdiv($z, 10);
             }
-            
-            if ($carry != 0)
-            {
-                $z .= strval($carry);
-            }
-            
-            $addends[] = $z;
-            
-            $l = max($l, strlen($z));
         }
         
-        // Step 2 - Sum Addends...
-        
-        $total = "";
-        $carry = 0;
-        
-        for ($i = 0; $i < $l; $i++)
+        for ($j = $n - 1; $j > 0; $j--)
         {
-            foreach ($addends as $addend)
+            $x = $result[$j];
+            
+            if ($x > 9)
             {
-                $m = strlen($addend);
-                
-                if ($i < $m) {
-                    $carry += intval($addend[$i]);
-                }
+                $result[$j    ] = $x % 10;
+                $result[$j - 1] += intdiv($x, 10);
             }
-            
-            $temp = strval($carry);
-            
-            $total .= $temp[strlen($temp) - 1];
-            $carry  = intdiv($carry, 10);
         }
         
-        while ($carry != 0)
-        {
-            $temp = strval($carry);
-            
-            $total .= $temp[strlen($temp) - 1];
-            $carry  = intdiv($carry, 10);
-        }
+        $result = ltrim(implode($result), "0");
         
-        $total = rtrim($total, "0");
-        
-        return $total ? strrev($total) : "0";
+        return ($result == "") ? "0" : $result;
     }
     
     /**
