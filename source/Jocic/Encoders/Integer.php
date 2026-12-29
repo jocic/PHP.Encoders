@@ -178,15 +178,6 @@ class Integer implements IntegerInterface
      */
     private string $value = "";
     
-    /**
-     * Current number split into multiple 64-bit chunks (limbs) if no
-     * arbitrary precision math extension is used.
-     * 
-     * @var    array
-     * @access private
-     */
-    private array $limbs = [];
-    
     /*******************\
     |* MAGIC FUNCTIONS *|
     \*******************/
@@ -526,9 +517,9 @@ class Integer implements IntegerInterface
             case self::ENGINE_GMP:
                 return gmp_cmp($this->gmp_value, 0) === 0;
             case self::ENGINE_BCMATH:
-                return $this->bc_value->compare(0) == 0;
+                return $this->bc_value->compare(0) === 0;
             case self::ENGINE_NONE:
-                throw new \RuntimeException("Not implemented");
+                return $this->value === "0";
         }
         
         throw new \RuntimeException("Unsupported engine");
@@ -567,7 +558,7 @@ class Integer implements IntegerInterface
         switch ($op)
         {
             case self::OP_ASSIGN:
-                $this->gmp_value = new GmpValue($value);
+                $this->gmp_value = gmp_abs($value);
                 break;
             case self::OP_ADD:
                 $this->gmp_value = gmp_add($this->gmp_value, $value);
@@ -624,6 +615,10 @@ class Integer implements IntegerInterface
         {
             case self::OP_ASSIGN:
                 $this->bc_value = new BcValue($value);
+                if ($this->bc_value->bccomp(0) === -1)
+                {
+                    $this->bc_value = $this->bc_value->mul(-1);
+                }
                 break;
             case self::OP_ADD:
                 $this->bc_value = $this->bc_value->add($value);
@@ -679,6 +674,9 @@ class Integer implements IntegerInterface
                 break;
             case self::OP_ADD:
                 $this->value = $this->__add($this->value, $value);
+                break;
+            case self::OP_SUBTRACT:
+                $this->value = $this->__subtract($this->value, $value);
                 break;
             default:
                 throw new \LogicException("Unsupported operation");
@@ -770,6 +768,8 @@ class Integer implements IntegerInterface
     /**
      * Implementation of the arbitrary precision addition.
      * 
+     * RES = NUM1 + NUM2
+     * 
      * @author    Djordje Jocic <office@djordjejocic.com>
      * @copyright 2026 All Rights Reserved
      * @version   1.0.0
@@ -789,12 +789,10 @@ class Integer implements IntegerInterface
         
         $result = array_fill(0, $n, 0);
         
-        $k = 0;
-        
         for ($i = $l - 1, $j = $m - 1, $k = $n - 1; $k > 0; $i--, $j--, $k--)
         {
-            $x = intval(($i >= 0) ? $num1[$i] : 0);
-            $y = intval(($j >= 0) ? $num2[$j] : 0);
+            $x = ($i >= 0) ? intval($num1[$i]) : 0;
+            $y = ($j >= 0) ? intval($num2[$j]) : 0;
             
             $carry = $result[$k];
             
@@ -802,6 +800,54 @@ class Integer implements IntegerInterface
             
             $result[$k    ] = $z % 10;
             $result[$k - 1] = intdiv($z, 10);
+        }
+        
+        $result = ltrim(implode($result), "0");
+        
+        return ($result == "") ? "0" : $result;
+    }
+    
+    /**
+     * Implementation of the arbitrary precision subtraction.
+     * 
+     * RES = NUM1 - NUM2
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $num1
+     *   First number that should be used in the operation.
+     * @param string $num1
+     *   Second number that should be used in the operation.
+     * @return string
+     *   Subtraction result in decimal string format.
+     */
+    private function __subtract(string $num1, string $num2) : string
+    {
+        $l = strlen($num1);
+        $m = strlen($num2);
+        $n = $l + $m;
+        
+        $result = array_fill(0, $n, 0);
+        
+        for ($i = $l - 1, $j = $m - 1, $k = $n - 1; $k > 0; $i--, $j--, $k--)
+        {
+            $x = ($i >= 0) ? intval($num1[$i]) : 0;
+            $y = ($j >= 0) ? intval($num2[$j]) : 0;
+            
+            $borrow = $result[$k];
+            
+            $z = $x - $y - $borrow;
+            
+            if ($z < 0)
+            {
+                $z = 10 + $z;
+                
+                $result[$k - 1] = 1;
+            }
+            
+            $result[$k] = $z;
         }
         
         $result = ltrim(implode($result), "0");
