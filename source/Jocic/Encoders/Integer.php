@@ -613,13 +613,17 @@ class Integer implements IntegerInterface
         
         switch ($op)
         {
-            case self::OP_ASSIGN:
+            case self::OP_ASSIGN: {
+                
                 $this->bc_value = new BcValue($value);
+                
                 if ($this->bc_value->bccomp(0) === -1)
                 {
                     $this->bc_value = $this->bc_value->mul(-1);
                 }
-                break;
+                
+            } break;
+            
             case self::OP_ADD:
                 $this->bc_value = $this->bc_value->add($value);
                 break;
@@ -677,6 +681,9 @@ class Integer implements IntegerInterface
                 break;
             case self::OP_SUBTRACT:
                 $this->value = $this->__subtract($this->value, $value);
+                break;
+            case self::OP_MULTIPLY:
+                $this->value = $this->__multiply($this->value, $value);
                 break;
             default:
                 throw new \LogicException("Unsupported operation");
@@ -776,7 +783,7 @@ class Integer implements IntegerInterface
      * 
      * @param string $num1
      *   First number that should be used in the operation.
-     * @param string $num1
+     * @param string $num2
      *   Second number that should be used in the operation.
      * @return string
      *   Addition result in decimal string format.
@@ -818,7 +825,7 @@ class Integer implements IntegerInterface
      * 
      * @param string $num1
      *   First number that should be used in the operation.
-     * @param string $num1
+     * @param string $num2
      *   Second number that should be used in the operation.
      * @return string
      *   Subtraction result in decimal string format.
@@ -855,6 +862,93 @@ class Integer implements IntegerInterface
         $result = ltrim(implode($result), "0");
         
         return ($result == "" || $negative) ? "0" : $result;
+    }
+    
+    /**
+     * Implementation of the arbitrary precision multiplication.
+     * 
+     * @author    Djordje Jocic <office@djordjejocic.com>
+     * @copyright 2026 All Rights Reserved
+     * @version   1.0.0
+     * 
+     * @param string $num1
+     *   First number that should be used in the operation.
+     * @param string $num2
+     *   Second number that should be used in the operation.
+     * @return string
+     *   Multiplication result in decimal string format.
+     */
+    private function __multiply(string $num1, string $num2) : string
+    {
+        $total = "";
+        
+        $n = strlen($num1);
+        $m = strlen($num2);
+        $l = 0;
+        
+        $addends = [];
+        
+        for ($i = $m - 1; $i >= 0; $i--)
+        {
+            $x = intval($num2[$i]);
+            $z = str_repeat("0", $m - $i - 1);
+            
+            $carry = 0;
+            
+            for ($j = $n - 1; $j >= 0; $j--)
+            {
+                $y = intval($num1[$j]);
+                
+                $product   = ($x * $y) + $carry;
+                $remainder = $product % 10;
+                $carry     = intdiv($product, 10);
+                
+                $z .= strval($remainder);
+            }
+            
+            if ($carry != 0)
+            {
+                $z .= strval($carry);
+            }
+            
+            $addends[] = $z;
+            
+            $l = max($l, strlen($z));
+        }
+        
+        // Step 2 - Sum Addends...
+        
+        $total = "";
+        $carry = 0;
+        
+        for ($i = 0; $i < $l; $i++)
+        {
+            foreach ($addends as $addend)
+            {
+                $m = strlen($addend);
+                
+                if ($i < $m) {
+                    $carry += intval($addend[$i]);
+                }
+            }
+            
+            $temp = strval($carry);
+            
+            $total .= $temp[strlen($temp) - 1];
+            $carry  = intdiv($carry, 10);
+        }
+        
+        while ($carry != 0)
+        {
+            $temp = strval($carry);
+            
+            $total .= $temp[strlen($temp) - 1];
+            $carry  = intdiv($carry, 10);
+        }
+        
+        $total = rtrim($total, "0");
+        
+        return $total ? strrev($total) : "0";
     }
     
     /**
