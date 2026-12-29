@@ -829,14 +829,16 @@ class Integer implements IntegerInterface
         $m = strlen($num2);
         $n = $l + $m;
         
-        $result = array_fill(0, $n, 0);
+        $result   = array_fill(0, $n, 0);
+        $negative = 0;
         
         for ($i = $l - 1, $j = $m - 1, $k = $n - 1; $k > 0; $i--, $j--, $k--)
         {
             $x = ($i >= 0) ? intval($num1[$i]) : 0;
             $y = ($j >= 0) ? intval($num2[$j]) : 0;
             
-            $borrow = $result[$k];
+            $borrow   = $result[$k];
+            $negative = 0;
             
             $z = $x - $y - $borrow;
             
@@ -844,7 +846,7 @@ class Integer implements IntegerInterface
             {
                 $z = 10 + $z;
                 
-                $result[$k - 1] = 1;
+                $result[$k - 1] = $negative = 1;
             }
             
             $result[$k] = $z;
@@ -852,7 +854,7 @@ class Integer implements IntegerInterface
         
         $result = ltrim(implode($result), "0");
         
-        return ($result == "") ? "0" : $result;
+        return ($result == "" || $negative) ? "0" : $result;
     }
     
     /**
