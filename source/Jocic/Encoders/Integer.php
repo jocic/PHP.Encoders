@@ -893,21 +893,11 @@ class Integer implements IntegerInterface
             for ($j = $m - 1; $j >= 0; $j--)
             {
                 $y = intval($num2[$j]);
-                $z = $x * $y;
                 
-                $result[$i + $j + 1] += $z % 10;
+                $z = $x * $y + $result[$i + $j + 1];
+                
+                $result[$i + $j + 1]  = $z % 10;
                 $result[$i + $j    ] += intdiv($z, 10);
-            }
-        }
-        
-        for ($j = $n - 1; $j > 0; $j--)
-        {
-            $x = $result[$j];
-            
-            if ($x > 9)
-            {
-                $result[$j    ] = $x % 10;
-                $result[$j - 1] += intdiv($x, 10);
             }
         }
         
